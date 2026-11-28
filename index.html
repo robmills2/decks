@@ -3,26 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ECEFEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
 <title>REM&#8217;s Commander Decks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..800&amp;display=swap">
 <style>
 :root {
-  /* Layout: one narrow column of deck boxes under shelf labels, one label per set;
-     each deck's colors run down its left edge like the spine of a deck box. */
+  /* Layout: one narrow column of deck boxes under shelf labels, one label per set. */
   --bg: #ECEFEB;
   --surface: #FAFBF9;
   --ink: #16201B;
   --muted: #56645D;
   --line: #D2D9D4;
+  --deck-edge: #BCC6C0;
+  --deck-glow: 0 1px 6px rgba(22, 32, 27, 0.08);
   --accent: #1C6A51;
   --m-w: #E3D294;
   --m-u: #3D83CA;
   --m-b: #564E4A;
   --m-r: #D3513A;
   --m-g: #3A9257;
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --display: "Hanken Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
@@ -33,6 +36,8 @@
     --ink: #E6ECE8;
     --muted: #98A7A0;
     --line: #27332E;
+    --deck-edge: #3A4842;
+    --deck-glow: 0 0 10px rgba(230, 236, 232, 0.08);
     --accent: #69C7A0;
     --m-b: #9A8E87;
     color-scheme: dark;
@@ -44,6 +49,8 @@
   --ink: #E6ECE8;
   --muted: #98A7A0;
   --line: #27332E;
+  --deck-edge: #3A4842;
+  --deck-glow: 0 0 10px rgba(230, 236, 232, 0.08);
   --accent: #69C7A0;
   --m-b: #9A8E87;
   color-scheme: dark;
@@ -53,9 +60,15 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 var(--body); }
 .wrap { max-width: 46rem; margin: 0 auto; padding: 2.5rem max(1rem, 4vw) 4rem; }
 .top h1 {
-  margin: 0; font-family: var(--display); font-weight: 760; font-variation-settings: "opsz" 96;
+  margin: 0; font-family: var(--display); font-weight: 760;
   font-size: clamp(2.5rem, 1.75rem + 3.5vw, 3.75rem); line-height: .95; letter-spacing: -0.025em; text-wrap: balance;
 }
+.back { margin: 0 0 .75rem; font-size: .875rem; line-height: 1.5; }
+.back a {
+  /* The padding makes the link a 44px-tall target; the negative margin gives the room back. */
+  display: inline-block; padding: .75rem 0; margin: -.75rem 0; color: var(--muted); text-underline-offset: .15em;
+}
+.back a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
 .lede { margin: .75rem 0 0; max-width: 34ch; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
 .also { margin: .5rem 0 0; color: var(--muted); }
 .also a { color: var(--accent); text-underline-offset: .15em; }
@@ -63,22 +76,28 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
 .set h2 {
   position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   margin: 0 0 .75rem; padding: .75rem 0 .5rem; background: var(--bg); border-bottom: 1px solid var(--line);
-  font-family: var(--display); font-weight: 700; font-variation-settings: "wdth" 75, "opsz" 14;
+  font-family: var(--display); font-weight: 700;
   font-size: .875rem; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase;
 }
+/* The second line of the Spicy heading. letter-spacing is repeated so the em is this span's own. */
+.set h2 .aka { display: block; font-size: .75rem; letter-spacing: .09em; }
 .set-count { flex: none; font-family: var(--body); font-weight: 400; font-size: .8125rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-variant-numeric: tabular-nums; }
 .decks { display: grid; gap: .625rem; }
-.deck { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.deck::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 8px; background: var(--spine); }
+/* scroll-margin-top clears the pinned heading, which is 3.4rem tall when it has the Spicy heading's two lines
+   (.75 + 1.1375 + .975 + .5 rem, and the border) and 4.4rem if that second line itself wraps on a very narrow screen. */
+.deck { position: relative; scroll-margin-top: 4.75rem; background: var(--surface); border: 1px solid var(--deck-edge); box-shadow: var(--deck-glow); border-radius: 12px; overflow: hidden; }
 .deck summary {
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem;
-  padding: .875rem 1rem .875rem 1.5rem; cursor: pointer; list-style: none;
+  padding: .875rem 1rem; cursor: pointer; list-style: none;
 }
 .deck summary::-webkit-details-marker { display: none; }
-.deck summary:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+@media (hover: hover) {
+  .deck summary:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+}
 .deck summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
 .deck h3 { margin: 0; font-family: var(--display); font-weight: 680; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-top: .3rem; font-size: .9375rem; line-height: 1.35; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 0 .875rem; margin-top: .25rem; font-size: .875rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 .pips { display: inline-flex; gap: 3px; }
 .pip {
   display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
@@ -91,38 +110,88 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
 .pip-g { background: #A3C095; }
 .chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s ease; }
 .deck[open] .chev { transform: rotate(180deg); }
-.panel { padding: 0 1.25rem 1.25rem 1.5rem; }
-.panel-body { display: grid; gap: 1rem; margin-top: .25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.cards { display: flex; gap: .75rem; }
+.panel { padding: 0 1rem 1.25rem; }
+/* The phone layout: the commander picture is a thumbnail in the first column, beside the facts in the
+   second, and the explanation runs the full width under them. .text is display: contents so that its
+   facts can sit beside the picture while its headings and paragraphs go below; from 40rem it is a box again. */
+.panel-body {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: start;
+  margin-top: .25rem; padding-top: 1rem; border-top: 1px solid var(--line);
+}
+.text { display: contents; }
+.text > * { grid-column: 1 / -1; }
+.cards { grid-column: 1; grid-row: 1; display: flex; gap: .5rem; }
+.cards ~ .text > .facts { grid-column: 2; grid-row: 1; }
+/* Two commanders: side by side while the facts column keeps at least half the width (from 24rem), else stacked. */
+.cards.two { flex-direction: column; }
+@media (min-width: 24rem) {
+  .cards.two { flex-direction: row; }
+}
+.cards button {
+  display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  border-radius: 4.76% / 3.41%; cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+}
+.cards button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cards img {
-  display: block; width: 15rem; max-width: 100%; height: auto; border-radius: 4.76% / 3.41%;
+  display: block; width: 5.5rem; max-width: 100%; height: auto; border-radius: 4.76% / 3.41%;
   background: var(--line); box-shadow: 0 1px 2px rgb(0 0 0 / .18), 0 6px 18px rgb(0 0 0 / .12);
 }
-.cards.two img { width: calc(50% - .375rem); max-width: 11rem; }
+.cards.two img { width: 4rem; }
 @media (min-width: 40rem) {
-  .panel-body { grid-template-columns: 13rem 1fr; gap: 1.5rem; align-items: start; }
-  .cards { flex-direction: column; }
+  .panel-body { grid-template-columns: 13rem 1fr; gap: 1.5rem; }
+  .text { display: block; }
+  .cards, .cards.two { flex-direction: column; gap: .75rem; }
   .cards img, .cards.two img { width: 13rem; max-width: 100%; }
 }
 .facts { display: grid; gap: .5rem; margin: 0; }
 .facts > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; align-items: baseline; }
 .facts dt { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: .375rem; }
-.chip { padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: .8125rem; }
-.chip.ph { border: 1px dashed var(--muted); background: none; }
-.panel h4 { margin: 1.25rem 0 .25rem; font-family: var(--display); font-weight: 680; font-size: 1rem; }
+.panel h4 { margin: 1.75rem 0 .25rem; font-family: var(--display); font-weight: 680; font-size: 1.125rem; }
 .panel p, .panel ul { margin: 0; max-width: 62ch; }
 .panel p + p, .panel p + ul, .panel ul + p { margin-top: .5rem; }
-.panel ul { display: grid; gap: .25rem; padding-left: 1.125rem; }
+.panel ul { display: grid; gap: .5rem; padding-left: 1.125rem; }
 .panel p a, .panel li a { color: var(--accent); text-underline-offset: .15em; }
 .ph { font-style: italic; color: var(--muted); }
 .arch {
-  display: inline-flex; align-items: center; margin-top: 1.25rem; padding: .55rem .9rem;
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; padding: .55rem .9rem;
   border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 700; text-decoration: none;
 }
-.arch:hover { background: var(--accent); color: var(--surface); }
+.text > .arch { justify-self: start; }
+@media (hover: hover) {
+  .arch:hover { background: var(--accent); color: var(--surface); }
+}
 .arch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The picture's overlay: one <dialog> per page, its image filled in when it opens. It fills the screen so
+   that a tap anywhere that is not the image or its buttons lands on the dialog itself and closes it. From the
+   top: View on Scryfall (a card only), the picture, Flip (a two-faced card only), Close. The box sits at the top
+   of the screen, and --tools, which the script sets, is how many of those buttons are showing (1, 2 or 3); a
+   third means Flip is showing, which has .5rem more room under it (see .zoom-flip). */
+.zoom {
+  --tools: 1;
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: none; overflow: auto; overscroll-behavior: contain;
+}
+.zoom[open] { display: flex; }
+.zoom::backdrop { background: rgb(0 0 0 / .78); }
+.zoom-box { display: grid; justify-items: center; gap: .75rem; margin: 0 auto auto; padding: .5rem 0; }
+/* The picture is as wide as the screen allows (92vw, at most 30rem), but on a short screen it gets narrower, so
+   that the picture and its buttons fit the visible height (dvh) with no scrolling. Its height follows its width
+   (488 by 680), so it is never cropped or stretched. The second width is ignored where dvh is not understood. */
+.zoom img {
+  display: block; width: min(92vw, 30rem); height: auto; aspect-ratio: auto 488 / 680;
+  width: min(92vw, 30rem, max(6rem, calc((100dvh - 1rem - var(--tools) * (44px + .75rem) - max(0, var(--tools) - 2) * .5rem) * 488 / 680)));
+  border-radius: 4.76% / 3.41%; background: var(--line);
+}
+/* Close always has the green outline, not only while it has focus, so it still has it after Flip is pressed. */
+.zoom-close {
+  min-height: 44px; padding: 0 1.5rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+  background: var(--surface); color: var(--ink); font: 700 1rem/1 var(--body);
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+/* The page behind does not scroll while the overlay is open; the gutter keeps it from shifting sideways. */
+html.zooming { overflow: hidden; scrollbar-gutter: stable; }
 .foot { max-width: 60ch; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
 .foot p { margin: 0 0 .5rem; }
 .foot a { color: var(--accent); }
@@ -144,7 +213,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
   background: linear-gradient(to bottom, var(--m-w) 0% 20%, var(--m-u) 20% 40%, var(--m-b) 40% 60%,
                                          var(--m-r) 60% 80%, var(--m-g) 80% 100%);
 }
-.site:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+@media (hover: hover) {
+  .site:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+}
 .site:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .site-name { font-family: var(--display); font-weight: 680; font-size: 1.1875rem; line-height: 1.2; }
 .site .chev { transform: rotate(-90deg); }
@@ -157,8 +228,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
       <p class="lede">Commander decks you can borrow at game night.</p>
     </header>
     <nav class="sites" aria-label="The two lists of decks">
-      <a class="site" href="precons/"><span class="site-name">Precons</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="site" href="constructed/"><span class="site-name">Constructed Decks</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="site" href="precons/"><span class="site-name">Preconstructed Decks</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="site" href="constructed/"><span class="site-name">Custom-built Decks</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <footer class="foot">
       <p>REM&#8217;s Commander Decks is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &#169;Wizards of the Coast LLC.</p>

@@ -17,6 +17,10 @@ from Scryfall, filled in by images.py), the Archidekt links in REAL_LINKS
 below, and the description of every deck that has a file in descriptions/.
 Placeholder: every other description, and every other Archidekt link.
 
+Every link in a description to a Scryfall card page carries that card's picture
+addresses, read from card-images.json (written by lookup_images.py, which runs
+before this); see CARD_LINK below.
+
 A deck's description file is precons/descriptions/<name>.md, where <name>
 is the deck's name in lower case with hyphens between the words, such as
 precons/descriptions/federation-fleet.md. It has a Themes line, then the page's
@@ -48,6 +52,7 @@ Usage: python3 build.py <decks TSV> <page to write>
 """
 import csv
 import html
+import json
 import re
 import sys
 import unicodedata
@@ -62,9 +67,25 @@ REAL_LINKS = {
     "We Are the Borg": "https://archidekt.com/decks/27814567/we_are_the_borg_star_trek_commander",
 }
 PLACEHOLDER_LINK = "https://archidekt.com/commander-precons"
-SITE = "REM&#8217;s Commander Decks"  # the top page's title, and the name in every footer
+SITE = "REM&#8217;s Commander Decks"  # the top page's title, the name in every footer, and the back link
+SITE_URL = "https://robmills2.github.io/decks/"
+# Each deck page's title (the <title> and the big heading) and the one-line description in its preview tags.
+PRECONS_TITLE = "Preconstructed Decks"
+PRECONS_DESCRIPTION = "Preconstructed Commander decks grouped by set"
+CONSTRUCTED_TITLE = "Custom-built Decks"
+CONSTRUCTED_DESCRIPTION = "Custom-built Commander decks grouped by bracket"
 SECTIONS = ("What it wants to do", "The commander", "Standout mechanic")
 LINK = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
+
+# A link to a card's page on Scryfall: https://scryfall.com/card/<set>/<number>/<slug>. lookup_images.py reads
+# the same links the same way, and card-images.json, which it writes, is keyed by "set/number" in lower case.
+# A card with an entry gets its picture addresses on the link as data-front (and data-back, for a two-faced
+# card), and the page's script shows them in the overlay on an ordinary click; the real href stays. A card with
+# no entry stays a plain link, opening Scryfall in the same tab. Nothing here is fetched when the page loads.
+CARD_LINK = re.compile(r"https://scryfall\.com/card/([^/\s()?#]+)/([^/\s()?#]+)/[^\s()?#]*")
+CARD_IMAGES_FILE = Path(__file__).resolve().parent / "card-images.json"
+card_images = None  # card-images.json's entries, or None if there is no such file
+picture_stats = {"with": 0, "without": []}  # the card links built with and without a picture, this run
 
 COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 GROUP_NAME = {
@@ -73,6 +94,21 @@ GROUP_NAME = {
     "WUB": "Esper", "UBR": "Grixis", "BRG": "Jund", "WRG": "Naya", "WUG": "Bant",
     "WBG": "Abzan", "WUR": "Jeskai", "UBG": "Sultai", "WBR": "Mardu", "URG": "Temur",
 }
+
+# The card overlay's two extra buttons: View on Scryfall above the picture and, on a two-faced card, Flip below
+# it. The commander pictures' overlay has neither, and only the two deck pages have an overlay to style, so this
+# is not in CSS.
+CARD_CSS = """
+.zoom-scry[hidden] { display: none; }
+.zoom-flip, .zoom-scry {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.5rem;
+  border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--surface); color: var(--ink);
+  font: 700 1rem/1 var(--body); text-decoration: none;
+}
+.zoom-flip:focus-visible, .zoom-scry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zoom-flip { border-color: #fff; margin-bottom: .5rem; }  /* more room above Close, whose outline and Flip's focus outline would nearly touch */
+.zoom-scry { border-color: #8c8c8c; }
+"""
 
 # The constructed decks page: constructed/decks.tsv makes constructed/index.html.
 #
@@ -133,22 +169,26 @@ def words(ident):
 
 
 def colors_line(ident):
-    if len(ident) == 1:
-        return f"Mono-{COLOR_WORD[ident]}"
+    """The Colors line of an open deck's panel, as the value's one or two lines.
+
+    Two and three colors: the group name, then the colors under it. One color: the color. Four colors:
+    the colors, with no group name. Five colors: WUBRG. No colors: Colorless. The colors go in the order
+    White, Blue, Black, Red, Green, whatever order the deck's data has them in.
+    """
+    ident = "".join(c for c in "WUBRG" if c in ident)
+    if not ident:
+        return "Colorless"
     if len(ident) == 5:
-        return "All five colors"
-    if len(ident) == 4:
-        return f"Four colors: {words(ident)}"
-    return f"{GROUP_NAME[ident]}: {words(ident)}"
+        return "WUBRG"
+    names = ", ".join(COLOR_WORD[c].capitalize() for c in ident)
+    if len(ident) in (2, 3):
+        return f"{GROUP_NAME[ident]}<br>{names}"
+    return names
 
 
-def spine(ident):
-    n = len(ident)
-    stops = [
-        f"var(--m-{c.lower()}) {100 * i / n:.3f}% {100 * (i + 1) / n:.3f}%"
-        for i, c in enumerate(ident)
-    ]
-    return f"linear-gradient(to bottom, {', '.join(stops)})"
+def commanders_html(cmdrs):
+    """The commanders' names for a deck's row, each in bold."""
+    return " + ".join(f"<strong>{e(c)}</strong>" for c in cmdrs)
 
 
 # Deck names with no letters or numbers to make a link from, and the name used
@@ -177,6 +217,40 @@ def emphasis(s, where):
     return s
 
 
+def card_link_attrs(url):
+    """The extra attributes for a link to a Scryfall card page: its pictures, or none if it has none."""
+    m = CARD_LINK.match(url)
+    if not m or card_images is None:
+        return ""
+    entry = card_images.get(f"{m.group(1)}/{m.group(2)}".lower())
+    if not entry or not entry.get("front"):
+        picture_stats["without"].append(url)
+        return ""
+    picture_stats["with"] += 1
+    attrs = f' data-front="{e(entry["front"])}"'
+    if entry.get("back"):
+        attrs += f' data-back="{e(entry["back"])}"'
+    return attrs
+
+
+def load_card_images():
+    global card_images
+    if CARD_IMAGES_FILE.exists():
+        card_images = json.loads(CARD_IMAGES_FILE.read_text(encoding="utf-8"))
+    else:
+        print(f"No picture file found ({CARD_IMAGES_FILE.name}): card links are built without pictures."
+              " Run lookup_images.py to make it.")
+
+
+def report_pictures():
+    if card_images is None:
+        return
+    without = picture_stats["without"]
+    print(f"Scryfall card links with a picture: {picture_stats['with']}, without: {len(without)}")
+    if without:
+        print("  first without one: " + ", ".join(without[:10]))
+
+
 def inline(text, where):
     """Escape a line of text for the page, with its links, bold and italics."""
     links = []
@@ -194,7 +268,7 @@ def inline(text, where):
 
     def put_back(m):
         label, url = links[int(m.group(1))]
-        return f'<a href="{e(url)}">{emphasis(e(label), where)}</a>'
+        return f'<a href="{e(url)}"{card_link_attrs(url)}>{emphasis(e(label), where)}</a>'
 
     return re.sub(r"\x00(\d+)\x00", put_back, emphasis(e(rest), where))
 
@@ -303,13 +377,18 @@ def pips_html(ident):
 
 
 def cards_html(d, cmdrs):
-    """The commanders' card images, or nothing if the deck has none yet."""
+    """The commanders' card images, or nothing if the deck has none yet.
+
+    Each picture is a button that opens the larger image (commander_display) in the page's overlay;
+    the larger address is only written down here, in data-big, and is not loaded until the overlay opens.
+    """
     grids = [u for u in d.get("commander_grid", "").split(" + ") if u]
     displays = [u for u in d.get("commander_display", "").split(" + ") if u]
-    sizes = "(min-width: 40rem) 13rem, " + ("11rem" if len(grids) > 1 else "15rem")
+    sizes = "(min-width: 40rem) 13rem, " + ("4rem" if len(grids) > 1 else "5.5rem")
     imgs = "".join(
+        f'<button type="button" class="enlarge" aria-label="Enlarge {e(c)}" data-big="{e(big)}">'
         f'<img src="{e(g)}" srcset="{e(g)} 488w, {e(big)} 672w" sizes="{sizes}" '
-        f'width="488" height="680" alt="{e(c)}" loading="lazy" decoding="async">'
+        f'width="488" height="680" alt="{e(c)}" loading="lazy" decoding="async"></button>'
         for g, big, c in zip(grids, displays, cmdrs)
     )
     return f'<div class="cards{" two" if len(grids) > 1 else ""}">{imgs}</div>' if imgs else ""
@@ -319,7 +398,20 @@ CHEVRON = ('<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5
            ' stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-def deck_html(d, is_open, desc=None):
+def row_tags(desc):
+    """A closed row's Themes line, and its Difficulty line where the description has one, as plain text.
+
+    A deck with no real description shows nothing extra. The precon descriptions have themes only.
+    """
+    if not desc:
+        return ""
+    lines = [f"Themes: {e(', '.join(desc['themes']))}"]
+    if "Difficulty" in desc["fields"]:
+        lines.append(f"Difficulty: {e(desc['fields']['Difficulty'])}")
+    return '\n            <span class="tags">' + "".join(f"<span>{line}</span>" for line in lines) + "</span>"
+
+
+def deck_html(d, desc=None):
     name, ident = d["name"], d["identity"]
     cmdrs = d["commanders"].split(" + ")
     pips = pips_html(ident)
@@ -331,21 +423,19 @@ def deck_html(d, is_open, desc=None):
     )
     cards = cards_html(d, cmdrs)
     if desc:
-        chips = "".join(f'<span class="chip">{e(t)}</span>' for t in desc["themes"])
         wants, about, mechanic = (desc["sections"][s] for s in SECTIONS)
     else:
-        chips = "".join(f'<span class="chip ph">{t}</span>' for t in ("Theme one", "Theme two", "Theme three"))
         wants = ('<p class="ph">Two or three sentences on how this deck wins and what a good turn looks like,'
                  ' written for someone who has never played it.</p>')
         about = f'<p class="ph">{cmdr_sentence}</p>'
         mechanic = ('<p class="ph">The one mechanic that sets this deck apart, what it does,'
                     ' and the card that shows it off best.</p>')
     return f"""
-      <details class="deck" id="{slug(name)}" style="--spine: {spine(ident)}"{" open" if is_open else ""}>
+      <details class="deck" name="deck" id="{slug(name)}">
         <summary>
           <span class="head">
             <h3>{e(name)}</h3>
-            <span class="meta">{pips}<span>{e(" + ".join(cmdrs))}</span></span>
+            <span class="meta">{pips}<span>{commanders_html(cmdrs)}</span></span>{row_tags(desc)}
           </span>
           {CHEVRON}
         </summary>
@@ -354,7 +444,6 @@ def deck_html(d, is_open, desc=None):
           <div class="text">
           <dl class="facts">
             <div><dt>Colors</dt><dd>{colors_line(ident)}</dd></div>
-            <div><dt>Themes</dt><dd><span class="chips">{chips}</span></dd></div>
           </dl>
           <h4>{SECTIONS[0]}</h4>
           {wants}
@@ -370,20 +459,21 @@ def deck_html(d, is_open, desc=None):
 
 CSS = """
 :root {
-  /* Layout: one narrow column of deck boxes under shelf labels, one label per set;
-     each deck's colors run down its left edge like the spine of a deck box. */
+  /* Layout: one narrow column of deck boxes under shelf labels, one label per set. */
   --bg: #ECEFEB;
   --surface: #FAFBF9;
   --ink: #16201B;
   --muted: #56645D;
   --line: #D2D9D4;
+  --deck-edge: #BCC6C0;
+  --deck-glow: 0 1px 6px rgba(22, 32, 27, 0.08);
   --accent: #1C6A51;
   --m-w: #E3D294;
   --m-u: #3D83CA;
   --m-b: #564E4A;
   --m-r: #D3513A;
   --m-g: #3A9257;
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --display: "Hanken Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
@@ -394,6 +484,8 @@ CSS = """
     --ink: #E6ECE8;
     --muted: #98A7A0;
     --line: #27332E;
+    --deck-edge: #3A4842;
+    --deck-glow: 0 0 10px rgba(230, 236, 232, 0.08);
     --accent: #69C7A0;
     --m-b: #9A8E87;
     color-scheme: dark;
@@ -405,6 +497,8 @@ CSS = """
   --ink: #E6ECE8;
   --muted: #98A7A0;
   --line: #27332E;
+  --deck-edge: #3A4842;
+  --deck-glow: 0 0 10px rgba(230, 236, 232, 0.08);
   --accent: #69C7A0;
   --m-b: #9A8E87;
   color-scheme: dark;
@@ -414,9 +508,15 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 var(--body); }
 .wrap { max-width: 46rem; margin: 0 auto; padding: 2.5rem max(1rem, 4vw) 4rem; }
 .top h1 {
-  margin: 0; font-family: var(--display); font-weight: 760; font-variation-settings: "opsz" 96;
+  margin: 0; font-family: var(--display); font-weight: 760;
   font-size: clamp(2.5rem, 1.75rem + 3.5vw, 3.75rem); line-height: .95; letter-spacing: -0.025em; text-wrap: balance;
 }
+.back { margin: 0 0 .75rem; font-size: .875rem; line-height: 1.5; }
+.back a {
+  /* The padding makes the link a 44px-tall target; the negative margin gives the room back. */
+  display: inline-block; padding: .75rem 0; margin: -.75rem 0; color: var(--muted); text-underline-offset: .15em;
+}
+.back a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
 .lede { margin: .75rem 0 0; max-width: 34ch; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
 .also { margin: .5rem 0 0; color: var(--muted); }
 .also a { color: var(--accent); text-underline-offset: .15em; }
@@ -424,22 +524,28 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
 .set h2 {
   position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   margin: 0 0 .75rem; padding: .75rem 0 .5rem; background: var(--bg); border-bottom: 1px solid var(--line);
-  font-family: var(--display); font-weight: 700; font-variation-settings: "wdth" 75, "opsz" 14;
+  font-family: var(--display); font-weight: 700;
   font-size: .875rem; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase;
 }
+/* The second line of the Spicy heading. letter-spacing is repeated so the em is this span's own. */
+.set h2 .aka { display: block; font-size: .75rem; letter-spacing: .09em; }
 .set-count { flex: none; font-family: var(--body); font-weight: 400; font-size: .8125rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-variant-numeric: tabular-nums; }
 .decks { display: grid; gap: .625rem; }
-.deck { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.deck::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 8px; background: var(--spine); }
+/* scroll-margin-top clears the pinned heading, which is 3.4rem tall when it has the Spicy heading's two lines
+   (.75 + 1.1375 + .975 + .5 rem, and the border) and 4.4rem if that second line itself wraps on a very narrow screen. */
+.deck { position: relative; scroll-margin-top: 4.75rem; background: var(--surface); border: 1px solid var(--deck-edge); box-shadow: var(--deck-glow); border-radius: 12px; overflow: hidden; }
 .deck summary {
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem;
-  padding: .875rem 1rem .875rem 1.5rem; cursor: pointer; list-style: none;
+  padding: .875rem 1rem; cursor: pointer; list-style: none;
 }
 .deck summary::-webkit-details-marker { display: none; }
-.deck summary:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+@media (hover: hover) {
+  .deck summary:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+}
 .deck summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
 .deck h3 { margin: 0; font-family: var(--display); font-weight: 680; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-top: .3rem; font-size: .9375rem; line-height: 1.35; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 0 .875rem; margin-top: .25rem; font-size: .875rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 .pips { display: inline-flex; gap: 3px; }
 .pip {
   display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
@@ -452,38 +558,88 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
 .pip-g { background: #A3C095; }
 .chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s ease; }
 .deck[open] .chev { transform: rotate(180deg); }
-.panel { padding: 0 1.25rem 1.25rem 1.5rem; }
-.panel-body { display: grid; gap: 1rem; margin-top: .25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.cards { display: flex; gap: .75rem; }
+.panel { padding: 0 1rem 1.25rem; }
+/* The phone layout: the commander picture is a thumbnail in the first column, beside the facts in the
+   second, and the explanation runs the full width under them. .text is display: contents so that its
+   facts can sit beside the picture while its headings and paragraphs go below; from 40rem it is a box again. */
+.panel-body {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: start;
+  margin-top: .25rem; padding-top: 1rem; border-top: 1px solid var(--line);
+}
+.text { display: contents; }
+.text > * { grid-column: 1 / -1; }
+.cards { grid-column: 1; grid-row: 1; display: flex; gap: .5rem; }
+.cards ~ .text > .facts { grid-column: 2; grid-row: 1; }
+/* Two commanders: side by side while the facts column keeps at least half the width (from 24rem), else stacked. */
+.cards.two { flex-direction: column; }
+@media (min-width: 24rem) {
+  .cards.two { flex-direction: row; }
+}
+.cards button {
+  display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  border-radius: 4.76% / 3.41%; cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+}
+.cards button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cards img {
-  display: block; width: 15rem; max-width: 100%; height: auto; border-radius: 4.76% / 3.41%;
+  display: block; width: 5.5rem; max-width: 100%; height: auto; border-radius: 4.76% / 3.41%;
   background: var(--line); box-shadow: 0 1px 2px rgb(0 0 0 / .18), 0 6px 18px rgb(0 0 0 / .12);
 }
-.cards.two img { width: calc(50% - .375rem); max-width: 11rem; }
+.cards.two img { width: 4rem; }
 @media (min-width: 40rem) {
-  .panel-body { grid-template-columns: 13rem 1fr; gap: 1.5rem; align-items: start; }
-  .cards { flex-direction: column; }
+  .panel-body { grid-template-columns: 13rem 1fr; gap: 1.5rem; }
+  .text { display: block; }
+  .cards, .cards.two { flex-direction: column; gap: .75rem; }
   .cards img, .cards.two img { width: 13rem; max-width: 100%; }
 }
 .facts { display: grid; gap: .5rem; margin: 0; }
 .facts > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; align-items: baseline; }
 .facts dt { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: .375rem; }
-.chip { padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: .8125rem; }
-.chip.ph { border: 1px dashed var(--muted); background: none; }
-.panel h4 { margin: 1.25rem 0 .25rem; font-family: var(--display); font-weight: 680; font-size: 1rem; }
+.panel h4 { margin: 1.75rem 0 .25rem; font-family: var(--display); font-weight: 680; font-size: 1.125rem; }
 .panel p, .panel ul { margin: 0; max-width: 62ch; }
 .panel p + p, .panel p + ul, .panel ul + p { margin-top: .5rem; }
-.panel ul { display: grid; gap: .25rem; padding-left: 1.125rem; }
+.panel ul { display: grid; gap: .5rem; padding-left: 1.125rem; }
 .panel p a, .panel li a { color: var(--accent); text-underline-offset: .15em; }
 .ph { font-style: italic; color: var(--muted); }
 .arch {
-  display: inline-flex; align-items: center; margin-top: 1.25rem; padding: .55rem .9rem;
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; padding: .55rem .9rem;
   border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 700; text-decoration: none;
 }
-.arch:hover { background: var(--accent); color: var(--surface); }
+.text > .arch { justify-self: start; }
+@media (hover: hover) {
+  .arch:hover { background: var(--accent); color: var(--surface); }
+}
 .arch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The picture's overlay: one <dialog> per page, its image filled in when it opens. It fills the screen so
+   that a tap anywhere that is not the image or its buttons lands on the dialog itself and closes it. From the
+   top: View on Scryfall (a card only), the picture, Flip (a two-faced card only), Close. The box sits at the top
+   of the screen, and --tools, which the script sets, is how many of those buttons are showing (1, 2 or 3); a
+   third means Flip is showing, which has .5rem more room under it (see .zoom-flip). */
+.zoom {
+  --tools: 1;
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: none; overflow: auto; overscroll-behavior: contain;
+}
+.zoom[open] { display: flex; }
+.zoom::backdrop { background: rgb(0 0 0 / .78); }
+.zoom-box { display: grid; justify-items: center; gap: .75rem; margin: 0 auto auto; padding: .5rem 0; }
+/* The picture is as wide as the screen allows (92vw, at most 30rem), but on a short screen it gets narrower, so
+   that the picture and its buttons fit the visible height (dvh) with no scrolling. Its height follows its width
+   (488 by 680), so it is never cropped or stretched. The second width is ignored where dvh is not understood. */
+.zoom img {
+  display: block; width: min(92vw, 30rem); height: auto; aspect-ratio: auto 488 / 680;
+  width: min(92vw, 30rem, max(6rem, calc((100dvh - 1rem - var(--tools) * (44px + .75rem) - max(0, var(--tools) - 2) * .5rem) * 488 / 680)));
+  border-radius: 4.76% / 3.41%; background: var(--line);
+}
+/* Close always has the green outline, not only while it has focus, so it still has it after Flip is pressed. */
+.zoom-close {
+  min-height: 44px; padding: 0 1.5rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+  background: var(--surface); color: var(--ink); font: 700 1rem/1 var(--body);
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+/* The page behind does not scroll while the overlay is open; the gutter keeps it from shifting sideways. */
+html.zooming { overflow: hidden; scrollbar-gutter: stable; }
 .foot { max-width: 60ch; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
 .foot p { margin: 0 0 .5rem; }
 .foot a { color: var(--accent); }
@@ -496,22 +652,40 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
 """
 
 
-def page_html(title, header, parts, css=CSS, script=""):
-    """The whole page: its title, what goes under the title, the shelves of decks, and the footer."""
+def page_html(title, header, parts, css=CSS, script="", preview=None):
+    """The whole page: its title, what goes under the title, the shelves of decks, and the footer.
+
+    preview is (description, address) on the two deck pages and None on the top page: it adds the
+    link back to the top page above the title, and the tags that make a shared link show a preview.
+    """
+    back, tags = "", ""
+    if preview:
+        description, url = preview
+        back = f'\n      <p class="back"><a href="../">{SITE}</a></p>'
+        tags = "".join(f"\n<meta {attrs}>" for attrs in (
+            f'name="description" content="{e(description)}"',
+            f'property="og:title" content="{e(title)}"',
+            f'property="og:description" content="{e(description)}"',
+            'property="og:type" content="website"',
+            f'property="og:site_name" content="{SITE}"',
+            f'property="og:url" content="{url}"',
+        ))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<meta name="theme-color" content="#ECEFEB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
+<title>{title}</title>{tags}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..800&amp;display=swap">
 <style>{css}</style>
 </head>
 <body>
   <main class="wrap">
-    <header class="top">
+    <header class="top">{back}
       <h1>{title}</h1>{header}
     </header>{"".join(parts)}
     <footer class="foot">
@@ -543,26 +717,23 @@ def precons_page(src, out, decks):
         sys.exit(f"Nothing written. {err}")
     sets = [(k, list(g)) for k, g in groupby(decks, key=lambda d: (d["set_code"], d["set_name"]))]
     parts = []
-    first = True
     for (code, set_name), group in sets:
-        items = []
-        for d in group:
-            items.append(deck_html(d, first, descriptions.get(d["name"])))
-            first = False
+        items = [deck_html(d, descriptions.get(d["name"])) for d in group]
         parts.append(shelf_html(f"set-{code}", e(set_name), items))
     header = ('\n      <p class="lede">Preconstructed Commander decks you can borrow, grouped by set.'
               " Tap one to see what it does.</p>"
               '\n      <p class="also">Looking for a constructed deck? <a href="../constructed/">Click Here</a></p>')
-    page = page_html("Precon Decks", header, parts)
+    page = page_html(PRECONS_TITLE, header, parts, CSS + CARD_CSS, DECK_SCRIPT,
+                     (PRECONS_DESCRIPTION, SITE_URL + "precons/"))
     Path(out).write_text(page, encoding="utf-8")
     print(f"{len(decks)} decks in {len(sets)} sets, {len(descriptions)} with a real description"
           f" -> {out} ({len(page):,} characters)")
+    report_pictures()
 
 
 # ---- The constructed decks page ----
 
 DECKS_CSS = """
-.deck { scroll-margin-top: 3.5rem; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .links .arch { margin-top: 0; }
 .nw { white-space: nowrap; }
@@ -579,17 +750,119 @@ def keep_together(section_html):
     return "".join(p if p.startswith("<") else SIGNED_PT.sub(r'<span class="nw">\g<0></span>', p)
                    for p in parts)
 
-OPEN_FROM_ADDRESS = """
+# What both deck pages end with: the overlay for a commander's picture, and the page's one script.
+#
+# Every deck's <details> has name="deck", so the browser keeps one open at a time. When one opens, the
+# browser closes the one that was open, and fires a toggle for each; the script acts on the one that
+# opened, and on a close only when that leaves no deck open. It changes the address with replaceState,
+# which adds no history entry, does not scroll and does not fire hashchange, so it cannot set off
+# openFromAddress, and openFromAddress opening a deck only makes the toggle script set the same address.
+DECK_SCRIPT = """
+  <dialog class="zoom" id="zoom">
+    <div class="zoom-box">
+      <a class="zoom-scry" target="_blank" rel="noopener" hidden>View on Scryfall</a>
+      <img alt="">
+      <button type="button" class="zoom-close" autofocus>Close</button>
+    </div>
+  </dialog>
   <script>
-    // A link to this page that ends in a deck's name, such as #splinter-group, opens that deck.
-    function openFromAddress() {
-      var id;
-      try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { return; }
-      var deck = id && document.getElementById(id);
-      if (deck && deck.tagName === "DETAILS") { deck.open = true; deck.scrollIntoView(); }
-    }
-    addEventListener("hashchange", openFromAddress);
-    openFromAddress();
+    (function () {
+      var zoom = document.getElementById("zoom");
+      var zoomImg = zoom.querySelector("img");
+      var box = zoom.querySelector(".zoom-box");
+      var scry = zoom.querySelector(".zoom-scry");
+      var close = zoom.querySelector(".zoom-close");
+      var flip = document.createElement("button");  // put above Close only while a two-faced card is on show
+      flip.type = "button";
+      flip.className = "zoom-flip";
+      flip.textContent = "Flip";
+      var opener = null;
+      var card = null;  // the card on show, with its name, its pictures and which side is up; null for a commander
+
+      // A link to this page that ends in a deck's name, such as #splinter-group, opens that deck.
+      function openFromAddress() {
+        var id;
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch (err) { return; }
+        var deck = id && document.getElementById(id);
+        if (deck && deck.tagName === "DETAILS") { deck.open = true; deck.scrollIntoView(); }
+      }
+      addEventListener("hashchange", openFromAddress);
+
+      // The address follows the open deck.
+      document.addEventListener("toggle", function (ev) {
+        var deck = ev.target;
+        if (!deck.matches || !deck.matches("details.deck")) return;
+        if (deck.open) {
+          if (location.hash !== "#" + deck.id) history.replaceState(history.state, "", "#" + deck.id);
+        } else if (location.hash && !document.querySelector("details.deck[open]")) {
+          history.replaceState(history.state, "", location.pathname + location.search);
+        }
+      }, true);
+
+      // The one overlay shows a commander's picture or a card's. Neither is loaded until the overlay opens.
+      function openZoom(from, name) {
+        opener = from;
+        zoom.setAttribute("aria-label", name);
+        document.documentElement.classList.add("zooming");
+        zoom.showModal();
+      }
+      // A card's picture, and its alt text: the card's name, with the side showing if it has two.
+      function showSide() {
+        zoomImg.alt = card.back ? card.name + " (" + (card.back_up ? "back" : "front") + " face)" : card.name;
+        zoomImg.src = card.back_up ? card.back : card.front;
+      }
+
+      document.addEventListener("click", function (ev) {
+        // A tap on a commander's picture shows the larger image.
+        var button = ev.target.closest && ev.target.closest("button.enlarge");
+        if (button) {
+          var name = button.querySelector("img").alt;
+          card = null;
+          scry.hidden = true;
+          flip.remove();
+          zoom.style.setProperty("--tools", 1);
+          zoomImg.alt = name;
+          zoomImg.src = button.getAttribute("data-big");
+          openZoom(button, name);
+          return;
+        }
+        // An ordinary left click on a card's name, when the build found its picture, shows the card. Any
+        // other click on it (with Ctrl, Cmd, Shift or Alt, or the middle button) goes to Scryfall as a link.
+        var link = ev.target.closest && ev.target.closest("a[data-front]");
+        if (!link || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        card = {
+          name: link.textContent.replace(/\\s+/g, " ").trim(),
+          front: link.getAttribute("data-front"),
+          back: link.getAttribute("data-back"),
+          back_up: false
+        };
+        scry.setAttribute("href", link.getAttribute("href"));
+        scry.hidden = false;
+        if (card.back) box.insertBefore(flip, close); else flip.remove();
+        zoom.style.setProperty("--tools", card.back ? 3 : 2);
+        showSide();
+        openZoom(link, card.name);
+      });
+      flip.addEventListener("click", function () {
+        card.back_up = !card.back_up;
+        showSide();
+      });
+      // The Close button, or anywhere on the dialog that is not the picture or its buttons, closes it. So does Escape.
+      zoom.addEventListener("click", function (ev) {
+        if (!ev.target.closest("img, .zoom-scry, .zoom-flip")) zoom.close();
+      });
+      zoom.addEventListener("close", function () {
+        document.documentElement.classList.remove("zooming");
+        zoomImg.removeAttribute("src");
+        scry.hidden = true;
+        flip.remove();
+        card = null;
+        if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+      });
+
+      openFromAddress();
+    })();
   </script>"""
 
 
@@ -616,7 +889,7 @@ def deck_placeholders(cmdrs):
     }
 
 
-def own_deck_html(d, is_open, desc=None):
+def own_deck_html(d, desc=None):
     name, ident = d["name"], d["identity"]
     cmdrs = d["commanders"].split(" + ")
     archidekt = ARCHIDEKT + d["archidekt_id"].strip()
@@ -624,12 +897,8 @@ def own_deck_html(d, is_open, desc=None):
     bracket = d["bracket"].strip()
     bracket_text = f"{bracket} ({BRACKET_NAME[bracket]})" if bracket else '<span class="ph">Not set yet</span>'
     if desc:
-        chips = "".join(f'<span class="chip">{e(t)}</span>' for t in desc["themes"])
-        difficulty = e(desc["fields"]["Difficulty"])
         sections = {s: keep_together(h) for s, h in desc["sections"].items()}
     else:
-        chips = "".join(f'<span class="chip ph">{t}</span>' for t in ("Theme one", "Theme two", "Theme three"))
-        difficulty = '<span class="ph">Easy, medium or hard</span>'
         sections = deck_placeholders(cmdrs)
     if d.get("sideboard", "").strip():
         sections = dict(sections)
@@ -639,11 +908,11 @@ def own_deck_html(d, is_open, desc=None):
                    for s in DECK_SECTIONS + (SIDEBOARD,) if s in sections)
     arrow = '<span aria-hidden="true">&nbsp;&#8599;</span>'
     return f"""
-      <details class="deck" id="{slug(name)}" style="--spine: {spine(ident)}"{" open" if is_open else ""}>
+      <details class="deck" name="deck" id="{slug(name)}">
         <summary>
           <span class="head">
             <h3>{e(name)}</h3>
-            <span class="meta">{pips_html(ident)}<span>{e(" + ".join(cmdrs))}</span></span>
+            <span class="meta">{pips_html(ident)}<span>{commanders_html(cmdrs)}</span></span>{row_tags(desc)}
           </span>
           {CHEVRON}
         </summary>
@@ -652,9 +921,7 @@ def own_deck_html(d, is_open, desc=None):
           <div class="text">
           <dl class="facts">
             <div><dt>Colors</dt><dd>{colors_line(ident)}</dd></div>
-            <div><dt>Themes</dt><dd><span class="chips">{chips}</span></dd></div>
             <div><dt>Bracket</dt><dd>{bracket_text}</dd></div>
-            <div><dt>Difficulty</dt><dd>{difficulty}</dd></div>
           </dl>{body}
           <div class="links"><a class="arch" href="{e(archidekt)}">See the full list on Archidekt{arrow}</a><a class="arch" href="{e(spellbook)}">Combos on Commander Spellbook{arrow}</a></div>
           </div>
@@ -694,24 +961,26 @@ def own_decks_page(src, out, decks):
         groups.setdefault(bracket, []).append(d)
     order = sorted((b for b in groups if b), key=float) + ([""] if "" in groups else [])
     parts = []
-    first = True
     for bracket in order:
-        items = []
-        for d in sorted(groups[bracket], key=lambda d: d["name"].lower()):
-            items.append(own_deck_html(d, first, descriptions.get(d["name"])))
-            first = False
+        items = [own_deck_html(d, descriptions.get(d["name"]))
+                 for d in sorted(groups[bracket], key=lambda d: d["name"].lower())]
         label = f"Bracket {bracket}: {BRACKET_NAME[bracket]}" if bracket else NO_BRACKET
         if bracket == SPICY:
-            label = e(SPICY_HEADING)
+            # The heading's characters stay exactly SPICY_HEADING; only the part from "or, " on is
+            # set on a second line of its own, by styling.
+            first_line, or_, rest = SPICY_HEADING.partition("or, ")
+            label = f'{e(first_line)}<span class="aka">{e(or_ + rest)}</span>'
         parts.append(shelf_html(f"bracket-{bracket.replace('.', '-') or 'none'}", label, items,
                                 SPICY_NOTE if bracket == SPICY else ""))
     header = ('\n      <p class="lede">Custom-built Commander decks, grouped by bracket from most casual to most'
               " powerful. Tap one to see how it plays.</p>"
               '\n      <p class="also">Looking for a precon? <a href="../precons/">Click Here</a></p>')
-    page = page_html("Constructed Decks", header, parts, CSS + DECKS_CSS, OPEN_FROM_ADDRESS)
+    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + DECKS_CSS, DECK_SCRIPT,
+                     (CONSTRUCTED_DESCRIPTION, SITE_URL + "constructed/"))
     Path(out).write_text(page, encoding="utf-8")
     print(f"{len(decks)} decks in {len(order)} brackets, {len(descriptions)} with a real explanation"
           f" -> {out} ({len(page):,} characters)")
+    report_pictures()
 
 
 # ---- The top page, linking both ----
@@ -732,15 +1001,17 @@ HOME_CSS = """
   background: linear-gradient(to bottom, var(--m-w) 0% 20%, var(--m-u) 20% 40%, var(--m-b) 40% 60%,
                                          var(--m-r) 60% 80%, var(--m-g) 80% 100%);
 }
-.site:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+@media (hover: hover) {
+  .site:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+}
 .site:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .site-name { font-family: var(--display); font-weight: 680; font-size: 1.1875rem; line-height: 1.2; }
 .site .chev { transform: rotate(-90deg); }
 """
 
 HOME_LINKS = (
-    ("precons/", "Precons"),
-    ("constructed/", "Constructed Decks"),
+    ("precons/", "Preconstructed Decks"),
+    ("constructed/", "Custom-built Decks"),
 )
 
 
@@ -761,8 +1032,10 @@ def main(src, out):
         decks = list(reader)
         columns = reader.fieldnames or []
     if "set_code" in columns:
+        load_card_images()
         precons_page(src, out, decks)
     elif "bracket" in columns:
+        load_card_images()
         own_decks_page(src, out, decks)
     else:
         sys.exit(f"Nothing written. {src} has neither a set_code column (the precon page)"

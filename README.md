@@ -3,10 +3,13 @@
 Three pages of Commander decks, which GitHub Pages publishes from this repository's main branch:
 
 - **REM's Commander Decks**, the top page at https://robmills2.github.io/decks/, links to the other two.
-- **Precon Decks**, at https://robmills2.github.io/decks/precons/, lists the Commander precons Rob lends out. Tap a deck to see what it does.
-- **Constructed Decks**, at https://robmills2.github.io/decks/constructed/, lists the decks Rob built himself, grouped by bracket. Tap a deck to see how it plays.
+- **Preconstructed Decks**, at https://robmills2.github.io/decks/precons/, lists the Commander precons Rob lends out. Tap a deck to see what it does.
+- **Custom-built Decks**, at https://robmills2.github.io/decks/constructed/, lists the decks Rob built himself, grouped by bracket. Tap a deck to see how it plays.
 
 `build.py` makes all three pages, so they share one look. GitHub doesn't run it: after changing a deck list or a description, run it and commit the new page; until then the page stays as it was. If you change `build.py`, rebuild all three pages and check them.
+
+- `lookup_images.py` finds the picture of every card linked in the descriptions, in the cards database (read-only login, no password stored here), and writes them to `card-images.json`, which `build.py` puts on the card links so a tap shows the card in the overlay.
+- Run `python3 lookup_images.py` before building, whenever a description gains or loses a card link; the cards app must be running.
 
 Until November 2026 this repository was called `precons`, and the pages were at https://robmills2.github.io/precons/ and https://robmills2.github.io/precons/decks/. A separate repository, robmills2/precons, now holds only pages that send those old links on to the new addresses, deck links included.
 
@@ -26,7 +29,7 @@ Until November 2026 this repository was called `precons`, and the pages were at 
 
 Only the decks with a file in `precons/descriptions/` have real descriptions; the others show placeholder text. The decks listed in `REAL_LINKS` near the top of `build.py` link to their own Archidekt pages; the others go to Archidekt's list of precons.
 
-## Constructed Decks
+## Custom-built Decks
 
 - `constructed/index.html` is the page.
 - `constructed/decks.tsv` lists the decks: name, bracket (1 to 5, `3.5`, or empty if none is set yet), Archidekt number, commanders, colors, each commander's printing (set and collector number), the deck's sideboard (the cards the Cards app marks as sideboard, joined by ` + `) and the commanders' card image addresses. The list comes from the Cards app (the query is below). A deck's bracket is settled when its explanation is written, and Rob sets the same one on Archidekt.
