@@ -76,11 +76,13 @@ GROUP_NAME = {
 
 # The constructed decks page: constructed/decks.tsv makes constructed/index.html.
 #
-# constructed/decks.tsv has a row for each deck: its name, its bracket (1 to 5, or
-# empty if none is set yet), its Archidekt number, its commanders, its colors,
+# constructed/decks.tsv has a row for each deck: its name, its bracket (1 to 5,
+# 3.5, or empty if none is set yet), its Archidekt number, its commanders, its colors,
 # and each commander's printing and card images (filled in by images.py).
 # The page groups the decks by bracket, lowest first, with the decks that have
-# no bracket last; within a bracket they go in alphabetical order. Each deck
+# no bracket last; Bracket 3.5, Spicy, is not one of Wizards' brackets but Rob's
+# own group, for decks at the top of Bracket 3 that are close to Bracket 4 (see
+# SPICY, below); within a bracket they go in alphabetical order. Each deck
 # links to its list on Archidekt and to its combos on Commander Spellbook.
 #
 # A deck's explanation is constructed/descriptions/<name>.md, named as on the precon
@@ -110,7 +112,14 @@ DECK_SECTIONS = ("What it wants to do", "The commander", "Opening hand", "Key ca
                  "What beats it")
 DECK_FIELDS = ("Themes", "Difficulty")
 SIDEBOARD = "Sideboard"
-BRACKET_NAME = {"1": "Exhibition", "2": "Core", "3": "Upgraded", "4": "Optimized", "5": "cEDH"}
+BRACKET_NAME = {"1": "Exhibition", "2": "Core", "3": "Upgraded", "3.5": "Spicy", "4": "Optimized", "5": "cEDH"}
+# Bracket 3.5, Spicy, is written 3.5 in the bracket column. Its group comes
+# between Bracket 3 and Bracket 4, headed SPICY_HEADING, with SPICY_NOTE in
+# italics under the heading. Each deck's Bracket line reads "3.5 (Spicy)".
+SPICY = "3.5"
+SPICY_HEADING = "Bracket 3.5: Spicy; or, Traversing the (Final) Fantasy"
+SPICY_NOTE = ("These decks are high Bracket 3, close to Bracket 4, and are equal enough in strength"
+              " that they could be played against one another.")
 NO_BRACKET = "No bracket set yet"
 ARCHIDEKT = "https://archidekt.com/decks/"
 SPELLBOOK = "https://commanderspellbook.com/find-my-combos/?deckUrl="
@@ -515,12 +524,13 @@ def page_html(title, header, parts, css=CSS, script=""):
 """
 
 
-def shelf_html(anchor, label, items):
+def shelf_html(anchor, label, items, note=""):
     """One shelf of decks under its label: a set on the precon page, a bracket on the other."""
     n = len(items)
+    note_html = f'\n      <p class="shelf-note"><em>{e(note)}</em></p>' if note else ""
     return f"""
     <section class="set" aria-labelledby="{anchor}">
-      <h2 id="{anchor}"><span>{label}</span><span class="set-count">{n} deck{"" if n == 1 else "s"}</span></h2>
+      <h2 id="{anchor}"><span>{label}</span><span class="set-count">{n} deck{"" if n == 1 else "s"}</span></h2>{note_html}
       <div class="decks">{"".join(items)}
       </div>
     </section>"""
@@ -556,6 +566,7 @@ DECKS_CSS = """
 .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .links .arch { margin-top: 0; }
 .nw { white-space: nowrap; }
+.shelf-note { margin: -.25rem 0 .75rem; color: var(--muted); text-wrap: pretty; }
 """
 
 # Browsers will break a line after the hyphen in -1/-1, leaving "-1/-" at the end of a line, so the
@@ -674,14 +685,14 @@ def own_decks_page(src, out, decks):
         bracket = d["bracket"].strip()
         if bracket and bracket not in BRACKET_NAME:
             sys.exit(f"Nothing written. {src}: {d['name']} has bracket {bracket}."
-                     " A bracket is 1 to 5, or empty if none is set yet.")
+                     f" A bracket is 1 to 5, {SPICY}, or empty if none is set yet.")
         if not d["archidekt_id"].strip().isdigit():
             sys.exit(f"Nothing written. {src}: {d['name']} has no Archidekt number.")
         if slug(d["name"]) in slugs:
             sys.exit(f"Nothing written. {src}: {d['name']} and {slugs[slug(d['name'])]} would have the same link.")
         slugs[slug(d["name"])] = d["name"]
         groups.setdefault(bracket, []).append(d)
-    order = sorted((b for b in groups if b), key=int) + ([""] if "" in groups else [])
+    order = sorted((b for b in groups if b), key=float) + ([""] if "" in groups else [])
     parts = []
     first = True
     for bracket in order:
@@ -690,7 +701,10 @@ def own_decks_page(src, out, decks):
             items.append(own_deck_html(d, first, descriptions.get(d["name"])))
             first = False
         label = f"Bracket {bracket}: {BRACKET_NAME[bracket]}" if bracket else NO_BRACKET
-        parts.append(shelf_html(f"bracket-{bracket or 'none'}", label, items))
+        if bracket == SPICY:
+            label = e(SPICY_HEADING)
+        parts.append(shelf_html(f"bracket-{bracket.replace('.', '-') or 'none'}", label, items,
+                                SPICY_NOTE if bracket == SPICY else ""))
     header = ('\n      <p class="lede">Custom-built Commander decks, grouped by bracket from most casual to most'
               " powerful. Tap one to see how it plays.</p>"
               '\n      <p class="also">Looking for a precon? <a href="../precons/">Click Here</a></p>')
