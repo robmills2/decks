@@ -104,7 +104,8 @@ GROUP_NAME = {
 # A deck with no file shows placeholder text. The build stops without writing
 # anything, and names the file, on the same mistakes as on the precon page.
 # A link to the page that ends in a deck's name, such as #splinter-group,
-# opens that deck.
+# opens that deck. A name with no letters or numbers gets its link name from
+# SLUG_NAMES, below.
 DECK_SECTIONS = ("What it wants to do", "The commander", "Opening hand", "Key cards", "How it wins",
                  "What beats it")
 DECK_FIELDS = ("Themes", "Difficulty")
@@ -141,7 +142,14 @@ def spine(ident):
     return f"linear-gradient(to bottom, {', '.join(stops)})"
 
 
+# Deck names with no letters or numbers to make a link from, and the name used
+# for the deck's link and description file in their place.
+SLUG_NAMES = {"( ͡° ͜ʖ ͡°)": "lenny-face"}
+
+
 def slug(s):
+    if s in SLUG_NAMES:
+        return SLUG_NAMES[s]
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
