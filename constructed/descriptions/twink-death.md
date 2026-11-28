@@ -18,7 +18,7 @@ It's a team sport. Nearly every creature here hands out +1/+1 counters, adds ext
 ## Key cards
 
 - [Ouroboroid](https://scryfall.com/card/eoe/345/ouroboroid) gives every creature you control counters equal to its power at each of your combats, itself included. With a doubler out, it gets out of hand fast.
-- [Maester Seymour](https://scryfall.com/card/fic/68/maester-seymour) and [Zimone, Paradox Sculptor](https://scryfall.com/card/fdn/126/zimone-paradox-sculptor) add counters every combat, and Zimone can double them.
+- [Maester Seymour](https://scryfall.com/card/fic/68/maester-seymour) and [Zimone, Paradox Sculptor](https://scryfall.com/card/fdn/126/zimone-paradox-sculptor) add counters every combat, and Bristly Bill adds one whenever a land enters. Zimone and Bristly Bill can both double them.
 - [Herald of Secret Streams](https://scryfall.com/card/lcc/158/herald-of-secret-streams) makes every creature with a +1/+1 counter unblockable.
 - [Danny Pink](https://scryfall.com/card/who/356/danny-pink) and [Fathom Mage](https://scryfall.com/card/fic/325/fathom-mage) draw as counters land.
 - [Damning Verdict](https://scryfall.com/card/fic/239/damning-verdict) and [Wave Goodbye](https://scryfall.com/card/tmc/46/wave-goodbye) clear every creature without a counter: usually everyone else's.
