@@ -398,14 +398,16 @@ CHEVRON = ('<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5
            ' stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-def row_tags(desc):
+def row_tags(desc, label=True):
     """A closed row's Themes line, and its Difficulty line where the description has one, as plain text.
 
     A deck with no real description shows nothing extra. The precon descriptions have themes only.
+    label=False leaves off the word "Themes:" (the custom-built page, Rob 2026-11-28).
     """
     if not desc:
         return ""
-    lines = [f"Themes: {e(', '.join(desc['themes']))}"]
+    themes = e(', '.join(desc['themes']))
+    lines = [f"Themes: {themes}" if label else themes]
     if "Difficulty" in desc["fields"]:
         lines.append(f"Difficulty: {e(desc['fields']['Difficulty'])}")
     return '\n            <span class="tags">' + "".join(f"<span>{line}</span>" for line in lines) + "</span>"
@@ -912,7 +914,7 @@ def own_deck_html(d, desc=None):
         <summary>
           <span class="head">
             <h3>{e(name)}</h3>
-            <span class="meta">{pips_html(ident)}<span>{commanders_html(cmdrs)}</span></span>{row_tags(desc)}
+            <span class="meta">{pips_html(ident)}<span>{commanders_html(cmdrs)}</span></span>{row_tags(desc, label=False)}
           </span>
           {CHEVRON}
         </summary>
