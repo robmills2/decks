@@ -443,9 +443,29 @@
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/5/5/552fbde6-515d-457e-81c9-d67157eaaf37.jpg?1783921236"
   },
+  "drc/1": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/0/2/02645651-cd55-4bd0-8a4d-fa257270a0e0.jpg?1783907754"
+  },
   "drc/106": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/3/e/3e626e3e-1d08-4d6c-b29b-71157e568b45.jpg?1783907720"
+  },
+  "drc/120": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/7/5/7546b37d-c83a-4632-bebf-cc46d114481f.jpg?1783907715"
+  },
+  "drc/131": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/b/3/b34cdeff-f749-4609-93c8-21608106d099.jpg?1783907711"
+  },
+  "drc/17": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/d/d/dd9ac0f2-2d8f-40fc-97fb-d6e05633405d.jpg?1783907749"
+  },
+  "drc/2": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/f/4/f4b46b1f-0cfe-42cc-aac5-e6912b2f9fd2.jpg?1783907754"
   },
   "drc/52": {
     "back": null,
@@ -458,6 +478,10 @@
   "drc/57": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/c/9/c946b161-0e4f-4c0a-a075-cdcf05504d0b.jpg?1783907735"
+  },
+  "drc/69": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/7/8/78e396a1-a56e-418b-a342-c09a11218a85.jpg?1783907732"
   },
   "drk/76": {
     "back": null,
