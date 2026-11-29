@@ -65,6 +65,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 REAL_LINKS = {
+    "Ahoy Mateys": "https://archidekt.com/decks/5775210/ahoy_mateys_the_lost_caverns_of_ixalan_commander",
+    "Blood Rites": "https://archidekt.com/decks/5775225/blood_rites_the_lost_caverns_of_ixalan_commander",
+    "Explorers of the Deep": "https://archidekt.com/decks/5775230/explorers_of_the_deep_the_lost_caverns_of_ixalan_commander",
+    "Veloci-Ramp-Tor": "https://archidekt.com/decks/5775250/velociramptor_the_lost_caverns_of_ixalan_commander",
     "Blame Game": "https://archidekt.com/decks/6527429/blame_game_murders_at_karlov_manor_commander",
     "Deadly Disguise": "https://archidekt.com/decks/6527467/deadly_disguise_murders_at_karlov_manor_commander",
     "Deep Clue Sea": "https://archidekt.com/decks/6527442/deep_clue_sea_murders_at_karlov_manor_commander",
