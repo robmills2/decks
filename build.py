@@ -79,6 +79,8 @@ REAL_LINKS = {
     "Prismari Artistry": "https://archidekt.com/decks/21319431/prismari_artistry_secrets_of_strixhaven",
     "Quandrix Unlimited": "https://archidekt.com/decks/21319716/quandrix_unlimited_secrets_of_strixhaven",
     "Silverquill Influence": "https://archidekt.com/decks/21319304/silverquill_influence_secrets_of_strixhaven",
+    "Dance of the Elements": "https://archidekt.com/decks/18744843/dance_of_the_elements_lorwyn_eclipsed_commander_deck",
+    "Counter Intelligence": "https://archidekt.com/decks/14420275/counter_intelligence_edge_of_eternities_commander_deck",
 }
 PLACEHOLDER_LINK = "https://archidekt.com/commander-precons"
 SITE = "REM&#8217;s Commander Decks"  # the top page's title, the name in every footer, and the back link
