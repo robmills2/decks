@@ -3,11 +3,11 @@ Difficulty: Medium
 
 ## What it wants to do
 
-So, you read Mrs. Steal Your Girl and decided guys are more your speed. Good choice! Why is this one Bracket 3 when the other is Bracket 2, you ask? Well, to be honest, Kotis is the CEO of Diamond Crystal. A cardiologist's worst nightmare. Voltron does that to a table. But worse, Kotis is indestructible, resisting many removal spells, and it can steal/play lots of cards very early.
+So, you read Mrs. Steal Your Girl and decided guys are more your speed. Good choice! Why is this one Bracket 3 when the other is Bracket 2, you ask? Kotis is the CEO of Diamond Crystal. A cardiologist's worst nightmare. Voltron does that to a table. But worse, Kotis is sticky, and it can steal and play lots of cards very early.
 
 ## The commander
 
-[Kotis, the Fangkeeper](https://scryfall.com/card/tdm/202/kotis-the-fangkeeper) is a 2/1 for four that is hard to kill: it's indestructible, so damage and destroy effects do nothing, and it walks out of the deck's own wipe, [Singularity Rupture](https://scryfall.com/card/eoe/228/singularity-rupture). Exile, shrinking and bounce still work on it. It costs one each of blue, black and green, so the mana matters.
+[Kotis, the Fangkeeper](https://scryfall.com/card/tdm/202/kotis-the-fangkeeper) is a 2/1 for four. When it deals combat damage to a player, it exiles that many cards from their library, and you may cast any of them for free if each costs no more than the damage. It's also indestructible, so damage and destroy effects do nothing, and it walks out of the deck's own wipe, [Singularity Rupture](https://scryfall.com/card/eoe/228/singularity-rupture). Exile, shrinking and bounce still work on it. It costs one each of blue, black and green, so the mana matters.
 
 ## Opening hand
 
