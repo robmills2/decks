@@ -74,6 +74,10 @@ REAL_LINKS = {
     "Doom Prevails": "https://archidekt.com/decks/23394508/doom_prevails_marvel_super_heroes",
     "The Fantastic Four": "https://archidekt.com/decks/23366791/the_fantastic_four_marvel_super_heroes",
     "Wakanda Forever": "https://archidekt.com/decks/23426916/wakanda_forever_marvel_super_heroes",
+    "Lorehold Spirit": "https://archidekt.com/decks/21319610/lorehold_spirit_secrets_of_strixhaven",
+    "Prismari Artistry": "https://archidekt.com/decks/21319431/prismari_artistry_secrets_of_strixhaven",
+    "Quandrix Unlimited": "https://archidekt.com/decks/21319716/quandrix_unlimited_secrets_of_strixhaven",
+    "Silverquill Influence": "https://archidekt.com/decks/21319304/silverquill_influence_secrets_of_strixhaven",
 }
 PLACEHOLDER_LINK = "https://archidekt.com/commander-precons"
 SITE = "REM&#8217;s Commander Decks"  # the top page's title, the name in every footer, and the back link
