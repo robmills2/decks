@@ -65,6 +65,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 REAL_LINKS = {
+    "Abzan Armor": "https://archidekt.com/decks/12124776/abzan_armor_tarkir_dragonstorm_commander",
+    "Mardu Surge": "https://archidekt.com/decks/12020252/mardu_surge_tarkir_dragonstorm_commander",
+    "Sultai Arisen": "https://archidekt.com/decks/12028998/sultai_arisen_tarkir_dragonstorm_commander",
+    "Temur Roar": "https://archidekt.com/decks/12124803/temur_roar_tarkir_dragonstorm_commander",
     "Turtle Power!": "https://archidekt.com/decks/20105223/turtle_power_teenage_mutant_ninja_turtles_commander_deck",
     "Federation Fleet": "https://archidekt.com/decks/27859380/federation_fleet_star_trek_commander",
     "Klingon Fury": "https://archidekt.com/decks/27883780/klingon_fury_star_trek_commander",
