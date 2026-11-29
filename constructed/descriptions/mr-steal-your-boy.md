@@ -3,7 +3,7 @@ Difficulty: Medium
 
 ## What it wants to do
 
-Think of Kotis's combat damage as a budget. Two buys a cheap spell off the top of an opponent's library. Ten buys nearly anything. Each point exiles a card from that player's library, and you may cast any of them for free, as long as each costs no more than the damage dealt. The deck stacks Auras, equipment and tricks on Kotis to raise the budget, and counters whatever tries to stop it.
+So, you read Mrs. Steal Your Girl and decided guys are more your speed. Good choice! Why is this one Bracket 3 when the other is Bracket 2, you ask? Well, to be honest, Kotis is the CEO of Diamond Crystal. A cardiologist's worst nightmare. Voltron does that to a table. But worse, Kotis is indestructible, resisting many removal spells, and it can steal/play lots of cards very early.
 
 ## The commander
 
