@@ -1411,13 +1411,33 @@
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/9/2/9213d580-7953-455f-abbe-99d3db2705cf.jpg?1783944538"
   },
+  "msc/1": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/d/8/d8e13ecb-98be-4d9b-86a2-24eaa98f7f0d.jpg?1783903304"
+  },
+  "msc/100": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/b/f/bf5b410f-d6cb-4a74-a975-372975cf21f6.jpg?1783903261"
+  },
   "msc/125": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/4/1/41d45a8a-ea1d-4fbc-86d2-5d6340f3b639.jpg?1783903251"
   },
+  "msc/152": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/5/6/561caecd-e065-48f6-8fde-85b938794ed3.jpg?1783903239"
+  },
+  "msc/154": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/a/3/a3b0c460-1a5f-4e22-a594-34905117169c.jpg?1783903237"
+  },
   "msc/170": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/4/9/492c2f9a-51e7-4e0f-9899-23bf43ea988b.jpg?1783903230"
+  },
+  "msc/2": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/f/1/f1d80509-ece1-4b6d-bfe5-c6d003f581cf.jpg?1783903304"
   },
   "msc/209": {
     "back": null,
@@ -1427,9 +1447,33 @@
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/1/d/1d8b007b-3169-4ee3-80c7-781fc096fc7a.jpg?1783903215"
   },
+  "msc/23": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/6/b/6b971f0b-42de-46bc-8e26-51eb5be447ec.jpg?1783903294"
+  },
   "msc/278": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/c/e/ce9347e8-962f-4fc1-808f-b59ac751de13.jpg?1783903190"
+  },
+  "msc/3": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/b/f/bf7b63ef-c7b4-4001-b64a-c7443f5268ba.jpg?1783903303"
+  },
+  "msc/33": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/9/4/94af0633-59c6-4893-ab44-232d37573dde.jpg?1783903295"
+  },
+  "msc/4": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/b/a/ba5167e4-27b1-4f55-8282-7b5bd6de611a.jpg?1783903304"
+  },
+  "msc/45": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/7/9/799554d1-d1fb-4206-af9a-80d3582bedc0.jpg?1783903288"
+  },
+  "msc/63": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/8/c/8c62621f-20b2-4950-a74a-7c2e4fc02e54.jpg?1783903278"
   },
   "msc/734": {
     "back": null,
@@ -1438,6 +1482,22 @@
   "msc/8": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/3/a/3a9df9dd-a480-406c-ba28-94895fbfb574.jpg?1783903301"
+  },
+  "msc/81": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/9/a/9a19d4ec-399a-4371-acc3-0956dd4dcb84.jpg?1783903269"
+  },
+  "msc/86": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/c/0/c0cd3d41-909b-4f20-a44b-db82807d10ae.jpg?1783903269"
+  },
+  "msc/89": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/1/8/18ee486e-dc25-4de7-a71f-f11fdf100176.jpg?1783903267"
+  },
+  "msc/95": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/b/b/bb9efb2e-3fe8-4f21-82c5-e089d835bdd5.jpg?1783903265"
   },
   "msh/177": {
     "back": null,
@@ -2046,6 +2106,22 @@
   "trc/81": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/7/c/7c7d8bbd-7ee3-4e02-9978-403a84c29fe5.jpg?1793197401"
+  },
+  "trc/84": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/1/f/1fc05320-c8f8-4acd-8bac-86c4156352d2.jpg?1794300064"
+  },
+  "trc/85": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/6/b/6b5d9bd2-cc78-4c30-b6ee-65b76c60a588.jpg?1794300042"
+  },
+  "trc/96": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/9/e/9e4364a4-6dac-4eea-be75-9f8ce1b3e334.jpg?1794300053"
+  },
+  "trc/97": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/1/b/1b2e5971-d31c-4f6d-9bee-4b13a402e798.jpg?1794300032"
   },
   "trc/98": {
     "back": null,

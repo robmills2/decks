@@ -41,6 +41,10 @@ three headings, each with its text under it:
     Links are written [the words to show](https://the.address).
     **Two asterisks** make bold, and *one asterisk* makes italics.
 
+A precon that lets you choose among several commanders, or that has two
+partner commanders, may also have "## Choosing a commander", which shows
+after "The commander" (see CHOOSING below). Other precons leave it out.
+
 Nothing else in Markdown is understood; it shows on the page as typed.
 The build stops without writing anything, and names the file, if a file
 matches no deck, has a heading it doesn't know, leaves a part out, has
@@ -66,6 +70,10 @@ REAL_LINKS = {
     "Landing Party": "https://archidekt.com/decks/28009052/landing_party_star_trek_commander",
     "We Are the Borg": "https://archidekt.com/decks/27814567/we_are_the_borg_star_trek_commander",
     "Multiverse Reforged": "https://archidekt.com/decks/26484365/multiverse_reforged_reality_fracture",
+    "Avengers Assemble": "https://archidekt.com/decks/23342365/avengers_assemble_marvel_super_heroes",
+    "Doom Prevails": "https://archidekt.com/decks/23394508/doom_prevails_marvel_super_heroes",
+    "The Fantastic Four": "https://archidekt.com/decks/23366791/the_fantastic_four_marvel_super_heroes",
+    "Wakanda Forever": "https://archidekt.com/decks/23426916/wakanda_forever_marvel_super_heroes",
 }
 PLACEHOLDER_LINK = "https://archidekt.com/commander-precons"
 SITE = "REM&#8217;s Commander Decks"  # the top page's title, the name in every footer, and the back link
@@ -76,6 +84,10 @@ PRECONS_DESCRIPTION = "Preconstructed Commander decks grouped by set"
 CONSTRUCTED_TITLE = "Custom-built Decks"
 CONSTRUCTED_DESCRIPTION = "Custom-built Commander decks grouped by bracket"
 SECTIONS = ("What it wants to do", "The commander", "Standout mechanic")
+# A precon whose box offers a choice of commanders, as The Fantastic Four does, or a pair of partners, as
+# Turtle Power! does, may also have this section, shown after "The commander": a sentence on each choice.
+# The other precons leave it out (Rob, 2026-11-28).
+CHOOSING = "Choosing a commander"
 LINK = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
 
 # A link to a card's page on Scryfall: https://scryfall.com/card/<set>/<number>/<slug>. lookup_images.py reads
@@ -427,6 +439,8 @@ def deck_html(d, desc=None):
     cards = cards_html(d, cmdrs)
     if desc:
         wants, about, mechanic = (desc["sections"][s] for s in SECTIONS)
+        if CHOOSING in desc["sections"]:
+            about += f'\n          <h4>{CHOOSING}</h4>\n          {desc["sections"][CHOOSING]}'
     else:
         wants = ('<p class="ph">Two or three sentences on how this deck wins and what a good turn looks like,'
                  ' written for someone who has never played it.</p>')
@@ -715,7 +729,7 @@ def shelf_html(anchor, label, items, note=""):
 
 def precons_page(src, out, decks):
     try:
-        descriptions = load_descriptions(Path(src).parent / "descriptions", decks)
+        descriptions = load_descriptions(Path(src).parent / "descriptions", decks, optional=(CHOOSING,))
     except DescriptionError as err:
         sys.exit(f"Nothing written. {err}")
     sets = [(k, list(g)) for k, g in groupby(decks, key=lambda d: (d["set_code"], d["set_name"]))]

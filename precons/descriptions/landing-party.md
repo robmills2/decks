@@ -6,7 +6,7 @@ Landing Party explores. The plan is to get as many lands into play as fast as yo
 
 ## The commander
 
-Spock beams in a bonus every time he enters or attacks: he reveals the top card of your library and lets you cast it for free if it costs no more than the number of differently named lands you control. A land goes straight onto the battlefield instead, and anything you don't use, you draw. If you'd rather fly, Captain Kirk can take command: he fetches the Starship Enterprise and makes your Spacecraft bigger.
+Spock beams in a bonus every time he enters or attacks: he reveals the top card of your library and lets you cast it for free if it costs no more than the number of differently named lands you control. A land goes straight onto the battlefield instead, and anything you don't use, you draw. If you'd rather fly, [Captain Kirk](https://scryfall.com/card/trc/85/captain-kirk-boldly-going) can take command: he fetches the Starship Enterprise and makes your Spacecraft bigger.
 
 ## Standout mechanic
 

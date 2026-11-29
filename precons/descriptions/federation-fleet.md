@@ -6,7 +6,7 @@ Federation Fleet is a crew of Star Trek legends backed by a fleet of starships. 
 
 ## The commander
 
-Picard draws you a card whenever another artifact or legendary card costing 3 or more mana comes into play on your side. That's almost every character and ship in the deck, so your hand stays full. Captain Janeway, also in the deck, can be the commander instead for a more aggressive game.
+Picard draws you a card whenever another artifact or legendary card costing 3 or more mana comes into play on your side. That's almost every character and ship in the deck, so your hand stays full. [Captain Janeway](https://scryfall.com/card/trc/84/captain-janeway-endgame), also in the deck, can be the commander instead for a more aggressive game.
 
 ## Standout mechanic
 

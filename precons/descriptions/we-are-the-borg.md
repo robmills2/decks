@@ -6,7 +6,7 @@ Every creature in this deck is a Borg, and the Borg share everything: more than 
 
 ## The commander
 
-The Borg Queen gives your artifact creatures +2/+2, and whenever she arrives or attacks, she digs into an opponent's library for its first creature and adds it to your forces. Getting her out is the hard part, so protect her once she lands. If seven mana is too long a wait, Locutus of Borg makes a four-mana commander instead: every artifact creature of yours that hits a player brings another Borg token with it.
+The Borg Queen gives your artifact creatures +2/+2, and whenever she arrives or attacks, she digs into an opponent's library for its first creature and adds it to your forces. Getting her out is the hard part, so protect her once she lands. If seven mana is too long a wait, [Locutus of Borg](https://scryfall.com/card/trc/97/locutus-of-borg) makes a four-mana commander instead: every artifact creature of yours that hits a player brings another Borg token with it.
 
 ## Standout mechanic
 

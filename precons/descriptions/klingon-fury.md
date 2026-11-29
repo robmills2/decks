@@ -6,7 +6,7 @@ Klingon Fury never stops attacking. It gets cheap Warriors onto the table early,
 
 ## The commander
 
-Worf arrives with a 2/1 Klingon Warrior that can attack right away. Whenever you attack, he exiles the top card of your library for each opponent you attacked, and you can play those cards until the end of your next turn. Kor, the deck's backup commander, takes a different route: each time you attack, he lets you sacrifice one of your creatures to draw a card and make your Klingons and Warriors bigger.
+Worf arrives with a 2/1 Klingon Warrior that can attack right away. Whenever you attack, he exiles the top card of your library for each opponent you attacked, and you can play those cards until the end of your next turn. [Kor](https://scryfall.com/card/trc/96/kor-cause-of-vengeance), the deck's backup commander, takes a different route: each time you attack, he lets you sacrifice one of your creatures to draw a card and make your Klingons and Warriors bigger.
 
 ## Standout mechanic
 
