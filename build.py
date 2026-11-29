@@ -695,6 +695,9 @@ def page_html(title, header, parts, css=CSS, script="", preview=None):
 <meta name="theme-color" content="#ECEFEB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
 <title>{title}</title>{tags}
+<link rel="icon" href="/decks/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/decks/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/decks/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..800&amp;display=swap">
@@ -739,6 +742,7 @@ def precons_page(src, out, decks):
         parts.append(shelf_html(f"set-{code}", e(set_name), items))
     header = ('\n      <p class="lede">Preconstructed Commander decks you can borrow, grouped by set.'
               " Tap one to see what it does.</p>"
+              '\n      <p class="also">These deck descriptions were written by AI.</p>'
               '\n      <p class="also">Looking for a constructed deck? <a href="../constructed/">Click Here</a></p>')
     page = page_html(PRECONS_TITLE, header, parts, CSS + CARD_CSS, DECK_SCRIPT,
                      (PRECONS_DESCRIPTION, SITE_URL + "precons/"))
