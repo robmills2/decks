@@ -65,6 +65,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 REAL_LINKS = {
+    "Hail, Caesar": "https://archidekt.com/decks/6821707/hail_caesar_fallout",
+    "Mutant Menace": "https://archidekt.com/decks/6834477/mutant_menace_fallout",
+    "Science!": "https://archidekt.com/decks/6846971/science_fallout",
+    "Scrappy Survivors": "https://archidekt.com/decks/6810925/scrappy_survivors_fallout",
     "Most Wanted": "https://archidekt.com/decks/7261488/most_wanted_outlaws_of_thunder_junction_commander",
     "Animated Army": "https://archidekt.com/decks/8497473/animated_army_bloomburrow_commander",
     "Family Matters": "https://archidekt.com/decks/8460543/family_matters_bloomburrow_commander",
