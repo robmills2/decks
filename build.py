@@ -65,6 +65,7 @@ REAL_LINKS = {
     "Klingon Fury": "https://archidekt.com/decks/27883780/klingon_fury_star_trek_commander",
     "Landing Party": "https://archidekt.com/decks/28009052/landing_party_star_trek_commander",
     "We Are the Borg": "https://archidekt.com/decks/27814567/we_are_the_borg_star_trek_commander",
+    "Multiverse Reforged": "https://archidekt.com/decks/26484365/multiverse_reforged_reality_fracture",
 }
 PLACEHOLDER_LINK = "https://archidekt.com/commander-precons"
 SITE = "REM&#8217;s Commander Decks"  # the top page's title, the name in every footer, and the back link
