@@ -78,7 +78,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
   display: inline-block; padding: .75rem 0; margin: -.75rem 0; color: var(--muted); text-underline-offset: .15em;
 }
 .back a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
-.lede { margin: .75rem 0 0; max-width: 34ch; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
+/* The header is as wide as the page's title, and the intro text wraps to that width, not a fixed measure
+   (Rob, 2026-11-28): width 0 keeps the text from widening the header, min-width fills it. */
+.top { width: fit-content; max-width: 100%; }
+.lede { margin: .75rem 0 0; width: 0; min-width: 100%; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
+.lede .ai { font-size: .875em; font-style: italic; }
 .also { margin: .5rem 0 0; color: var(--muted); }
 .also a { color: var(--accent); text-underline-offset: .15em; }
 .set { margin-top: 2.25rem; }
@@ -227,8 +231,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
     <header class="top">
       <p class="back"><a href="../">REM&#8217;s Commander Decks</a></p>
       <h1>Preconstructed Decks</h1>
-      <p class="lede">Preconstructed Commander decks you can borrow, grouped by set. Tap one to see what it does.</p>
-      <p class="also">These deck descriptions were written by AI.</p>
+      <p class="lede">Preconstructed Commander decks you can borrow, grouped by set. Tap one to see what it does. <span class="ai">These deck descriptions were written by AI.</span></p>
       <p class="also">Looking for a constructed deck? <a href="../constructed/">Click Here</a></p>
     </header>
     <section class="set" aria-labelledby="set-trc">
@@ -239,7 +242,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>Federation Fleet</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White, blue and red"><span class="pip pip-w">W</span><span class="pip pip-u">U</span><span class="pip pip-r">R</span></span><span><strong>Jean-Luc Picard, Luminary</strong></span></span>
-            <span class="tags"><span>Themes: Card draw, Legendary characters, Spacecraft</span></span>
+            <span class="tags"><span>Card draw, Legendary characters, Spacecraft</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -264,7 +267,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>Klingon Fury</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White, black and red"><span class="pip pip-w">W</span><span class="pip pip-b">B</span><span class="pip pip-r">R</span></span><span><strong>Worf, Defiant Commander</strong></span></span>
-            <span class="tags"><span>Themes: All-out attacks, Klingon Warriors, Team boosts</span></span>
+            <span class="tags"><span>All-out attacks, Klingon Warriors, Team boosts</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -289,7 +292,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>Landing Party</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White, blue and green"><span class="pip pip-w">W</span><span class="pip pip-u">U</span><span class="pip pip-g">G</span></span><span><strong>Commander Spock</strong></span></span>
-            <span class="tags"><span>Themes: Extra lands, Landfall, Free spells</span></span>
+            <span class="tags"><span>Extra lands, Landfall, Free spells</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -314,7 +317,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>We Are the Borg</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White, blue and black"><span class="pip pip-w">W</span><span class="pip pip-u">U</span><span class="pip pip-b">B</span></span><span><strong>The Borg Queen</strong></span></span>
-            <span class="tags"><span>Themes: Artifact creatures, Borg tokens, Stealing creatures</span></span>
+            <span class="tags"><span>Artifact creatures, Borg tokens, Stealing creatures</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -344,7 +347,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>Multiverse Reforged</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White, blue, black and red"><span class="pip pip-w">W</span><span class="pip pip-u">U</span><span class="pip pip-b">B</span><span class="pip pip-r">R</span></span><span><strong>Jace, Multiverse Architect</strong></span></span>
-            <span class="tags"><span>Themes: Polymorph, Tokens, Big creatures</span></span>
+            <span class="tags"><span>Polymorph, Tokens, Big creatures</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -374,7 +377,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>Avengers Assemble</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White, blue and red"><span class="pip pip-w">W</span><span class="pip pip-u">U</span><span class="pip pip-r">R</span></span><span><strong>Captain America, Team Leader</strong></span></span>
-            <span class="tags"><span>Themes: Heroes, +1/+1 counters</span></span>
+            <span class="tags"><span>Heroes, +1/+1 counters</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -399,7 +402,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>Doom Prevails</h3>
             <span class="meta"><span class="pips" role="img" aria-label="Blue, black and red"><span class="pip pip-u">U</span><span class="pip pip-b">B</span><span class="pip pip-r">R</span></span><span><strong>Doctor Doom, King of Latveria</strong></span></span>
-            <span class="tags"><span>Themes: Villains, Connive, Discard payoffs</span></span>
+            <span class="tags"><span>Villains, Connive, Discard payoffs</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -424,7 +427,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>The Fantastic Four</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White, blue, red and green"><span class="pip pip-w">W</span><span class="pip pip-u">U</span><span class="pip pip-r">R</span><span class="pip pip-g">G</span></span><span><strong>Mister Fantastic</strong></span></span>
-            <span class="tags"><span>Themes: Noncreature spells, Rebound</span></span>
+            <span class="tags"><span>Noncreature spells, Rebound</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
@@ -457,7 +460,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <span class="head">
             <h3>Wakanda Forever</h3>
             <span class="meta"><span class="pips" role="img" aria-label="White and green"><span class="pip pip-w">W</span><span class="pip pip-g">G</span></span><span><strong>T&#x27;Challa, the Black Panther</strong></span></span>
-            <span class="tags"><span>Themes: Big artifacts, The monarch</span></span>
+            <span class="tags"><span>Big artifacts, The monarch</span></span>
           </span>
           <svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>

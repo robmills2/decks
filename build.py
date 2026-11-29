@@ -415,7 +415,7 @@ def row_tags(desc, label=True):
     """A closed row's Themes line, and its Difficulty line where the description has one, as plain text.
 
     A deck with no real description shows nothing extra. The precon descriptions have themes only.
-    label=False leaves off the word "Themes:" (the custom-built page, Rob 2026-11-28).
+    label=False leaves off the word "Themes:" (both deck pages now; Rob, 2026-11-28).
     """
     if not desc:
         return ""
@@ -452,7 +452,7 @@ def deck_html(d, desc=None):
         <summary>
           <span class="head">
             <h3>{e(name)}</h3>
-            <span class="meta">{pips}<span>{commanders_html(cmdrs)}</span></span>{row_tags(desc)}
+            <span class="meta">{pips}<span>{commanders_html(cmdrs)}</span></span>{row_tags(desc, label=False)}
           </span>
           {CHEVRON}
         </summary>
@@ -534,7 +534,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
   display: inline-block; padding: .75rem 0; margin: -.75rem 0; color: var(--muted); text-underline-offset: .15em;
 }
 .back a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
-.lede { margin: .75rem 0 0; max-width: 34ch; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
+/* The header is as wide as the page's title, and the intro text wraps to that width, not a fixed measure
+   (Rob, 2026-11-28): width 0 keeps the text from widening the header, min-width fills it. */
+.top { width: fit-content; max-width: 100%; }
+.lede { margin: .75rem 0 0; width: 0; min-width: 100%; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
+.lede .ai { font-size: .875em; font-style: italic; }
 .also { margin: .5rem 0 0; color: var(--muted); }
 .also a { color: var(--accent); text-underline-offset: .15em; }
 .set { margin-top: 2.25rem; }
@@ -741,8 +745,8 @@ def precons_page(src, out, decks):
         items = [deck_html(d, descriptions.get(d["name"])) for d in group]
         parts.append(shelf_html(f"set-{code}", e(set_name), items))
     header = ('\n      <p class="lede">Preconstructed Commander decks you can borrow, grouped by set.'
-              " Tap one to see what it does.</p>"
-              '\n      <p class="also">These deck descriptions were written by AI.</p>'
+              " Tap one to see what it does."
+              ' <span class="ai">These deck descriptions were written by AI.</span></p>'
               '\n      <p class="also">Looking for a constructed deck? <a href="../constructed/">Click Here</a></p>')
     page = page_html(PRECONS_TITLE, header, parts, CSS + CARD_CSS, DECK_SCRIPT,
                      (PRECONS_DESCRIPTION, SITE_URL + "precons/"))
