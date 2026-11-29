@@ -65,6 +65,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 REAL_LINKS = {
+    "Death Toll": "https://archidekt.com/decks/9189676/death_toll_duskmourn_house_of_horror_commander",
+    "Endless Punishment": "https://archidekt.com/decks/9189744/endless_punishment_duskmourn_house_of_horror_commander",
+    "Jump Scare!": "https://archidekt.com/decks/9150668/jump_scare_duskmourn_house_of_horror_commander",
+    "Miracle Worker": "https://archidekt.com/decks/9166525/miracle_worker_duskmourn_house_of_horror_commander",
     "Calling All Angels": "https://archidekt.com/decks/26549829/calling_all_angels_foundations_commander",
     "Keen Engineering": "https://archidekt.com/decks/26549969/keen_engineering_foundations_commander",
     "Reign of Dragons": "https://archidekt.com/decks/26550173/reign_of_dragons_foundations_commander",
