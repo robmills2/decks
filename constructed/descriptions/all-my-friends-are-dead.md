@@ -1,4 +1,4 @@
-Themes: Reanimation, Sacrifice, Hitting players
+Themes: Reanimator, Sacrifice, Pingers
 Difficulty: Hard
 
 ## What it wants to do

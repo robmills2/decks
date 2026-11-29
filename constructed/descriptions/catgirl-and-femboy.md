@@ -1,4 +1,4 @@
-Themes: Control, Draining the table
+Themes: Control, Pingers, Draw
 Difficulty: Hard
 
 ## What it wants to do

@@ -1,4 +1,4 @@
-Themes: Rats, Aristocrats, Gary from SpongeBob
+Themes: Rats, Sacrifice, Burn
 Difficulty: Medium
 
 ## What it wants to do

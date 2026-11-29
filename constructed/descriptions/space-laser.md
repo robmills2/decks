@@ -1,4 +1,4 @@
-Themes: Sacrificing lands, Lands from the graveyard, Landfall tokens
+Themes: Pingers, Graveyard, Landfall
 Difficulty: Hard
 
 ## What it wants to do

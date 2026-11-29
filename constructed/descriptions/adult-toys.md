@@ -1,4 +1,4 @@
-Themes: Equipment, Commander damage, Protecting Cloud
+Themes: Voltron, Equipment
 Difficulty: Medium
 
 ## What it wants to do

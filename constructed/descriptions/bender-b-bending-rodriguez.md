@@ -1,4 +1,4 @@
-Themes: Rolling dice, Robot tokens
+Themes: Die Roll, Tokens
 Difficulty: Medium
 
 ## What it wants to do

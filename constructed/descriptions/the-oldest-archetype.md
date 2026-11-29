@@ -1,4 +1,4 @@
-Themes: Doubling the Goblin horde, Damage when creatures enter, Haste
+Themes: Goblins, Go-wide, Pingers
 Difficulty: Medium
 
 ## What it wants to do

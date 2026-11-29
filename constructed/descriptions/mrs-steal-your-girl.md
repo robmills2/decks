@@ -1,4 +1,4 @@
-Themes: Elves, Faeries, Stealing cards
+Themes: Theft, Elves, Faeries
 Difficulty: Medium
 
 ## What it wants to do

@@ -1,4 +1,4 @@
-Themes: Gaining life in small bites, Breeding Pests and Insects, Growing the whole swarm
+Themes: +1/+1 Counters, Lifegain, Tokens
 Difficulty: Medium
 
 ## What it wants to do

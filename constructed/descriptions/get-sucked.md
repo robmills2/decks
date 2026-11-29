@@ -1,4 +1,4 @@
-Themes: Gaining life, Draining opponents, Vampires
+Themes: Lifedrain, Vampires, Combo
 Difficulty: Medium
 
 ## What it wants to do

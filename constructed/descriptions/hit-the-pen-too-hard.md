@@ -1,4 +1,4 @@
-Themes: Spreading -1/-1 counters, Stealing creatures, Chain reactions
+Themes: -1/-1 Counters, Combo, Theft
 Difficulty: Hard
 
 ## What it wants to do

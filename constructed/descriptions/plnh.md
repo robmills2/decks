@@ -1,4 +1,4 @@
-Themes: Making everyone draw, Punishing draws, Life drain
+Themes: Group Slug
 Difficulty: Medium
 
 ## What it wants to do

@@ -1,4 +1,4 @@
-Themes: Casting cheap spells, Multiplying Monks, Combat buffs
+Themes: Spellslinger, Prowess, Pingers
 Difficulty: Hard
 
 ## What it wants to do

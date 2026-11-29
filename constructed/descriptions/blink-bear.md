@@ -1,4 +1,4 @@
-Themes: Blinking your commander, Stacking Shrines, Spirit tokens
+Themes: Shrines, Blink, Pingers
 Difficulty: Hard
 
 ## What it wants to do

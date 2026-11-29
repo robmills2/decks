@@ -1,4 +1,4 @@
-Themes: +1/+1 counters, +1/+1 counters, +1/+1 counters
+Themes: +1/+1 Counters
 Difficulty: Medium
 
 ## What it wants to do

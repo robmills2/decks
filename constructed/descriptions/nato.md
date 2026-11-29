@@ -1,4 +1,4 @@
-Themes: Allies, Doubled triggers, Tokens
+Themes: Allies, Triggered Abilities
 Difficulty: Medium
 
 ## What it wants to do

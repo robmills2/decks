@@ -1,4 +1,4 @@
-Themes: Mana rocks, Big creatures
+Themes: Ramp, Artifacts
 Difficulty: Easy
 
 ## What it wants to do

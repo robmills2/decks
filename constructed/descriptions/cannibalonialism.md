@@ -1,4 +1,4 @@
-Themes: Sacrificing your own creatures, Draining on each death, Bringing back the dead
+Themes: Aristocrats, Reanimator, Lifedrain
 Difficulty: Medium
 
 ## What it wants to do

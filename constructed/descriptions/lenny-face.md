@@ -1,4 +1,4 @@
-Themes: Ramp, Untapping, Damage multipliers
+Themes: Burn, Ramp, Chaos
 Difficulty: Medium
 
 ## What it wants to do

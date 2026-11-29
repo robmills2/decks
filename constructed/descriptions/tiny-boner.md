@@ -1,4 +1,4 @@
-Themes: Making everyone discard, Punishing discards, Stealing from graveyards
+Themes: Discard, Theft
 Difficulty: Hard
 
 ## What it wants to do

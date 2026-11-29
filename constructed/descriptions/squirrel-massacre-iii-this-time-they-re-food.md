@@ -1,4 +1,4 @@
-Themes: Making and eating Food, Building a Squirrel horde, Draining the table
+Themes: Tokens, Pingers, Squirrels
 Difficulty: Hard
 
 ## What it wants to do

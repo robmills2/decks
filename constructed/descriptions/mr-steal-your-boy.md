@@ -1,4 +1,4 @@
-Themes: Stealing cards, Auras and equipment, Protecting Kotis
+Themes: Voltron, Theft
 Difficulty: Medium
 
 ## What it wants to do

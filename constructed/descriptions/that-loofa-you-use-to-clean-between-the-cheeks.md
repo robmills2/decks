@@ -1,4 +1,4 @@
-Themes: Legendary creatures, Casting legends for free, Attacking with giants
+Themes: Legends, Go-wide, Planeswalkers
 Difficulty: Medium
 
 ## What it wants to do

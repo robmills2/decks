@@ -1,4 +1,4 @@
-Themes: +1/+1 counters, Opening Attractions, Commander damage
+Themes: +1/+1 Counters, Attractions, Voltron
 Difficulty: Medium
 
 ## What it wants to do

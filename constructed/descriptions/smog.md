@@ -1,4 +1,4 @@
-Themes: Treasure, Hitting your own commander, Burn
+Themes: Treasure, Burn
 Difficulty: Hard
 
 ## What it wants to do

@@ -1,4 +1,4 @@
-Themes: Milling, Untapping your commander, Casting from the graveyard
+Themes: Tap/Untap, Mill, Self-Mill
 Difficulty: Hard
 
 ## What it wants to do
