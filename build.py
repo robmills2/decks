@@ -736,6 +736,7 @@ def precons_page(src, out, decks):
 # ---- The constructed decks page ----
 
 DECKS_CSS = """
+.tags { flex-direction: column; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .links .arch { margin-top: 0; }
 .nw { white-space: nowrap; }
