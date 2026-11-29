@@ -99,6 +99,10 @@ REAL_LINKS = {
     "Silverquill Influence": "https://archidekt.com/decks/21319304/silverquill_influence_secrets_of_strixhaven",
     "Dance of the Elements": "https://archidekt.com/decks/18744843/dance_of_the_elements_lorwyn_eclipsed_commander_deck",
     "Counter Intelligence": "https://archidekt.com/decks/14420275/counter_intelligence_edge_of_eternities_commander_deck",
+    "Creative Energy": "https://archidekt.com/decks/7858224/creative_energy_modern_horizons_3_commander",
+    "Eldrazi Incursion": "https://archidekt.com/decks/7858209/eldrazi_incursion_modern_horizons_3_commander",
+    "Graveyard Overdrive": "https://archidekt.com/decks/7869831/graveyard_overdrive_modern_horizons_3_commander",
+    "Tricky Terrain": "https://archidekt.com/decks/7858153/tricky_terrain_modern_horizons_3_commander",
 }
 PLACEHOLDER_LINK = "https://archidekt.com/commander-precons"
 SITE = "REM&#8217;s Commander Decks"  # the top page's title, the name in every footer, and the back link
