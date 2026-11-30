@@ -519,7 +519,7 @@ def deck_html(d, desc=None):
           {about}
           <h4>{SECTIONS[2]}</h4>
           {mechanic}
-          <a class="arch" href="{href}">See the full list on Archidekt<span aria-hidden="true">&nbsp;&#8599;</span></a>
+          <a class="arch" href="{href}">See the full list on Archidekt<svg class="go" aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div></div>
       </details>"""
@@ -753,6 +753,9 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
   border-radius: 999px; background: var(--ink); color: var(--sheet); font-weight: 700; text-decoration: none;
 }
 .text > .arch { justify-self: start; }
+/* The arrow on a link that leaves the site: drawn, not the ↗ character, which iPhones show as a blue emoji
+   and other fonts draw too thin. It takes the button's text color. */
+.arch .go { width: 1.05em; height: 1.05em; margin-left: .5em; flex: none; }
 @media (hover: hover) {
   .arch:hover { background: var(--coral); color: var(--navy); }
 }
@@ -1090,7 +1093,7 @@ def own_deck_html(d, desc=None):
                                        ' when you do.</p>')
     body = "".join(f"\n          <h4>{s}</h4>\n          {sections[s]}"
                    for s in DECK_SECTIONS + (SIDEBOARD,) if s in sections)
-    arrow = '<span aria-hidden="true">&nbsp;&#8599;</span>'
+    arrow = '<svg class="go" aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     return f"""
       <details class="deck" name="deck" id="{slug(name)}">
         <summary>

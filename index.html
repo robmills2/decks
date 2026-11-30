@@ -238,6 +238,9 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
   border-radius: 999px; background: var(--ink); color: var(--sheet); font-weight: 700; text-decoration: none;
 }
 .text > .arch { justify-self: start; }
+/* The arrow on a link that leaves the site: drawn, not the ↗ character, which iPhones show as a blue emoji
+   and other fonts draw too thin. It takes the button's text color. */
+.arch .go { width: 1.05em; height: 1.05em; margin-left: .5em; flex: none; }
 @media (hover: hover) {
   .arch:hover { background: var(--coral); color: var(--navy); }
 }
