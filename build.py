@@ -133,8 +133,8 @@ SITE_URL = "https://robmills2.github.io/decks/"
 # Each deck page's title (the <title> and the big heading) and the one-line description in its preview tags.
 PRECONS_TITLE = "Preconstructed Decks"
 PRECONS_DESCRIPTION = "Preconstructed Commander decks grouped by set"
-CONSTRUCTED_TITLE = "Custom-built Decks"
-CONSTRUCTED_DESCRIPTION = "Custom-built Commander decks grouped by bracket"
+CONSTRUCTED_TITLE = "Custom Decks"
+CONSTRUCTED_DESCRIPTION = "Custom Commander decks grouped by bracket"
 SECTIONS = ("What it wants to do", "The commander", "Standout mechanic")
 # A precon whose box offers a choice of commanders, as The Fantastic Four does, or a pair of partners, as
 # Turtle Power! does, may also have this section, shown after "The commander": a sentence on each choice.
@@ -614,17 +614,14 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
   margin: 0; padding-bottom: 22px; border-bottom: 3px solid var(--ink);
   font: 800 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.01em; text-wrap: balance;
 }
-/* The intro is one tight block: every line at the same close spacing, with no gap before the AI note or the
-   link line. The link's padding keeps it an easy tap without opening up the lines. */
+/* The intro is one tight block: every line at the same close spacing, with no gap before the AI note. */
 .lede { margin: 14px 0 0; max-width: 40ch; font-size: 1.0625rem; line-height: 1.25; text-wrap: pretty; }
 .lede .ai { display: block; font-size: .9375rem; font-style: italic; }
-.also { margin: 0; font-size: 1.0625rem; line-height: 1.25; }
-.also a { font-weight: 700; padding: .6rem 0; }
 @media (min-width: 48rem) {
   .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 0; }
   .top > * { grid-column: 1 / -1; }
   .top h1 { padding-bottom: 28px; }
-  .lede, .also { grid-column: 1 / 7; }
+  .lede { grid-column: 1 / 7; }
   .lede { margin-top: 18px; }
 }
 
@@ -903,10 +900,9 @@ def precons_page(src, out, decks):
     for (code, set_name), group in sets:
         items = [deck_html(d, descriptions.get(d["name"])) for d in group]
         parts.append(shelf_html(f"set-{code}", e(set_name), items, symbol=f"ss-{code}" if code in symbols else ""))
-    header = ('\n      <p class="lede">Preconstructed Commander decks you can borrow, grouped by set.'
-              " Tap one to see what it does."
-              ' <span class="ai">These deck descriptions were written by AI.</span></p>'
-              '\n      <p class="also">Looking for a constructed deck? <a href="../constructed/">Click Here</a></p>')
+    header = ('\n      <p class="lede">Unmodified preconstructed Commander decks, designed and sold by Wizards of'
+              " the Coast, grouped by set. Tap a deck to see more about it."
+              ' <span class="ai">These deck descriptions were written by AI.</span></p>')
     page = page_html(PRECONS_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + "\n".join(symbols.values()) + "\n",
                      DECK_SCRIPT,
                      (PRECONS_DESCRIPTION, SITE_URL + "precons/"))
@@ -1159,9 +1155,8 @@ def own_decks_page(src, out, decks):
             label = f'{e(first_line)}<span class="aka">{e(or_ + rest)}</span>'
         parts.append(shelf_html(f"bracket-{bracket.replace('.', '-') or 'none'}", label, items,
                                 SPICY_NOTE if bracket == SPICY else ""))
-    header = ('\n      <p class="lede">Custom-built Commander decks, grouped by bracket from most casual to most'
-              " powerful. Tap one to see how it plays.</p>"
-              '\n      <p class="also">Looking for a precon? <a href="../precons/">Click Here</a></p>')
+    header = ('\n      <p class="lede">Commander decks I&#8217;ve designed and built myself, grouped by bracket from'
+              " most casual to most powerful. Tap a deck to see more about it.</p>")
     page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + DECKS_CSS, DECK_SCRIPT,
                      (CONSTRUCTED_DESCRIPTION, SITE_URL + "constructed/"))
     Path(out).write_text(page, encoding="utf-8")
@@ -1199,7 +1194,7 @@ HOME_CSS = """
 
 HOME_LINKS = (
     ("precons/", "Preconstructed Decks"),
-    ("constructed/", "Custom-built Decks"),
+    ("constructed/", "Custom Decks"),
 )
 
 
@@ -1207,7 +1202,10 @@ def home_page(out):
     items = "".join(
         f'\n      <a class="site" href="{href}"><span class="site-name">{name}</span>{CHEVRON}</a>'
         for href, name in HOME_LINKS)
-    header = '\n      <p class="lede">Commander decks you can borrow at game night.</p>'
+    header = ('\n      <p class="lede">My Commander decks, in two lists: preconstructed decks as they came out of'
+              " the box, and custom decks I&#8217;ve designed and built myself.</p>"
+              '\n      <p class="lede">If we&#8217;re playing together, you&#8217;re welcome to borrow any deck here,'
+              " as long as I&#8217;m not planning to play it myself.</p>")
     parts = [f'\n    <nav class="sites" aria-label="The two lists of decks">{items}\n    </nav>']
     page = page_html(SITE, header, parts, CSS + HOME_CSS)
     Path(out).write_text(page, encoding="utf-8")

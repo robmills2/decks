@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1D2A4A">
-<title>Custom-built Decks</title>
-<meta name="description" content="Custom-built Commander decks grouped by bracket">
-<meta property="og:title" content="Custom-built Decks">
-<meta property="og:description" content="Custom-built Commander decks grouped by bracket">
+<title>Custom Decks</title>
+<meta name="description" content="Custom Commander decks grouped by bracket">
+<meta property="og:title" content="Custom Decks">
+<meta property="og:description" content="Custom Commander decks grouped by bracket">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="REM&#8217;s Commander Decks">
 <meta property="og:url" content="https://robmills2.github.io/decks/constructed/">
@@ -105,17 +105,14 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
   margin: 0; padding-bottom: 22px; border-bottom: 3px solid var(--ink);
   font: 800 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.01em; text-wrap: balance;
 }
-/* The intro is one tight block: every line at the same close spacing, with no gap before the AI note or the
-   link line. The link's padding keeps it an easy tap without opening up the lines. */
+/* The intro is one tight block: every line at the same close spacing, with no gap before the AI note. */
 .lede { margin: 14px 0 0; max-width: 40ch; font-size: 1.0625rem; line-height: 1.25; text-wrap: pretty; }
 .lede .ai { display: block; font-size: .9375rem; font-style: italic; }
-.also { margin: 0; font-size: 1.0625rem; line-height: 1.25; }
-.also a { font-weight: 700; padding: .6rem 0; }
 @media (min-width: 48rem) {
   .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 0; }
   .top > * { grid-column: 1 / -1; }
   .top h1 { padding-bottom: 28px; }
-  .lede, .also { grid-column: 1 / 7; }
+  .lede { grid-column: 1 / 7; }
   .lede { margin-top: 18px; }
 }
 
@@ -325,9 +322,8 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
   <main class="wrap">
     <header class="top">
       <p class="back"><a href="../">REM&#8217;s Commander Decks</a></p>
-      <h1>Custom-built Decks</h1>
-      <p class="lede">Custom-built Commander decks, grouped by bracket from most casual to most powerful. Tap one to see how it plays.</p>
-      <p class="also">Looking for a precon? <a href="../precons/">Click Here</a></p>
+      <h1>Custom Decks</h1>
+      <p class="lede">Commander decks I&#8217;ve designed and built myself, grouped by bracket from most casual to most powerful. Tap a deck to see more about it.</p>
     </header>
     <section class="set" aria-labelledby="bracket-2">
       <h2 id="bracket-2"><span class="set-name">Bracket 2: Core</span><span class="set-count">10 decks</span></h2>

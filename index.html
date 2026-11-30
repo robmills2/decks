@@ -99,17 +99,14 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
   margin: 0; padding-bottom: 22px; border-bottom: 3px solid var(--ink);
   font: 800 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.01em; text-wrap: balance;
 }
-/* The intro is one tight block: every line at the same close spacing, with no gap before the AI note or the
-   link line. The link's padding keeps it an easy tap without opening up the lines. */
+/* The intro is one tight block: every line at the same close spacing, with no gap before the AI note. */
 .lede { margin: 14px 0 0; max-width: 40ch; font-size: 1.0625rem; line-height: 1.25; text-wrap: pretty; }
 .lede .ai { display: block; font-size: .9375rem; font-style: italic; }
-.also { margin: 0; font-size: 1.0625rem; line-height: 1.25; }
-.also a { font-weight: 700; padding: .6rem 0; }
 @media (min-width: 48rem) {
   .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 0; }
   .top > * { grid-column: 1 / -1; }
   .top h1 { padding-bottom: 28px; }
-  .lede, .also { grid-column: 1 / 7; }
+  .lede { grid-column: 1 / 7; }
   .lede { margin-top: 18px; }
 }
 
@@ -317,11 +314,12 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
   <main class="wrap">
     <header class="top">
       <h1>REM&#8217;s Commander Decks</h1>
-      <p class="lede">Commander decks you can borrow at game night.</p>
+      <p class="lede">My Commander decks, in two lists: preconstructed decks as they came out of the box, and custom decks I&#8217;ve designed and built myself.</p>
+      <p class="lede">If we&#8217;re playing together, you&#8217;re welcome to borrow any deck here, as long as I&#8217;m not planning to play it myself.</p>
     </header>
     <nav class="sites" aria-label="The two lists of decks">
       <a class="site" href="precons/"><span class="site-name">Preconstructed Decks</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="site" href="constructed/"><span class="site-name">Custom-built Decks</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="site" href="constructed/"><span class="site-name">Custom Decks</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <footer class="foot">
       <p>REM&#8217;s Commander Decks is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &#169;Wizards of the Coast LLC.</p>
