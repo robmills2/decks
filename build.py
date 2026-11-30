@@ -532,11 +532,11 @@ CSS = """
    behind its see-through bars, which left a fixed frame floating mid-page) and every symbol hangs in one
    narrow left column. From 48rem the sheet sits in the frame and is a 12-column grid whose first column is
    that symbol column. The fonts are in fonts/, with their licenses. */
-@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap;
-  src: url(/decks/fonts/familjen-grotesk/latin.woff2) format("woff2");
+@font-face { font-family: "EB Garamond"; font-weight: 400 800; font-display: swap;
+  src: url(/decks/fonts/eb-garamond/latin.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap;
-  src: url(/decks/fonts/familjen-grotesk/latin-ext.woff2) format("woff2");
+@font-face { font-family: "EB Garamond"; font-weight: 400 800; font-display: swap;
+  src: url(/decks/fonts/eb-garamond/latin-ext.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400 700; font-display: swap;
   src: url(/decks/fonts/atkinson-hyperlegible-next/latin.woff2) format("woff2");
@@ -569,7 +569,7 @@ CSS = """
   --mana-b: #2B2421;
   --mana-r: #C8232E;
   --mana-g: #188A4C;
-  --display: "Familjen Grotesk", "Atkinson Hyperlegible Next", sans-serif;
+  --display: "EB Garamond", Garamond, serif;  /* headings: EB Garamond ExtraBold (800) */
   --body: "Atkinson Hyperlegible Next", sans-serif;
   /* --frame is the frame's width, --pad the sheet's margin inside it, --cg the grid's column gap. --g is the
      symbol column's width and --gap the space after it: a fixed 26px on a phone, the grid's first column from
@@ -612,7 +612,7 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
 }
 .top h1 {
   margin: 0; padding-bottom: 22px; border-bottom: 3px solid var(--ink);
-  font: 700 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.035em; text-wrap: balance;
+  font: 800 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.01em; text-wrap: balance;
 }
 /* The intro is one tight block: every line at the same close spacing, with no gap before the AI note or the
    link line. The link's padding keeps it an easy tap without opening up the lines. */
@@ -636,7 +636,7 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
 .set h2 {
   position: sticky; top: var(--frame); z-index: 2; display: grid; grid-template-columns: var(--g) minmax(0, 1fr) auto;
   column-gap: var(--gap); align-items: center; margin: 0; padding: 14px 0 10px; background: var(--sheet);
-  border-bottom: 3px solid var(--line); font: 700 1.375rem/1.1 var(--display); letter-spacing: -0.015em;
+  border-bottom: 3px solid var(--line); font: 800 1.5rem/1.1 var(--display); letter-spacing: -0.005em;
 }
 .set h2 .ss {
   grid-column: 1; justify-self: center; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
@@ -671,7 +671,7 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
 }
 .deck summary:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
 .head, .meta { display: contents; }
-.deck h3 { grid-column: 2; grid-row: 1; margin: 0; font: 600 1.25rem/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.deck h3 { grid-column: 2; grid-row: 1; margin: 0; font: 800 1.375rem/1.15 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
 .meta > span:last-child { grid-column: 2; grid-row: 2; font-size: 1rem; line-height: 1.35; }
 .tags { grid-column: 2; grid-row: 3; display: flex; flex-wrap: wrap; gap: 0 .875rem; font-size: .875rem; line-height: 1.4; text-wrap: pretty; }
 .chev { grid-column: 3; grid-row: 1; width: 20px; height: 20px; margin-top: 1px; color: var(--ink); transition: transform .2s ease; }
@@ -739,7 +739,7 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
 @media (max-width: 420px) {
   .facts > div { grid-template-columns: 1fr; gap: .1rem; }
 }
-.panel h4 { position: relative; margin: 26px 0 4px; font: 700 1.1875rem/1.2 var(--display); letter-spacing: -0.005em; }
+.panel h4 { position: relative; margin: 26px 0 4px; font: 800 1.3rem/1.2 var(--display); letter-spacing: 0; }
 .panel h4::before {
   content: ""; position: absolute; top: .25em; left: calc(-1 * (var(--g) / 2 + var(--gap)) - 7px);
   width: 14px; height: 14px; border-radius: 50%; background: var(--sheet); box-shadow: inset 0 0 0 3px var(--ink);
@@ -838,7 +838,7 @@ def page_html(title, header, parts, css=CSS, script="", preview=None):
 <link rel="icon" href="/decks/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/decks/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/decks/apple-touch-icon.png">
-<link rel="preload" href="/decks/fonts/familjen-grotesk/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/decks/fonts/eb-garamond/latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/decks/fonts/atkinson-hyperlegible-next/latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{css}</style>
 </head>
@@ -1189,7 +1189,7 @@ HOME_CSS = """
   .site:hover .site-name { text-decoration: underline 2px; text-underline-offset: .12em; }
 }
 .site:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 0; }
-.site-name { font: 700 clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem)/1.05 var(--display); letter-spacing: -0.02em; }
+.site-name { font: 800 clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem)/1.05 var(--display); letter-spacing: -0.01em; }
 .site .chev { grid-column: 2; grid-row: 1; width: 28px; height: 28px; transform: rotate(-90deg); }
 @media (min-width: 48rem) {
   .sites { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); margin-top: 24px; }
