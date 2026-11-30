@@ -618,8 +618,9 @@ body::after {
 }
 .wrap { container-type: inline-size; padding: 0 var(--pad); }
 
-/* The header: the title, its lines, and a heavy rule under them. */
-.top { padding: 32px 0 28px; border-bottom: 3px solid var(--ink); }
+/* The header: the title, its lines, and a rule close under them. There is more room after the rule than
+   before it, so it reads as the header's bottom edge, not a line floating between header and list. */
+.top { padding: 32px 0 16px; border-bottom: 3px solid var(--ink); }
 .back { margin: 0 0 18px; font-size: .9375rem; line-height: 1.5; }
 .back a {
   /* The padding makes the link a 44px-tall target; the negative margin gives the room back. */
@@ -631,17 +632,19 @@ body::after {
 .also { margin: 10px 0 0; }
 .also a { font-weight: 700; }
 @media (min-width: 48rem) {
-  .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 40px; }
+  .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 24px; }
   .top > * { grid-column: 1 / -1; }
-  .top h1 { grid-column: 1 / 9; }
+  .top h1 { grid-column: 1 / 9; grid-row: 2 / 4; align-self: end; }  /* the title's foot and the intro's last line both sit on the rule */
   .lede, .also { grid-column: 9 / 13; }
   .lede { grid-row: 2; align-self: end; margin: 0; }
-  .also { grid-row: 3; }
+  .also { grid-row: 3; align-self: end; }
+  .top > .lede:last-child { grid-row: 2 / 4; }  /* the top page's intro, with no link line under it, sits on the rule too */
 }
 
 /* A set (or bracket) heading stays pinned under the frame while its decks scroll. Its line is coral or
    mustard, alternately, and an open deck's route line takes the same color. */
 .set { --line: var(--coral); margin-top: 28px; }
+.top + .set { margin-top: 44px; }
 .set:nth-of-type(even) { --line: var(--mustard); }
 .set h2 {
   position: sticky; top: var(--frame); z-index: 2; display: grid; grid-template-columns: var(--g) minmax(0, 1fr) auto;
@@ -658,6 +661,7 @@ body::after {
 .set-count { grid-column: 3; font: 400 .9375rem/1 var(--body); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 @media (min-width: 48rem) {
   .set { margin-top: 44px; }
+  .top + .set { margin-top: 64px; }
   .set h2 { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 16px 0 10px; font-size: 1.75rem; }
   .set h2 .ss { justify-self: start; width: 44px; height: 44px; font-size: 24px; }
   .set h2 .set-name { grid-column: 2 / 12; }
@@ -1187,7 +1191,7 @@ def own_decks_page(src, out, decks):
 
 HOME_CSS = """
 /* The two links: lines of the key, each over its own colored line, like the set headings. */
-.sites { display: grid; margin-top: 8px; }
+.sites { display: grid; margin-top: 18px; }
 .site {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px;
   padding: 26px 0 18px; border-bottom: 3px solid var(--coral); color: var(--ink); text-decoration: none;
