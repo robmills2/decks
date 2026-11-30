@@ -167,12 +167,11 @@ CARD_CSS = """
 .zoom-scry[hidden] { display: none; }
 .zoom-flip, .zoom-scry {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.5rem;
-  border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--surface); color: var(--ink);
+  border: 0; border-radius: 999px; cursor: pointer; background: var(--cream); color: var(--navy);
   font: 700 1rem/1 var(--body); text-decoration: none;
 }
-.zoom-flip:focus-visible, .zoom-scry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.zoom-flip { border-color: #fff; margin-bottom: .5rem; }  /* more room above Close, whose outline and Flip's focus outline would nearly touch */
-.zoom-scry { border-color: #8c8c8c; }
+.zoom-flip:focus-visible, .zoom-scry:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+.zoom-flip { margin-bottom: .5rem; }  /* more room above Close, whose outline and Flip's focus outline would nearly touch */
 """
 
 # The constructed decks page: constructed/decks.tsv makes constructed/index.html.
@@ -435,9 +434,9 @@ def load_descriptions(folder, decks, sections=SECTIONS, fields=("Themes",),
 
 
 def pips_html(ident):
-    """The deck's colors as small mana symbols, with their names for screen readers."""
+    """The deck's colors as mana symbols (from the Mana font), with their names for screen readers."""
     label = words(ident)
-    pips = "".join(f'<span class="pip pip-{c.lower()}">{c}</span>' for c in ident)
+    pips = "".join(f'<i class="ms ms-cost ms-{c.lower()}"></i>' for c in ident)
     return f'<span class="pips" role="img" aria-label="{label[0].upper() + label[1:]}">{pips}</span>'
 
 
@@ -527,118 +526,209 @@ def deck_html(d, desc=None):
 
 
 CSS = """
+/* The look: a cream sheet seen through a navy frame with rounded inner corners, like the 1972 subway map's
+   key. Navy and cream are the dark and light colors (dark mode swaps them); coral and mustard are only ever
+   blocks and lines, never text. On a phone every symbol hangs in one narrow left column; from 48rem the
+   sheet is a 12-column grid, the ticks on the frame's top edge mark its columns, and the first column is
+   that symbol column. The fonts are in fonts/, with their licenses. */
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap;
+  src: url(/decks/fonts/familjen-grotesk/latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap;
+  src: url(/decks/fonts/familjen-grotesk/latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400 700; font-display: swap;
+  src: url(/decks/fonts/atkinson-hyperlegible-next/latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400 700; font-display: swap;
+  src: url(/decks/fonts/atkinson-hyperlegible-next/latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url(/decks/fonts/atkinson-hyperlegible-next/italic-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url(/decks/fonts/atkinson-hyperlegible-next/italic-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Mana"; font-display: block; src: url(/decks/fonts/mana/mana.woff2) format("woff2"); }
+@font-face { font-family: "Keyrune"; font-display: block; src: url(/decks/fonts/keyrune/keyrune.woff2) format("woff2"); }
+
 :root {
-  /* Layout: one narrow column of deck boxes under shelf labels, one label per set. */
-  --bg: #ECEFEB;
-  --surface: #FAFBF9;
-  --ink: #16201B;
-  --muted: #56645D;
-  --line: #D2D9D4;
-  --deck-edge: #BCC6C0;
-  --deck-glow: 0 1px 6px rgba(22, 32, 27, 0.08);
-  --accent: #1C6A51;
-  --m-w: #E3D294;
-  --m-u: #3D83CA;
-  --m-b: #564E4A;
-  --m-r: #D3513A;
-  --m-g: #3A9257;
-  --display: "Hanken Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --navy: #1D2A4A;
+  --cream: #F2EAD8;
+  --coral: #EC7A5F;
+  --mustard: #E5AE3A;
+  --sheet: var(--cream);
+  --ink: var(--navy);
+  --frame-line: transparent;  /* the frame's inner edge; only dark mode needs one, where frame and sheet are both navy */
+  --ring: var(--navy);        /* focus rings */
+  /* The mana symbols keep the card colors at full strength, nudged warm to sit with the four colors: red is a
+     crimson well clear of coral, blue a bright cobalt well clear of navy, and black a warm black, not navy. */
+  --mana-w: #FBEDB0;
+  --mana-u: #1F77C8;
+  --mana-b: #2B2421;
+  --mana-r: #C8232E;
+  --mana-g: #188A4C;
+  --display: "Familjen Grotesk", "Atkinson Hyperlegible Next", sans-serif;
+  --body: "Atkinson Hyperlegible Next", sans-serif;
+  /* --frame is the frame's width, --pad the sheet's margin inside it, --cg the grid's column gap. --g is the
+     symbol column's width and --gap the space after it: a fixed 26px on a phone, the grid's first column from
+     48rem (cqw is the sheet's width; .wrap is the container). */
+  --frame: 10px; --pad: 16px; --cg: 24px; --g: 26px; --gap: 14px;
   color-scheme: light;
+}
+@media (min-width: 48rem) {
+  :root { --frame: 24px; --pad: 48px; --g: calc((100cqw - 11 * var(--cg)) / 12); --gap: var(--cg); }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0E1412;
-    --surface: #161F1B;
-    --ink: #E6ECE8;
-    --muted: #98A7A0;
-    --line: #27332E;
-    --deck-edge: #3A4842;
-    --deck-glow: 0 0 10px rgba(230, 236, 232, 0.08);
-    --accent: #69C7A0;
-    --m-b: #9A8E87;
-    color-scheme: dark;
+    --sheet: var(--navy); --ink: var(--cream); --ring: var(--mustard);
+    --frame-line: color-mix(in srgb, var(--cream) 35%, var(--navy)); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0E1412;
-  --surface: #161F1B;
-  --ink: #E6ECE8;
-  --muted: #98A7A0;
-  --line: #27332E;
-  --deck-edge: #3A4842;
-  --deck-glow: 0 0 10px rgba(230, 236, 232, 0.08);
-  --accent: #69C7A0;
-  --m-b: #9A8E87;
-  color-scheme: dark;
+  --sheet: var(--navy); --ink: var(--cream); --ring: var(--mustard);
+  --frame-line: color-mix(in srgb, var(--cream) 35%, var(--navy)); color-scheme: dark;
+}
+:root {
+  --rule: color-mix(in srgb, var(--ink) 22%, var(--sheet));
+  --muted: color-mix(in srgb, var(--ink) 74%, var(--sheet));  /* placeholder text only */
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 var(--body); }
-.wrap { max-width: 46rem; margin: 0 auto; padding: 2.5rem max(1rem, 4vw) 4rem; }
-.top h1 {
-  margin: 0; font-family: var(--display); font-weight: 760;
-  font-size: clamp(2.5rem, 1.75rem + 3.5vw, 3.75rem); line-height: .95; letter-spacing: -0.025em; text-wrap: balance;
+html { -webkit-text-size-adjust: 100%; background: var(--sheet); scrollbar-color: var(--coral) var(--navy); }
+body { margin: 0; padding: var(--frame); background: var(--sheet); color: var(--ink); font: 400 1rem/1.55 var(--body); }
+::selection { background: var(--mustard); color: var(--navy); }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+@media (hover: hover) { a:hover { text-decoration-thickness: 2px; } }
+a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 3px; }
+
+/* The frame stays put while the sheet scrolls under it. pointer-events: none lets taps through. */
+body::after {
+  content: ""; position: fixed; inset: var(--frame); z-index: 20; pointer-events: none; border-radius: 22px;
+  box-shadow: 0 0 0 1px var(--frame-line), 0 0 0 100vmax var(--navy);
 }
-.back { margin: 0 0 .75rem; font-size: .875rem; line-height: 1.5; }
+@media (min-width: 48rem) {
+  body::after { border-radius: 36px; }
+  /* Ticks on the top edge at the start of each of the 12 columns. The strip is one column gap wider than the
+     sheet's content, so twelfths of it fall on the column starts. */
+  body::before {
+    content: ""; position: fixed; z-index: 21; top: 0; height: var(--frame); pointer-events: none;
+    left: calc(var(--frame) + var(--pad)); right: calc(var(--frame) + var(--pad) - var(--cg));
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='24'%3E%3Cg fill='%23F2EAD8'%3E%3Crect x='0%25' y='15' width='2' height='9'/%3E%3Crect x='8.3333%25' y='15' width='2' height='9'/%3E%3Crect x='16.6667%25' y='15' width='2' height='9'/%3E%3Crect x='25%25' y='15' width='2' height='9'/%3E%3Crect x='33.3333%25' y='15' width='2' height='9'/%3E%3Crect x='41.6667%25' y='15' width='2' height='9'/%3E%3Crect x='50%25' y='15' width='2' height='9'/%3E%3Crect x='58.3333%25' y='15' width='2' height='9'/%3E%3Crect x='66.6667%25' y='15' width='2' height='9'/%3E%3Crect x='75%25' y='15' width='2' height='9'/%3E%3Crect x='83.3333%25' y='15' width='2' height='9'/%3E%3Crect x='91.6667%25' y='15' width='2' height='9'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+}
+.wrap { container-type: inline-size; padding: 0 var(--pad); }
+
+/* The header: the title, its lines, and a heavy rule under them. */
+.top { padding: 32px 0 28px; border-bottom: 4px solid var(--ink); }
+.back { margin: 0 0 18px; font-size: .9375rem; line-height: 1.5; }
 .back a {
   /* The padding makes the link a 44px-tall target; the negative margin gives the room back. */
-  display: inline-block; padding: .75rem 0; margin: -.75rem 0; color: var(--muted); text-underline-offset: .15em;
+  display: inline-block; padding: .75rem 0; margin: -.75rem 0;
 }
-.back a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
-/* The header is as wide as the page's title, and the intro text wraps to that width, not a fixed measure
-   (Rob, 2026-11-28): width 0 keeps the text from widening the header, min-width fills it. */
-.top { width: fit-content; max-width: 100%; }
-.lede { margin: .75rem 0 0; width: 0; min-width: 100%; font-size: 1.125rem; color: var(--muted); text-wrap: pretty; }
-.lede .ai { font-size: .875em; font-style: italic; }
-.also { margin: .5rem 0 0; color: var(--muted); }
-.also a { color: var(--accent); text-underline-offset: .15em; }
-.set { margin-top: 2.25rem; }
+.top h1 { margin: 0; font: 700 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
+.lede { margin: 18px 0 0; max-width: 36ch; font-size: 1.0625rem; text-wrap: pretty; }
+.lede .ai { display: block; margin-top: 4px; font-size: .9375rem; font-style: italic; }
+.also { margin: 10px 0 0; }
+.also a { font-weight: 700; }
+@media (min-width: 48rem) {
+  .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 40px; }
+  .top > * { grid-column: 1 / -1; }
+  .top h1 { grid-column: 1 / 9; }
+  .lede, .also { grid-column: 9 / 13; }
+  .lede { grid-row: 2; align-self: end; margin: 0; }
+  .also { grid-row: 3; }
+}
+
+/* A set (or bracket) heading stays pinned under the frame while its decks scroll. Its line is coral or
+   mustard, alternately, and an open deck's route line takes the same color. */
+.set { --line: var(--coral); margin-top: 28px; }
+.set:nth-of-type(even) { --line: var(--mustard); }
 .set h2 {
-  position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  margin: 0 0 .75rem; padding: .75rem 0 .5rem; background: var(--bg); border-bottom: 1px solid var(--line);
-  font-family: var(--display); font-weight: 700;
-  font-size: .875rem; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase;
+  position: sticky; top: var(--frame); z-index: 2; display: grid; grid-template-columns: var(--g) minmax(0, 1fr) auto;
+  column-gap: var(--gap); align-items: center; margin: 0; padding: 14px 0 10px; background: var(--sheet);
+  border-bottom: 6px solid var(--line); font: 700 1.375rem/1.1 var(--display); letter-spacing: -0.015em;
 }
-/* The second line of the Spicy heading. letter-spacing is repeated so the em is this span's own. */
-.set h2 .aka { display: block; font-size: .75rem; letter-spacing: .09em; }
-.set-count { flex: none; font-family: var(--body); font-weight: 400; font-size: .8125rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-variant-numeric: tabular-nums; }
-.decks { display: grid; gap: .625rem; }
-/* scroll-margin-top clears the pinned heading, which is 3.4rem tall when it has the Spicy heading's two lines
-   (.75 + 1.1375 + .975 + .5 rem, and the border) and 4.4rem if that second line itself wraps on a very narrow screen. */
-.deck { position: relative; scroll-margin-top: 4.75rem; background: var(--surface); border: 1px solid var(--deck-edge); box-shadow: var(--deck-glow); border-radius: 12px; overflow: hidden; }
+.set h2 .ss {
+  grid-column: 1; justify-self: center; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--ink); color: var(--sheet); font-size: 17px;
+}
+.set h2 .set-name { grid-column: 2; }
+/* The second line of the Spicy heading. */
+.set h2 .aka { display: block; margin-top: 2px; font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.set-count { grid-column: 3; font: 400 .9375rem/1 var(--body); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) {
+  .set { margin-top: 44px; }
+  .set h2 { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 16px 0 10px; font-size: 1.75rem; }
+  .set h2 .ss { justify-self: start; width: 44px; height: 44px; font-size: 24px; }
+  .set h2 .set-name { grid-column: 2 / 12; }
+  .set h2 .aka { font-size: 1.125rem; }
+  .set-count { grid-column: 12; justify-self: end; }
+}
+
+/* A deck row. On a phone: its colors stacked in the symbol column, then its name, commander and tags. From
+   48rem: one line of the key, name (columns 2 to 5), commander (6 to 8), tags (9 to 12). */
+/* scroll-margin-top clears the frame and the pinned heading (the Spicy one is the tallest). */
+.deck { position: relative; scroll-margin-top: 6.75rem; }
+.deck + .deck::before { content: ""; position: absolute; top: 0; left: calc(var(--g) + var(--gap)); right: 0; border-top: 1px solid var(--rule); }
 .deck summary {
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem;
-  padding: .875rem 1rem; cursor: pointer; list-style: none;
+  display: grid; grid-template-columns: var(--g) minmax(0, 1fr) auto; column-gap: var(--gap); row-gap: 3px; align-items: start;
+  padding: 16px 0 17px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
 }
 .deck summary::-webkit-details-marker { display: none; }
 @media (hover: hover) {
-  .deck summary:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .deck summary:hover { background: color-mix(in srgb, var(--ink) 5%, var(--sheet)); }
 }
-.deck summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
-.deck h3 { margin: 0; font-family: var(--display); font-weight: 680; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-top: .3rem; font-size: .9375rem; line-height: 1.35; color: var(--muted); }
-.tags { display: flex; flex-wrap: wrap; gap: 0 .875rem; margin-top: .25rem; font-size: .875rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
-.pips { display: inline-flex; gap: 3px; }
-.pip {
-  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
-  font: 700 10px/1 var(--body); color: #1D1A17; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2);
-}
-.pip-w { background: #F8F6D8; }
-.pip-u { background: #C1D7E9; }
-.pip-b { background: #BAB1AB; }
-.pip-r { background: #E49977; }
-.pip-g { background: #A3C095; }
-.chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s ease; }
+.deck summary:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.head, .meta { display: contents; }
+.deck h3 { grid-column: 2; grid-row: 1; margin: 0; font: 600 1.25rem/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.meta > span:last-child { grid-column: 2; grid-row: 2; font-size: 1rem; line-height: 1.35; }
+.tags { grid-column: 2; grid-row: 3; display: flex; flex-wrap: wrap; gap: 0 .875rem; font-size: .875rem; line-height: 1.4; text-wrap: pretty; }
+.chev { grid-column: 3; grid-row: 1; width: 20px; height: 20px; margin-top: 1px; color: var(--ink); transition: transform .2s ease; }
 .deck[open] .chev { transform: rotate(180deg); }
-.panel { padding: 0 1rem 1.25rem; }
-/* The phone layout: the commander picture is a thumbnail in the first column, beside the facts in the
-   second, and the explanation runs the full width under them. .text is display: contents so that its
-   facts can sit beside the picture while its headings and paragraphs go below; from 40rem it is a box again. */
-.panel-body {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: start;
-  margin-top: .25rem; padding-top: 1rem; border-top: 1px solid var(--line);
+@media (min-width: 48rem) {
+  .deck { scroll-margin-top: 7.5rem; }
+  .deck summary { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 14px 0 15px; }
+  .deck h3 { grid-column: 2 / 6; font-size: 1.3125rem; }
+  .meta > span:last-child { grid-column: 6 / 9; grid-row: 1; padding-top: 2px; }
+  .tags { grid-column: 9 / 13; grid-row: 1; padding: 3px 36px 0 0; }
+  .chev { grid-column: 12; justify-self: end; }
 }
+
+/* The colors: Mana's symbols, a circle each. On navy they get a cream ring, so black never sinks into it. */
+.pips { grid-column: 1; grid-row: 1 / span 3; justify-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 2px; font-size: 15px; }
+@media (min-width: 48rem) {
+  /* A row of symbols; four or five run on into the column gap rather than wrap. */
+  .pips { grid-row: 1; justify-self: start; flex-direction: row; gap: 3px; padding-top: 3px; white-space: nowrap; }
+}
+.ms, .ss {
+  display: inline-block; font-style: normal; font-weight: normal; line-height: 1em; text-transform: none; vertical-align: middle;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+.ms { font-family: Mana; }
+.ss { font-family: Keyrune; }
+.ms-cost { width: 1.3em; height: 1.3em; border-radius: 50%; font-size: .95em; line-height: 1.36em; text-align: center; }
+.ms-cost.ms-w { background: var(--mana-w); color: var(--navy); }
+.ms-cost.ms-u { background: var(--mana-u); color: #fff; }
+.ms-cost.ms-b { background: var(--mana-b); color: var(--cream); }
+.ms-cost.ms-r { background: var(--mana-r); color: #fff; }
+.ms-cost.ms-g { background: var(--mana-g); color: #fff; }
+.ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ms-cost { box-shadow: 0 0 0 1.5px var(--cream); }
+  :root:not([data-theme="light"]) .ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy), 0 0 0 1.5px var(--cream); }
+}
+:root[data-theme="dark"] .ms-cost { box-shadow: 0 0 0 1.5px var(--cream); }
+:root[data-theme="dark"] .ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy), 0 0 0 1.5px var(--cream); }
+
+/* An open deck: the set's line runs down the symbol column, with a station at each section. On a phone the
+   commander's picture is a thumbnail beside the facts, with the explanation under both; .text is
+   display: contents so that its facts can sit beside the picture. From 48rem the explanation takes columns
+   2 to 7 and the picture starts at column 9. */
+.panel { position: relative; padding: 4px 0 36px calc(var(--g) + var(--gap)); }
+.deck[open] .panel::before {
+  content: ""; position: absolute; top: 0; bottom: 30px; left: calc(var(--g) / 2 - 3px); width: 6px; border-radius: 3px; background: var(--line);
+}
+.panel-body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; padding-top: 10px; }
 .text { display: contents; }
 .text > * { grid-column: 1 / -1; }
 .cards { grid-column: 1; grid-row: 1; display: flex; gap: .5rem; }
@@ -652,37 +742,41 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
   display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
   border-radius: 4.76% / 3.41%; cursor: zoom-in; -webkit-tap-highlight-color: transparent;
 }
-.cards button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.cards img {
-  display: block; width: 5.5rem; max-width: 100%; height: auto; border-radius: 4.76% / 3.41%;
-  background: var(--line); box-shadow: 0 1px 2px rgb(0 0 0 / .18), 0 6px 18px rgb(0 0 0 / .12);
-}
+.cards button:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.cards img { display: block; width: 5.25rem; max-width: 100%; height: auto; border-radius: 4.76% / 3.41%; background: var(--rule); }
 .cards.two img { width: 4rem; }
-@media (min-width: 40rem) {
-  .panel-body { grid-template-columns: 13rem 1fr; gap: 1.5rem; }
-  .text { display: block; }
-  .cards, .cards.two { flex-direction: column; gap: .75rem; }
-  .cards img, .cards.two img { width: 13rem; max-width: 100%; }
-}
 .facts { display: grid; gap: .5rem; margin: 0; }
 .facts > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; align-items: baseline; }
-.facts dt { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dt { font-weight: 700; font-size: .9375rem; }
 .facts dd { margin: 0; }
-.panel h4 { margin: 1.75rem 0 .25rem; font-family: var(--display); font-weight: 680; font-size: 1.125rem; }
-.panel p, .panel ul { margin: 0; max-width: 62ch; }
+@media (max-width: 420px) {
+  .facts > div { grid-template-columns: 1fr; gap: .1rem; }
+}
+.panel h4 { position: relative; margin: 26px 0 4px; font: 700 1.1875rem/1.2 var(--display); letter-spacing: -0.005em; }
+.panel h4::before {
+  content: ""; position: absolute; top: .2em; left: calc(-1 * (var(--g) / 2 + var(--gap)) - 8px);
+  width: 16px; height: 16px; border-radius: 50%; background: var(--sheet); box-shadow: inset 0 0 0 3.5px var(--ink);
+}
+.panel p, .panel ul { margin: 0; max-width: 70ch; font-size: 1.0625rem; line-height: 1.6; }
 .panel p + p, .panel p + ul, .panel ul + p { margin-top: .5rem; }
 .panel ul { display: grid; gap: .5rem; padding-left: 1.125rem; }
-.panel p a, .panel li a { color: var(--accent); text-underline-offset: .15em; }
 .ph { font-style: italic; color: var(--muted); }
 .arch {
-  display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; padding: .55rem .9rem;
-  border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 700; text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 26px; padding: .55rem 22px;
+  border-radius: 999px; background: var(--ink); color: var(--sheet); font-weight: 700; text-decoration: none;
 }
 .text > .arch { justify-self: start; }
 @media (hover: hover) {
-  .arch:hover { background: var(--accent); color: var(--surface); }
+  .arch:hover { background: var(--coral); color: var(--navy); }
 }
-.arch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.arch:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 999px; }
+@media (min-width: 48rem) {
+  .panel-body { grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: var(--cg); padding-top: 6px; }
+  .text { display: block; grid-column: 1 / 7; grid-row: 1; }
+  .cards, .cards.two { grid-column: 8 / 12; grid-row: 1; flex-direction: column; gap: .75rem; }
+  .cards img, .cards.two img { width: 13rem; }
+  .facts { margin-top: 2px; }
+}
 
 /* The picture's overlay: one <dialog> per page, its image filled in when it opens. It fills the screen so
    that a tap anywhere that is not the image or its buttons lands on the dialog itself and closes it. From the
@@ -695,7 +789,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
   background: none; overflow: auto; overscroll-behavior: contain;
 }
 .zoom[open] { display: flex; }
-.zoom::backdrop { background: rgb(0 0 0 / .78); }
+.zoom::backdrop { background: rgb(29 42 74 / .94); }
 .zoom-box { display: grid; justify-items: center; gap: .75rem; margin: 0 auto auto; padding: .5rem 0; }
 /* The picture is as wide as the screen allows (92vw, at most 30rem), but on a short screen it gets narrower, so
    that the picture and its buttons fit the visible height (dvh) with no scrolling. Its height follows its width
@@ -703,21 +797,21 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.55 
 .zoom img {
   display: block; width: min(92vw, 30rem); height: auto; aspect-ratio: auto 488 / 680;
   width: min(92vw, 30rem, max(6rem, calc((100dvh - 1rem - var(--tools) * (44px + .75rem) - max(0, var(--tools) - 2) * .5rem) * 488 / 680)));
-  border-radius: 4.76% / 3.41%; background: var(--line);
+  border-radius: 4.76% / 3.41%; background: color-mix(in srgb, var(--cream) 20%, var(--navy));
 }
-/* Close always has the green outline, not only while it has focus, so it still has it after Flip is pressed. */
+/* Close always has the mustard outline, not only while it has focus, so it still has it after Flip is pressed. */
 .zoom-close {
-  min-height: 44px; padding: 0 1.5rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
-  background: var(--surface); color: var(--ink); font: 700 1rem/1 var(--body);
-  outline: 2px solid var(--accent); outline-offset: 2px;
+  min-height: 44px; padding: 0 1.5rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--cream); color: var(--navy); font: 700 1rem/1 var(--body);
+  outline: 2px solid var(--mustard); outline-offset: 2px;
 }
 /* The page behind does not scroll while the overlay is open; the gutter keeps it from shifting sideways. */
 html.zooming { overflow: hidden; scrollbar-gutter: stable; }
-.foot { max-width: 60ch; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+.foot { max-width: 70ch; margin-top: 56px; padding: 20px 0 40px; border-top: 4px solid var(--ink); font-size: .8125rem; }
 .foot p { margin: 0 0 .5rem; }
-.foot a { color: var(--accent); }
-@media (max-width: 420px) {
-  .facts > div { grid-template-columns: 1fr; gap: .1rem; }
+@media (min-width: 48rem) {
+  .foot { max-width: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); }
+  .foot p { grid-column: 1 / 8; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chev { transition: none; }
@@ -748,15 +842,13 @@ def page_html(title, header, parts, css=CSS, script="", preview=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ECEFEB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1D2A4A">
 <title>{title}</title>{tags}
 <link rel="icon" href="/decks/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/decks/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/decks/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@400..800&amp;display=swap">
+<link rel="preload" href="/decks/fonts/familjen-grotesk/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/decks/fonts/atkinson-hyperlegible-next/latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{css}</style>
 </head>
 <body>
@@ -774,13 +866,35 @@ def page_html(title, header, parts, css=CSS, script="", preview=None):
 """
 
 
-def shelf_html(anchor, label, items, note=""):
-    """One shelf of decks under its label: a set on the precon page, a bracket on the other."""
+FONTS = Path(__file__).resolve().parent / "fonts"
+
+
+def glyphs(css_file, prefix, names):
+    """The CSS rules that draw the named symbols, read from the font's own stylesheet (fonts/mana/mana.css,
+    fonts/keyrune/keyrune.css), as {name: rule}. A name the font has no symbol for is left out."""
+    css = (FONTS / css_file).read_text(encoding="utf-8")
+    found = {}
+    for name in names:
+        m = re.search(r"\." + prefix + "-" + re.escape(name) + r'::?before\s*\{\s*content:\s*"(\\[0-9a-fA-F]+)";', css)
+        if m:
+            found[name] = f'.{prefix}-{name}::before {{ content: "{m[1]}"; }}'
+    return found
+
+
+MANA_CSS = "\n".join(glyphs("mana/mana.css", "ms", "wubrg").values()) + "\n"
+
+
+def shelf_html(anchor, label, items, note="", symbol=""):
+    """One shelf of decks under its label: a set on the precon page, a bracket on the other.
+
+    symbol is the set's Keyrune class (precon page only, and only for a set Keyrune has a symbol for).
+    """
+    symbol_html = f'<i class="ss {symbol}" aria-hidden="true"></i>' if symbol else ""
     n = len(items)
     note_html = f'\n      <p class="shelf-note"><em>{e(note)}</em></p>' if note else ""
     return f"""
     <section class="set" aria-labelledby="{anchor}">
-      <h2 id="{anchor}"><span>{label}</span><span class="set-count">{n} deck{"" if n == 1 else "s"}</span></h2>{note_html}
+      <h2 id="{anchor}">{symbol_html}<span class="set-name">{label}</span><span class="set-count">{n} deck{"" if n == 1 else "s"}</span></h2>{note_html}
       <div class="decks">{"".join(items)}
       </div>
     </section>"""
@@ -792,15 +906,18 @@ def precons_page(src, out, decks):
     except DescriptionError as err:
         sys.exit(f"Nothing written. {err}")
     sets = [(k, list(g)) for k, g in groupby(decks, key=lambda d: (d["set_code"], d["set_name"]))]
+    # A set heading gets its set symbol where Keyrune has one; a set it has no symbol for goes without.
+    symbols = glyphs("keyrune/keyrune.css", "ss", [code for (code, _), _ in sets])
     parts = []
     for (code, set_name), group in sets:
         items = [deck_html(d, descriptions.get(d["name"])) for d in group]
-        parts.append(shelf_html(f"set-{code}", e(set_name), items))
+        parts.append(shelf_html(f"set-{code}", e(set_name), items, symbol=f"ss-{code}" if code in symbols else ""))
     header = ('\n      <p class="lede">Preconstructed Commander decks you can borrow, grouped by set.'
               " Tap one to see what it does."
               ' <span class="ai">These deck descriptions were written by AI.</span></p>'
               '\n      <p class="also">Looking for a constructed deck? <a href="../constructed/">Click Here</a></p>')
-    page = page_html(PRECONS_TITLE, header, parts, CSS + CARD_CSS, DECK_SCRIPT,
+    page = page_html(PRECONS_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + "\n".join(symbols.values()) + "\n",
+                     DECK_SCRIPT,
                      (PRECONS_DESCRIPTION, SITE_URL + "precons/"))
     Path(out).write_text(page, encoding="utf-8")
     print(f"{len(decks)} decks in {len(sets)} sets, {len(descriptions)} with a real description"
@@ -812,10 +929,11 @@ def precons_page(src, out, decks):
 
 DECKS_CSS = """
 .tags { flex-direction: column; }
-.links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 26px; }
 .links .arch { margin-top: 0; }
 .nw { white-space: nowrap; }
-.shelf-note { margin: -.25rem 0 .75rem; color: var(--muted); text-wrap: pretty; }
+.shelf-note { margin: 10px 0 0; padding-left: calc(var(--g) + var(--gap)); text-wrap: pretty; }
+.shelf-note em { display: block; max-width: 60ch; }
 """
 
 # Browsers will break a line after the hyphen in -1/-1, leaving "-1/-" at the end of a line, so the
@@ -1053,7 +1171,7 @@ def own_decks_page(src, out, decks):
     header = ('\n      <p class="lede">Custom-built Commander decks, grouped by bracket from most casual to most'
               " powerful. Tap one to see how it plays.</p>"
               '\n      <p class="also">Looking for a precon? <a href="../precons/">Click Here</a></p>')
-    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + DECKS_CSS, DECK_SCRIPT,
+    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + DECKS_CSS, DECK_SCRIPT,
                      (CONSTRUCTED_DESCRIPTION, SITE_URL + "constructed/"))
     Path(out).write_text(page, encoding="utf-8")
     print(f"{len(decks)} decks in {len(order)} brackets, {len(descriptions)} with a real explanation"
@@ -1068,23 +1186,24 @@ def own_decks_page(src, out, decks):
 # It reads no deck list, so it changes only when this script does.
 
 HOME_CSS = """
-.sites { display: grid; gap: .625rem; margin-top: 2.25rem; }
+/* The two links: lines of the key, each over its own colored line, like the set headings. */
+.sites { display: grid; margin-top: 8px; }
 .site {
-  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem;
-  padding: 1rem 1rem 1rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-  color: var(--ink); text-decoration: none; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px;
+  padding: 26px 0 18px; border-bottom: 6px solid var(--coral); color: var(--ink); text-decoration: none;
 }
-.site::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 8px;
-  background: linear-gradient(to bottom, var(--m-w) 0% 20%, var(--m-u) 20% 40%, var(--m-b) 40% 60%,
-                                         var(--m-r) 60% 80%, var(--m-g) 80% 100%);
-}
+.site + .site { border-bottom-color: var(--mustard); }
 @media (hover: hover) {
-  .site:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+  .site:hover { background: color-mix(in srgb, var(--ink) 5%, var(--sheet)); }
+  .site:hover .site-name { text-decoration: underline 2px; text-underline-offset: .12em; }
 }
-.site:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.site-name { font-family: var(--display); font-weight: 680; font-size: 1.1875rem; line-height: 1.2; }
-.site .chev { transform: rotate(-90deg); }
+.site:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 0; }
+.site-name { font: 700 clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem)/1.05 var(--display); letter-spacing: -0.02em; }
+.site .chev { grid-column: 2; grid-row: 1; width: 28px; height: 28px; transform: rotate(-90deg); }
+@media (min-width: 48rem) {
+  .sites { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); margin-top: 24px; }
+  .site { grid-column: span 6; padding-top: 40px; }
+}
 """
 
 HOME_LINKS = (
