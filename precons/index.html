@@ -112,8 +112,8 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
   .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 0; }
   .top > * { grid-column: 1 / -1; }
   .top h1 { padding-bottom: 28px; }
-  .lede { grid-column: 1 / 7; }
-  .lede { margin-top: 18px; }
+  /* Wide enough for the intro to run two or three full lines, not four short ones. */
+  .lede { grid-column: 1 / 11; max-width: 64ch; margin-top: 18px; }
 }
 
 /* A set (or bracket) heading stays pinned under the frame while its decks scroll. Its line is coral or
@@ -133,7 +133,8 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-ra
 .set h2 .set-name { grid-column: 2; }
 /* The second line of the Spicy heading. */
 .set h2 .aka { display: block; margin-top: 2px; font-size: 1rem; font-weight: 600; letter-spacing: 0; }
-.set-count { grid-column: 3; font: 400 .9375rem/1 var(--body); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.set-count { grid-column: 3; font: 400 .9375rem/1 var(--body); letter-spacing: 0; font-variant-numeric: tabular-nums;
+  white-space: nowrap; }
 @media (min-width: 48rem) {
   .set { margin-top: 44px; }
   .top + .set { margin-top: 64px; }
