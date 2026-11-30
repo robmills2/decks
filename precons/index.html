@@ -110,7 +110,7 @@ body::after {
 .wrap { container-type: inline-size; padding: 0 var(--pad); }
 
 /* The header: the title, its lines, and a heavy rule under them. */
-.top { padding: 32px 0 28px; border-bottom: 4px solid var(--ink); }
+.top { padding: 32px 0 28px; border-bottom: 3px solid var(--ink); }
 .back { margin: 0 0 18px; font-size: .9375rem; line-height: 1.5; }
 .back a {
   /* The padding makes the link a 44px-tall target; the negative margin gives the room back. */
@@ -137,7 +137,7 @@ body::after {
 .set h2 {
   position: sticky; top: var(--frame); z-index: 2; display: grid; grid-template-columns: var(--g) minmax(0, 1fr) auto;
   column-gap: var(--gap); align-items: center; margin: 0; padding: 14px 0 10px; background: var(--sheet);
-  border-bottom: 6px solid var(--line); font: 700 1.375rem/1.1 var(--display); letter-spacing: -0.015em;
+  border-bottom: 3px solid var(--line); font: 700 1.375rem/1.1 var(--display); letter-spacing: -0.015em;
 }
 .set h2 .ss {
   grid-column: 1; justify-self: center; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
@@ -211,13 +211,15 @@ body::after {
 :root[data-theme="dark"] .ms-cost { box-shadow: 0 0 0 1.5px var(--cream); }
 :root[data-theme="dark"] .ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy), 0 0 0 1.5px var(--cream); }
 
-/* An open deck: the set's line runs down the symbol column, with a station at each section. On a phone the
+/* An open deck: a line in the set's color runs down the left edge, with a station at each section. It is as
+   thick as the heading's line and starts at the same left edge, so where the two meet under a pinned
+   heading they make a clean corner, with nothing sticking out past it. On a phone the
    commander's picture is a thumbnail beside the facts, with the explanation under both; .text is
    display: contents so that its facts can sit beside the picture. From 48rem the explanation takes columns
    2 to 7 and the picture starts at column 9. */
 .panel { position: relative; padding: 4px 0 36px calc(var(--g) + var(--gap)); }
 .deck[open] .panel::before {
-  content: ""; position: absolute; top: 0; bottom: 30px; left: calc(var(--g) / 2 - 3px); width: 6px; border-radius: 3px; background: var(--line);
+  content: ""; position: absolute; top: 0; bottom: 30px; left: 0; width: 3px; background: var(--line);
 }
 .panel-body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; padding-top: 10px; }
 .text { display: contents; }
@@ -245,8 +247,8 @@ body::after {
 }
 .panel h4 { position: relative; margin: 26px 0 4px; font: 700 1.1875rem/1.2 var(--display); letter-spacing: -0.005em; }
 .panel h4::before {
-  content: ""; position: absolute; top: .2em; left: calc(-1 * (var(--g) / 2 + var(--gap)) - 8px);
-  width: 16px; height: 16px; border-radius: 50%; background: var(--sheet); box-shadow: inset 0 0 0 3.5px var(--ink);
+  content: ""; position: absolute; top: .25em; left: calc(1.5px - var(--g) - var(--gap) - 7px);
+  width: 14px; height: 14px; border-radius: 50%; background: var(--sheet); box-shadow: inset 0 0 0 3px var(--ink);
 }
 .panel p, .panel ul { margin: 0; max-width: 70ch; font-size: 1.0625rem; line-height: 1.6; }
 .panel p + p, .panel p + ul, .panel ul + p { margin-top: .5rem; }
@@ -298,7 +300,7 @@ body::after {
 }
 /* The page behind does not scroll while the overlay is open; the gutter keeps it from shifting sideways. */
 html.zooming { overflow: hidden; scrollbar-gutter: stable; }
-.foot { max-width: 70ch; margin-top: 56px; padding: 20px 0 40px; border-top: 4px solid var(--ink); font-size: .8125rem; }
+.foot { max-width: 70ch; margin-top: 56px; padding: 20px 0 40px; border-top: 3px solid var(--ink); font-size: .8125rem; }
 .foot p { margin: 0 0 .5rem; }
 @media (min-width: 48rem) {
   .foot { max-width: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); }
