@@ -116,6 +116,10 @@ REAL_LINKS = {
     "Eldrazi Incursion": "https://archidekt.com/decks/7858209/eldrazi_incursion_modern_horizons_3_commander",
     "Graveyard Overdrive": "https://archidekt.com/decks/7869831/graveyard_overdrive_modern_horizons_3_commander",
     "Tricky Terrain": "https://archidekt.com/decks/7858153/tricky_terrain_modern_horizons_3_commander",
+    "Elven Council": "https://archidekt.com/decks/4694003/elven_council_tales_of_middleearth_commander",
+    "Food and Fellowship": "https://archidekt.com/decks/4693977/food_and_fellowship_tales_of_middleearth_commander",
+    "Riders of Rohan": "https://archidekt.com/decks/4693939/riders_of_rohan_tales_of_middleearth_commander",
+    "The Hosts of Mordor": "https://archidekt.com/decks/4693965/hosts_of_mordor_tales_of_middleearth_commander",
 }
 PLACEHOLDER_LINK = "https://archidekt.com/commander-precons"
 SITE = "REM&#8217;s Commander Decks"  # the top page's title, the name in every footer, and the back link
