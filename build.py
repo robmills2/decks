@@ -527,9 +527,10 @@ def deck_html(d, desc=None):
 
 CSS = """
 /* The look: a cream sheet seen through a navy frame with rounded inner corners, like the 1972 subway map's
-   key. Navy and cream are the dark and light colors (dark mode swaps them); coral and mustard are only ever
-   blocks and lines, never text. On a phone every symbol hangs in one narrow left column; from 48rem the
-   sheet is a 12-column grid, the ticks on the frame's top edge mark its columns, and the first column is
+   key. Navy and cream are the dark and light colors; coral and mustard are only ever blocks and lines, never
+   text. On a phone there is no frame (the screen's edges are the frame; iPhone Safari also draws the page
+   behind its see-through bars, which left a fixed frame floating mid-page) and every symbol hangs in one
+   narrow left column. From 48rem the sheet sits in the frame and is a 12-column grid whose first column is
    that symbol column. The fonts are in fonts/, with their licenses. */
 @font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; font-display: swap;
   src: url(/decks/fonts/familjen-grotesk/latin.woff2) format("woff2");
@@ -573,7 +574,7 @@ CSS = """
   /* --frame is the frame's width, --pad the sheet's margin inside it, --cg the grid's column gap. --g is the
      symbol column's width and --gap the space after it: a fixed 26px on a phone, the grid's first column from
      48rem (cqw is the sheet's width; .wrap is the container). */
-  --frame: 10px; --pad: 16px; --cg: 24px; --g: 26px; --gap: 14px;
+  --frame: 0px; --pad: 16px; --cg: 24px; --g: 26px; --gap: 14px;
   color-scheme: only light;  /* light only: the site has no dark mode, and phones shouldn't darken it */
 }
 @media (min-width: 48rem) {
@@ -591,19 +592,11 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .2
 @media (hover: hover) { a:hover { text-decoration-thickness: 2px; } }
 a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 3px; }
 
-/* The frame stays put while the sheet scrolls under it. pointer-events: none lets taps through. */
-body::after {
-  content: ""; position: fixed; inset: var(--frame); z-index: 20; pointer-events: none; border-radius: 22px;
-  box-shadow: 0 0 0 1px var(--frame-line), 0 0 0 100vmax var(--navy);
-}
+/* From 48rem the frame stays put while the sheet scrolls under it. pointer-events: none lets taps through. */
 @media (min-width: 48rem) {
-  body::after { border-radius: 36px; }
-  /* Ticks on the top edge at the start of each of the 12 columns. The strip is one column gap wider than the
-     sheet's content, so twelfths of it fall on the column starts. */
-  body::before {
-    content: ""; position: fixed; z-index: 21; top: 0; height: var(--frame); pointer-events: none;
-    left: calc(var(--frame) + var(--pad)); right: calc(var(--frame) + var(--pad) - var(--cg));
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='24'%3E%3Cg fill='%23F2EAD8'%3E%3Crect x='0%25' y='15' width='2' height='9'/%3E%3Crect x='8.3333%25' y='15' width='2' height='9'/%3E%3Crect x='16.6667%25' y='15' width='2' height='9'/%3E%3Crect x='25%25' y='15' width='2' height='9'/%3E%3Crect x='33.3333%25' y='15' width='2' height='9'/%3E%3Crect x='41.6667%25' y='15' width='2' height='9'/%3E%3Crect x='50%25' y='15' width='2' height='9'/%3E%3Crect x='58.3333%25' y='15' width='2' height='9'/%3E%3Crect x='66.6667%25' y='15' width='2' height='9'/%3E%3Crect x='75%25' y='15' width='2' height='9'/%3E%3Crect x='83.3333%25' y='15' width='2' height='9'/%3E%3Crect x='91.6667%25' y='15' width='2' height='9'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  body::after {
+    content: ""; position: fixed; inset: var(--frame); z-index: 20; pointer-events: none; border-radius: 36px;
+    box-shadow: 0 0 0 1px var(--frame-line), 0 0 0 100vmax var(--navy);
   }
 }
 .wrap { container-type: inline-size; padding: 0 var(--pad); }
@@ -695,8 +688,11 @@ body::after {
 /* The colors: Mana's symbols, a circle each. On navy they get a cream ring, so black never sinks into it. */
 .pips { grid-column: 1; grid-row: 1 / span 3; justify-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 2px; font-size: 15px; }
 @media (min-width: 48rem) {
-  /* A row of symbols; four or five run on into the column gap rather than wrap. */
-  .pips { grid-row: 1; justify-self: start; flex-direction: row; gap: 3px; padding-top: 3px; white-space: nowrap; }
+  /* A row of at most three symbols: four colors sit three over one, five three over two. 62px is three
+     symbols (18.5px each at this size) and their two 3px gaps. The row may run past the narrow symbol column
+     into the gap after it, but never into the deck name: on the narrowest desktops (under about 864px) that
+     room is less than 62px, and the row holds two symbols instead. */
+  .pips { grid-row: 1; justify-self: start; flex-direction: row; flex-wrap: wrap; width: min(62px, calc(var(--g) + var(--gap) - 4px)); gap: 3px; padding-top: 3px; }
 }
 .ms, .ss {
   display: inline-block; font-style: normal; font-weight: normal; line-height: 1em; text-transform: none; vertical-align: middle;
@@ -710,7 +706,7 @@ body::after {
 .ms-cost.ms-b { background: var(--mana-b); color: var(--cream); }
 .ms-cost.ms-r { background: var(--mana-r); color: #fff; }
 .ms-cost.ms-g { background: var(--mana-g); color: #fff; }
-.ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy); }
+.ms-cost { box-shadow: inset 0 0 0 1px var(--navy); }  /* a thin navy ring on every symbol */
 
 /* An open deck: a station (a ring) beside each section's heading, centred under the deck's color symbols:
    under the middle of their column on a phone, under the first of them from 48rem, where they sit in a row.
