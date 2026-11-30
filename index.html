@@ -59,20 +59,10 @@
      symbol column's width and --gap the space after it: a fixed 26px on a phone, the grid's first column from
      48rem (cqw is the sheet's width; .wrap is the container). */
   --frame: 10px; --pad: 16px; --cg: 24px; --g: 26px; --gap: 14px;
-  color-scheme: light;
+  color-scheme: only light;  /* light only: the site has no dark mode, and phones shouldn't darken it */
 }
 @media (min-width: 48rem) {
   :root { --frame: 24px; --pad: 48px; --g: calc((100cqw - 11 * var(--cg)) / 12); --gap: var(--cg); }
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --sheet: var(--navy); --ink: var(--cream); --ring: var(--mustard);
-    --frame-line: color-mix(in srgb, var(--cream) 35%, var(--navy)); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --sheet: var(--navy); --ink: var(--cream); --ring: var(--mustard);
-  --frame-line: color-mix(in srgb, var(--cream) 35%, var(--navy)); color-scheme: dark;
 }
 :root {
   --rule: color-mix(in srgb, var(--ink) 22%, var(--sheet));
@@ -206,12 +196,6 @@ body::after {
 .ms-cost.ms-r { background: var(--mana-r); color: #fff; }
 .ms-cost.ms-g { background: var(--mana-g); color: #fff; }
 .ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .ms-cost { box-shadow: 0 0 0 1.5px var(--cream); }
-  :root:not([data-theme="light"]) .ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy), 0 0 0 1.5px var(--cream); }
-}
-:root[data-theme="dark"] .ms-cost { box-shadow: 0 0 0 1.5px var(--cream); }
-:root[data-theme="dark"] .ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy), 0 0 0 1.5px var(--cream); }
 
 /* An open deck: a station (a ring) beside each section's heading, centred under the deck's color symbols:
    under the middle of their column on a phone, under the first of them from 48rem, where they sit in a row.
