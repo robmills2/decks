@@ -78,6 +78,7 @@ REAL_LINKS = {
     "Deadly Disguise": "https://archidekt.com/decks/6527467/deadly_disguise_murders_at_karlov_manor_commander",
     "Deep Clue Sea": "https://archidekt.com/decks/6527442/deep_clue_sea_murders_at_karlov_manor_commander",
     "Revenant Recon": "https://archidekt.com/decks/6527454/revenant_recon_murders_at_karlov_manor_commander",
+    "Odds and Ends": "https://archidekt.com/decks/26879126/odds_and_ends_secret_lair_commander",
     "Hail, Caesar": "https://archidekt.com/decks/6821707/hail_caesar_fallout",
     "Mutant Menace": "https://archidekt.com/decks/6834477/mutant_menace_fallout",
     "Science!": "https://archidekt.com/decks/6846971/science_fallout",
