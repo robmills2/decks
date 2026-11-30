@@ -109,27 +109,31 @@ body::after {
 }
 .wrap { container-type: inline-size; padding: 0 var(--pad); }
 
-/* The header: the title, its lines, and a rule close under them. There is more room after the rule than
-   before it, so it reads as the header's bottom edge, not a line floating between header and list. */
-.top { padding: 32px 0 16px; border-bottom: 3px solid var(--ink); }
+/* The header: the title, then a rule, then the intro set close under the rule, so the rule heads the intro.
+   The header ends on the intro's last line, and the room after it (.top + .set) is what parts it from the
+   list. From 48rem the rule runs the full width under the title, with the intro in columns 1 to 6. */
+.top { padding: 32px 0 0; }
 .back { margin: 0 0 18px; font-size: .9375rem; line-height: 1.5; }
 .back a {
   /* The padding makes the link a 44px-tall target; the negative margin gives the room back. */
   display: inline-block; padding: .75rem 0; margin: -.75rem 0;
 }
-.top h1 { margin: 0; font: 700 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
-.lede { margin: 18px 0 0; max-width: 36ch; font-size: 1.0625rem; text-wrap: pretty; }
-.lede .ai { display: block; margin-top: 4px; font-size: .9375rem; font-style: italic; }
-.also { margin: 10px 0 0; }
-.also a { font-weight: 700; }
+.top h1 {
+  margin: 0; padding-bottom: 22px; border-bottom: 3px solid var(--ink);
+  font: 700 clamp(2.875rem, 1.6rem + 5vw, 5.75rem)/.94 var(--display); letter-spacing: -0.035em; text-wrap: balance;
+}
+/* The intro is one tight block: every line at the same close spacing, with no gap before the AI note or the
+   link line. The link's padding keeps it an easy tap without opening up the lines. */
+.lede { margin: 14px 0 0; max-width: 40ch; font-size: 1.0625rem; line-height: 1.25; text-wrap: pretty; }
+.lede .ai { display: block; font-size: .9375rem; font-style: italic; }
+.also { margin: 0; font-size: 1.0625rem; line-height: 1.25; }
+.also a { font-weight: 700; padding: .6rem 0; }
 @media (min-width: 48rem) {
-  .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 24px; }
+  .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--cg); padding: 56px 0 0; }
   .top > * { grid-column: 1 / -1; }
-  .top h1 { grid-column: 1 / 9; grid-row: 2 / 4; align-self: end; }  /* the title's foot and the intro's last line both sit on the rule */
-  .lede, .also { grid-column: 9 / 13; }
-  .lede { grid-row: 2; align-self: end; margin: 0; }
-  .also { grid-row: 3; align-self: end; }
-  .top > .lede:last-child { grid-row: 2 / 4; }  /* the top page's intro, with no link line under it, sits on the rule too */
+  .top h1 { padding-bottom: 28px; }
+  .lede, .also { grid-column: 1 / 7; }
+  .lede { margin-top: 18px; }
 }
 
 /* A set (or bracket) heading stays pinned under the frame while its decks scroll. Its line is coral or
