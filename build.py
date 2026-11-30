@@ -720,16 +720,13 @@ body::after {
 :root[data-theme="dark"] .ms-cost { box-shadow: 0 0 0 1.5px var(--cream); }
 :root[data-theme="dark"] .ms-cost.ms-w { box-shadow: inset 0 0 0 1px var(--navy), 0 0 0 1.5px var(--cream); }
 
-/* An open deck: a line in the set's color runs down the left edge, with a station at each section. It is as
-   thick as the heading's line and starts at the same left edge, so where the two meet under a pinned
-   heading they make a clean corner, with nothing sticking out past it. On a phone the
+/* An open deck: a station (a ring) beside each section's heading, centred under the deck's color symbols:
+   under the middle of their column on a phone, under the first of them from 48rem, where they sit in a row.
+   On a phone the
    commander's picture is a thumbnail beside the facts, with the explanation under both; .text is
    display: contents so that its facts can sit beside the picture. From 48rem the explanation takes columns
    2 to 7 and the picture starts at column 9. */
 .panel { position: relative; padding: 4px 0 36px calc(var(--g) + var(--gap)); }
-.deck[open] .panel::before {
-  content: ""; position: absolute; top: 0; bottom: 30px; left: 0; width: 3px; background: var(--line);
-}
 .panel-body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; padding-top: 10px; }
 .text { display: contents; }
 .text > * { grid-column: 1 / -1; }
@@ -756,7 +753,7 @@ body::after {
 }
 .panel h4 { position: relative; margin: 26px 0 4px; font: 700 1.1875rem/1.2 var(--display); letter-spacing: -0.005em; }
 .panel h4::before {
-  content: ""; position: absolute; top: .25em; left: calc(1.5px - var(--g) - var(--gap) - 7px);
+  content: ""; position: absolute; top: .25em; left: calc(-1 * (var(--g) / 2 + var(--gap)) - 7px);
   width: 14px; height: 14px; border-radius: 50%; background: var(--sheet); box-shadow: inset 0 0 0 3px var(--ink);
 }
 .panel p, .panel ul { margin: 0; max-width: 70ch; font-size: 1.0625rem; line-height: 1.6; }
@@ -778,6 +775,7 @@ body::after {
   .cards, .cards.two { grid-column: 8 / 12; grid-row: 1; flex-direction: column; gap: .75rem; }
   .cards img, .cards.two img { width: 13rem; }
   .facts { margin-top: 2px; }
+  .panel h4::before { left: calc(9.25px - var(--g) - var(--gap) - 7px); }  /* under the first symbol: half of 15px x .95 x 1.3 */
 }
 
 /* The picture's overlay: one <dialog> per page, its image filled in when it opens. It fills the screen so
