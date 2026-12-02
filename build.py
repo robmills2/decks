@@ -177,12 +177,10 @@ CARD_CSS = """
 # The constructed decks page: constructed/decks.tsv makes constructed/index.html.
 #
 # constructed/decks.tsv has a row for each deck: its name, its bracket (1 to 5,
-# 3.5, or empty if none is set yet), its Archidekt number, its commanders, its colors,
+# or empty if none is set yet), its Archidekt number, its commanders, its colors,
 # and each commander's printing and card images (filled in by images.py).
 # The page groups the decks by bracket, lowest first, with the decks that have
-# no bracket last; Bracket 3.5, Spicy, is not one of Wizards' brackets but Rob's
-# own group, for decks at the top of Bracket 3 that are close to Bracket 4 (see
-# SPICY, below); within a bracket they go in alphabetical order. Each deck
+# no bracket last; within a bracket they go in alphabetical order. Each deck
 # links to its list on Archidekt and to its combos on Commander Spellbook.
 #
 # A deck's explanation is constructed/descriptions/<name>.md, named as on the precon
@@ -212,14 +210,7 @@ DECK_SECTIONS = ("What it wants to do", "The commander", "Opening hand", "Key ca
                  "What beats it")
 DECK_FIELDS = ("Themes", "Difficulty")
 SIDEBOARD = "Sideboard"
-BRACKET_NAME = {"1": "Exhibition", "2": "Core", "3": "Upgraded", "3.5": "Spicy", "4": "Optimized", "5": "cEDH"}
-# Bracket 3.5, Spicy, is written 3.5 in the bracket column. Its group comes
-# between Bracket 3 and Bracket 4, headed SPICY_HEADING, with SPICY_NOTE in
-# italics under the heading. Each deck's Bracket line reads "3.5 (Spicy)".
-SPICY = "3.5"
-SPICY_HEADING = "Bracket 3.5: Spicy; or, Traversing the (Final) Fantasy"
-SPICY_NOTE = ("These decks are high Bracket 3, close to Bracket 4, and are equal enough in strength"
-              " that they could be played against one another.")
+BRACKET_NAME = {"1": "Exhibition", "2": "Core", "3": "Upgraded", "4": "Optimized", "5": "cEDH"}
 NO_BRACKET = "No bracket set yet"
 ARCHIDEKT = "https://archidekt.com/decks/"
 SPELLBOOK = "https://commanderspellbook.com/find-my-combos/?deckUrl="
@@ -873,17 +864,16 @@ def glyphs(css_file, prefix, names):
 MANA_CSS = "\n".join(glyphs("mana/mana.css", "ms", "wubrg").values()) + "\n"
 
 
-def shelf_html(anchor, label, items, note="", symbol=""):
+def shelf_html(anchor, label, items, symbol=""):
     """One shelf of decks under its label: a set on the precon page, a bracket on the other.
 
     symbol is the set's Keyrune class (precon page only, and only for a set Keyrune has a symbol for).
     """
     symbol_html = f'<i class="ss {symbol}" aria-hidden="true"></i>' if symbol else ""
     n = len(items)
-    note_html = f'\n      <p class="shelf-note"><em>{e(note)}</em></p>' if note else ""
     return f"""
     <section class="set" aria-labelledby="{anchor}">
-      <h2 id="{anchor}">{symbol_html}<span class="set-name">{label}</span><span class="set-count">{n} deck{"" if n == 1 else "s"}</span></h2>{note_html}
+      <h2 id="{anchor}">{symbol_html}<span class="set-name">{label}</span><span class="set-count">{n} deck{"" if n == 1 else "s"}</span></h2>
       <div class="decks">{"".join(items)}
       </div>
     </section>"""
@@ -920,8 +910,6 @@ DECKS_CSS = """
 .links { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 26px; }
 .links .arch { margin-top: 0; }
 .nw { white-space: nowrap; }
-.shelf-note { margin: 10px 0 0; padding-left: calc(var(--g) + var(--gap)); text-wrap: pretty; }
-.shelf-note em { display: block; max-width: 60ch; }
 """
 
 # Browsers will break a line after the hyphen in -1/-1, leaving "-1/-" at the end of a line, so the
@@ -1136,7 +1124,7 @@ def own_decks_page(src, out, decks):
         bracket = d["bracket"].strip()
         if bracket and bracket not in BRACKET_NAME:
             sys.exit(f"Nothing written. {src}: {d['name']} has bracket {bracket}."
-                     f" A bracket is 1 to 5, {SPICY}, or empty if none is set yet.")
+                     " A bracket is 1 to 5, or empty if none is set yet.")
         if not d["archidekt_id"].strip().isdigit():
             sys.exit(f"Nothing written. {src}: {d['name']} has no Archidekt number.")
         if slug(d["name"]) in slugs:
@@ -1149,13 +1137,7 @@ def own_decks_page(src, out, decks):
         items = [own_deck_html(d, descriptions.get(d["name"]))
                  for d in sorted(groups[bracket], key=lambda d: d["name"].lower())]
         label = f"Bracket {bracket}: {BRACKET_NAME[bracket]}" if bracket else NO_BRACKET
-        if bracket == SPICY:
-            # The heading's characters stay exactly SPICY_HEADING; only the part from "or, " on is
-            # set on a second line of its own, by styling.
-            first_line, or_, rest = SPICY_HEADING.partition("or, ")
-            label = f'{e(first_line)}<span class="aka">{e(or_ + rest)}</span>'
-        parts.append(shelf_html(f"bracket-{bracket.replace('.', '-') or 'none'}", label, items,
-                                SPICY_NOTE if bracket == SPICY else ""))
+        parts.append(shelf_html(f"bracket-{bracket or 'none'}", label, items))
     header = ('\n      <p class="lede">Commander decks I&#8217;ve designed and built myself, grouped by bracket from'
               " most casual to most powerful. Tap a deck to see more about it.</p>")
     page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + DECKS_CSS, DECK_SCRIPT,
