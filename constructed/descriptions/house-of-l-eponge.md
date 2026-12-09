@@ -3,7 +3,7 @@ Difficulty: Medium
 
 ## What it wants to do
 
-You wouldn't borrow someone's loofa. Make an exception. Every creature here is a legend, and Jodah rewards each of them twice: your legends get bigger for every legend you control, and each legend you cast from your hand brings a cheaper one for free. One card becomes two, and the board gets huge.
+Category is: Legendary Realness, and the House of l'Éponge is in the building! Every creature walking tonight is a legend, and Mother Jodah serves each of them twice: your legends get bigger for every legend in the house, and each legend you cast from your hand brings a cheaper one down the runway for free. One card becomes two, the floor fills up, and it's tens across the board. Everyone else? Chop.
 
 ## The commander
 
