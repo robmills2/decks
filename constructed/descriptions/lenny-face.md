@@ -26,7 +26,7 @@ Free cards for everyone. Mostly. Each time Alexander taps, every player draws a 
 
 Alexander's hits, multiplied. [Gisela, Blade of Goldnight](https://scryfall.com/card/c15/219/gisela-blade-of-goldnight) and [Twinflame Tyrant](https://scryfall.com/card/fdn/97/twinflame-tyrant) double them, as does [Solphim, Mayhem Dominus](https://scryfall.com/card/one/150/solphim-mayhem-dominus). [Fiery Emancipation](https://scryfall.com/card/m21/143/fiery-emancipation) and [City on Fire](https://scryfall.com/card/sld/1803/city-on-fire) triple them. With Gisela and Emancipation out, a revealed 7 deals 42. [Chandra's Incinerator](https://scryfall.com/card/m21/136/chandras-incinerator) also deals each hit's damage to a creature that player controls.
 
-The big cards finish the job when they're cast. [Galactus, Devourer of Worlds](https://scryfall.com/card/msc/8/galactus-devourer-of-worlds) is a 12/12 that exiles a permanent, and [Akroma's Memorial](https://scryfall.com/card/fut/159/akromas-memorial) gives the team flying and haste.
+The big cards finish the job when they're cast. [Galactus, Devourer of Worlds](https://scryfall.com/card/msc/8/galactus-devourer-of-worlds) is a 12/12 that exiles a permanent, and [Ulamog, the Defiler](https://scryfall.com/card/mh3/15/ulamog-the-defiler) makes an opponent exile half their library when it's cast, then makes the player it attacks sacrifice permanents.
 
 ## What beats it
 
@@ -34,7 +34,3 @@ The big cards finish the job when they're cast. [Galactus, Devourer of Worlds](h
 - Bad luck with the target. Damage lands on a random opponent, so it spreads out unless the hits are big.
 - Giving too much away. Every tap draws your opponents a card, and a long game hands them answers.
 - Fast decks. The multipliers cost four to eight, and they arrive after the ramp.
-
-## Sideboard
-
-To play the deck at Bracket 2, swap out its three Game Changers (Enlightened Tutor, Smothering Tithe and Teferi's Protection) for [Akroma's Will](https://scryfall.com/card/m3c/165/akromas-will), [Bender's Waterskin](https://scryfall.com/card/tla/255/benders-waterskin) and [Coldsteel Heart](https://scryfall.com/card/c15/249/coldsteel-heart).
