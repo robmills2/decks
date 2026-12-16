@@ -210,7 +210,7 @@ DECK_SECTIONS = ("What it wants to do", "The commander", "Opening hand", "Key ca
                  "What beats it")
 DECK_FIELDS = ("Themes", "Difficulty")
 SIDEBOARD = "Sideboard"
-BRACKET_NAME = {"1": "Exhibition", "2": "Core", "3": "Upgraded", "4": "Optimized", "5": "cEDH"}
+BRACKET_NAME = {"1": "Exhibition", "2": "Battlecruiser", "3": "Clash", "4": "High-Power", "5": "Unlimited"}
 NO_BRACKET = "No bracket set yet"
 ARCHIDEKT = "https://archidekt.com/decks/"
 SPELLBOOK = "https://commanderspellbook.com/find-my-combos/?deckUrl="
