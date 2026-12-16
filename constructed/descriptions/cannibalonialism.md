@@ -18,7 +18,7 @@ It's cannibal + colonialism. Get it?! Because he's a conquistador AND it's an ar
 ## Key cards
 
 - [Blood Artist](https://scryfall.com/card/avr/86/blood-artist), [Zulaport Cutthroat](https://scryfall.com/card/bfz/126/zulaport-cutthroat), [Cruel Celebrant](https://scryfall.com/card/war/188/cruel-celebrant) and [Elas il-Kor, Sadistic Pilgrim](https://scryfall.com/card/dmu/297/elas-il-kor-sadistic-pilgrim) drain whenever your creatures die, and Blood Artist counts everyone's. [Starscape Cleric](https://scryfall.com/card/blb/116/starscape-cleric) makes each opponent lose 1 whenever you gain life, so the drainers that heal you hit twice.
-- [Nested Shambler](https://scryfall.com/card/mh2/399/nested-shambler), [Nesting Bot](https://scryfall.com/card/dft/22/nesting-bot) and [Infestation Sage](https://scryfall.com/card/fdn/64/infestation-sage) leave a token when they die: two bodies for one card.
+- [Grand Abolisher](https://scryfall.com/card/m12/19/grand-abolisher) keeps opponents from casting spells, or using the abilities of their creatures, artifacts and enchantments, during your turn: your big turns are very hard to answer. [Drannith Magistrate](https://scryfall.com/card/tle/2/drannith-magistrate), the deck's one Game Changer, lets them cast spells only from their hands, so their commanders stay stuck in the command zone. [Dauthi Voidwalker](https://scryfall.com/card/tdc/176/dauthi-voidwalker) exiles every card headed for their graveyards.
 - [Raise the Past](https://scryfall.com/card/fdn/300/raise-the-past) returns every creature in your graveyard that costs two or less, which is every creature in the deck.
 - [Priest of Forgotten Gods](https://scryfall.com/card/rna/83/priest-of-forgotten-gods) sacrifices two creatures: each opponent you choose loses 2 life and sacrifices a creature, and you draw a card.
 
@@ -26,7 +26,7 @@ It's cannibal + colonialism. Get it?! Because he's a conquistador AND it's an ar
 
 A point at a time. With Zulaport Cutthroat, Cruel Celebrant and Starscape Cleric out, every creature Bartolomé eats costs each opponent 4 life.
 
-A wipe can finish the job. With Blood Artist out, [Wrath of God](https://scryfall.com/card/dmr/279/wrath-of-god) or [Vanquish the Horde](https://scryfall.com/card/inr/49/vanquish-the-horde) takes a life from a player you choose for every creature on the board, theirs included, and Raise the Past brings yours back next turn.
+A wipe can finish the job. With Blood Artist out, [Wrath of God](https://scryfall.com/card/dmr/279/wrath-of-god) or [Vanquish the Horde](https://scryfall.com/card/inr/49/vanquish-the-horde) takes a life from a player you choose for every creature that dies, and Raise the Past brings yours back next turn.
 
 Bartolomé can also win alone: 21 combat damage from one commander knocks a player out. [Angelic Gift](https://scryfall.com/card/bfz/19/angelic-gift) and [Feather of Flight](https://scryfall.com/card/blb/13/feather-of-flight) give it flying, and [Rogue's Passage](https://scryfall.com/card/fdn/264/rogues-passage) makes it unblockable for a turn.
 
