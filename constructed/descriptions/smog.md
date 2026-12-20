@@ -3,7 +3,7 @@ Difficulty: Hard
 
 ## What it wants to do
 
-Go ahead, hit the dragon. It pays. The Impenetrable can't be destroyed, and every bit of damage it takes outside combat turns into Treasure. So the deck aims its own wipes and burn at its commander, keeps the gold, and spends it on damage. With Pain for All on the Impenetrable, one board wipe hits every opponent for 13 or more and pays you the same in Treasure.
+Go ahead, hit the dragon. It pays. The Impenetrable can't be destroyed, and every bit of damage it takes outside combat turns into Treasure. So the deck aims its own wipes and burn at its commander, keeps the gold, and spends it on damage. A big wipe is worth 13 Treasures or more, and one shot from Dawnsire is worth 100.
 
 ## The commander
 
@@ -17,8 +17,8 @@ Go ahead, hit the dragon. It pays. The Impenetrable can't be destroyed, and ever
 
 ## Key cards
 
-- [Smaug the Magnificent](https://scryfall.com/card/hob/110/smaug-the-magnificent) makes a Treasure at your upkeep, and when it attacks, it deals damage equal to your Treasures to any target. Aim the damage at the Impenetrable for twice as many Treasures.
-- [Pain for All](https://scryfall.com/card/eoe/151/pain-for-all) on the Impenetrable makes each hit it takes hit every opponent too.
+- [Dawnsire, Sunstar Dreadnought](https://scryfall.com/card/eoe/238/dawnsire-sunstar-dreadnought) charges when you tap your creatures, a counter per point of power. At ten, it deals 100 damage whenever you attack: aim it at the Impenetrable for 100 Treasures.
+- [Fire Covenant](https://scryfall.com/card/ecc/54/fire-covenant) turns life into damage at instant speed. Split it between their creatures and the Impenetrable for a one-sided wipe that pays you in Treasure.
 - [Cut Propulsion](https://scryfall.com/card/eoe/130/cut-propulsion) makes the Impenetrable hit itself for 16, so 16 Treasures. [Crackle with Power](https://scryfall.com/card/otp/22/crackle-with-power) and [Comet Storm](https://scryfall.com/card/wwk/76/comet-storm) hit the Impenetrable and an opponent at once.
 - [Blasphemous Act](https://scryfall.com/card/ecc/89/blasphemous-act) and [Star of Extinction](https://scryfall.com/card/cmm/259/star-of-extinction) clear the board and pay 13 and 20.
 - [Reckless Fireweaver](https://scryfall.com/card/drc/106/reckless-fireweaver) and [Ingenious Artillerist](https://scryfall.com/card/clb/182/ingenious-artillerist) turn each new Treasure into damage to every opponent. [Torbran, Thane of Red Fell](https://scryfall.com/card/eld/147/torbran-thane-of-red-fell) and [Twinflame Tyrant](https://scryfall.com/card/fdn/97/twinflame-tyrant) make it bigger.
@@ -26,9 +26,9 @@ Go ahead, hit the dragon. It pays. The Impenetrable can't be destroyed, and ever
 
 ## How it wins
 
-The big turn: Pain for All on the Impenetrable, then any big hit on it. Star of Extinction deals 20 to every opponent and leaves 20 Treasures for a Crackle with Power that finishes them.
+The big turn: charge Dawnsire and attack. Artillerist turns its 100 Treasures into 100 damage to each opponent, or [Revel in Riches](https://scryfall.com/card/plst/XLN-117/revel-in-riches) wins at your next upkeep.
 
-Without Pain for All, one hit of ten or more on the Impenetrable sets up [Revel in Riches](https://scryfall.com/card/plst/XLN-117/revel-in-riches) to win at your next upkeep.
+Fire Covenant sets Revel up at instant speed: at the end of the turn before yours, pay ten life to put ten damage on the Impenetrable.
 
 Otherwise, use spells that hit only the Impenetrable, so your engines survive. Cut Propulsion with Fireweaver and Torbran out is 48 damage to each opponent.
 
@@ -37,7 +37,6 @@ Slower routes: [Hellkite Tyrant](https://scryfall.com/card/gtc/94/hellkite-tyran
 ## What beats it
 
 - Exile, bounce and putting it back in the library. [Kaya's Ghostform](https://scryfall.com/card/war/94/kayas-ghostform), [Swiftfoot Boots](https://scryfall.com/card/brr/121/swiftfoot-boots), [Deflecting Swat](https://scryfall.com/card/tle/311/deflecting-swat) and [Tibalt's Trickery](https://scryfall.com/card/khm/153/tibalts-trickery) help, but a seven-drop is slow to recast.
-- Enchantment removal on Pain for All.
-- Artifact removal. One wipe takes the whole hoard, and your mana rocks with it.
+- Artifact removal. One wipe takes the whole hoard, and Dawnsire with it.
 - Damage prevention, which stops the Treasures and the burn together.
 - Your own wipes, which kill Fireweaver and Torbran too.
