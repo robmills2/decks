@@ -20,7 +20,7 @@ One monk walks in. A whole monastery walks out. A quarter of the deck costs one 
 - [Bria, Riptide Rogue](https://scryfall.com/card/blb/379/bria-riptide-rogue) gives your other creatures prowess, so each Monk gets two, and every noncreature spell makes one of your creatures unblockable.
 - [Jeskai Ascendancy](https://scryfall.com/card/ktk/180/jeskai-ascendancy) gives your whole team +1/+1 for every noncreature spell.
 - [Roaming Throne](https://scryfall.com/card/sld/2415/roaming-throne), naming Monk, makes Elsha's token ability and every Monk's prowess trigger twice. [Veyran, Voice of Duality](https://scryfall.com/card/tdc/310/veyran-voice-of-duality) doubles whatever your instants and sorceries set off.
-- [Boros Charm](https://scryfall.com/card/fdn/721/boros-charm) and [Psychotic Fury](https://scryfall.com/card/dis/68/psychotic-fury) give Elsha double strike: two hits, two batches of Monks.
+- [Boros Charm](https://scryfall.com/card/fdn/721/boros-charm), [Psychotic Fury](https://scryfall.com/card/dis/68/psychotic-fury) and [Akroma's Will](https://scryfall.com/card/m3c/165/akromas-will) give Elsha double strike: two hits, two batches of Monks.
 
 ## How it wins
 
@@ -30,11 +30,13 @@ The quick kill is commander damage: 21 combat damage from one commander knocks a
 
 [Purphoros, God of the Forge](https://scryfall.com/card/fca/14/purphoros-god-of-the-forge), [Impact Tremors](https://scryfall.com/card/wot/44/impact-tremors) and [Warleader's Call](https://scryfall.com/card/mkm/242/warleaders-call) hit every opponent whenever a creature enters on your side. A 6/6 double-striking Elsha makes twelve Monks: 24 damage to each opponent from Purphoros alone.
 
-For one huge turn, [Underworld Breach](https://scryfall.com/card/thb/161/underworld-breach), [Mizzix's Mastery](https://scryfall.com/card/fca/41/mizzixs-mastery) and [Will of the Jeskai](https://scryfall.com/card/tdc/40/will-of-the-jeskai) replay your graveyard's spells, and [Vivi Ornitier](https://scryfall.com/card/fin/248/vivi-ornitier) pings every opponent for each.
+For one huge turn, [Underworld Breach](https://scryfall.com/card/thb/161/underworld-breach), [Mizzix's Mastery](https://scryfall.com/card/fca/41/mizzixs-mastery) and [Will of the Jeskai](https://scryfall.com/card/tdc/40/will-of-the-jeskai) replay your graveyard's spells, and [Vivi Ornitier](https://scryfall.com/card/fin/248/vivi-ornitier) pings every opponent for each, [Guttersnipe](https://scryfall.com/card/rtr/98/guttersnipe) for 2.
+
+Now and then there's a shortcut. With [Storm-Kiln Artist](https://scryfall.com/card/tdc/235/storm-kiln-artist) out and three spells cast this turn, [Haze of Rage](https://scryfall.com/card/tsr/169/haze-of-rage) with buyback pays for itself in Treasures and gains a copy each time, feeding Vivi, Guttersnipe and the army as long as you like. Mind your library: [Archmage Emeritus](https://scryfall.com/card/tdc/145/archmage-emeritus) and [Whirlwind of Thought](https://scryfall.com/card/tdc/311/whirlwind-of-thought) make you draw every loop.
 
 ## What beats it
 
 - Removal on Elsha in response to your pump spells wastes the whole turn. [Fierce Guardianship](https://scryfall.com/card/c20/35/fierce-guardianship) and [Force of Will](https://scryfall.com/card/all/28/force-of-will) can counter it without spending mana.
-- Board wipes sweep away the Monks. [Teferi's Protection](https://scryfall.com/card/2x2/343/teferis-protection) and [Clever Concealment](https://scryfall.com/card/msc/125/clever-concealment) hide your board until your next turn, and Boros Charm can make it indestructible.
+- Board wipes sweep away the Monks. [Clever Concealment](https://scryfall.com/card/msc/125/clever-concealment) hides your board until your next turn, and Boros Charm or Akroma's Will can make your creatures indestructible.
 - Graveyard removal shuts off the big turn.
 - Taxes on spells, or limits on how many you can cast, choke the deck.
