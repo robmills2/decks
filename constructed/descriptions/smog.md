@@ -26,7 +26,7 @@ Go ahead, hit the dragon. It pays. The Impenetrable can't be destroyed, and ever
 
 ## How it wins
 
-The big turn: charge Dawnsire and attack. Artillerist turns its 100 Treasures into 100 damage to each opponent, or [Revel in Riches](https://scryfall.com/card/plst/XLN-117/revel-in-riches) wins at your next upkeep.
+The big turn: charge Dawnsire and attack. Artillerist turns its 100 Treasures into 100 damage to each opponent, [Exsanguinate](https://scryfall.com/card/fdn/173/exsanguinate) spends them to drain each opponent for 98, or [Revel in Riches](https://scryfall.com/card/plst/XLN-117/revel-in-riches) wins at your next upkeep.
 
 Fire Covenant sets Revel up at instant speed: at the end of the turn before yours, pay ten life to put ten damage on the Impenetrable.
 
