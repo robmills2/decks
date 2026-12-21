@@ -26,7 +26,7 @@ The Squirrels don't survive this one either. The deck makes Food tokens, artifac
 
 Usually by nibbling: the drain cards take a life here, a life there, and [Valley Rotcaller](https://scryfall.com/card/blb/313/valley-rotcaller) drains each opponent 1 for each other Squirrel you control when it attacks.
 
-Or the horde runs everyone over. [Beastmaster Ascension](https://scryfall.com/card/blc/118/beastmaster-ascension) gives your creatures +5/+5 once they've attacked seven times in all, and [Finale of Devastation](https://scryfall.com/card/sld/2680/finale-of-devastation) for X of 10 or more gives them +X/+X and haste.
+Or the horde runs everyone over. [Craterhoof Behemoth](https://scryfall.com/card/tdm/138/craterhoof-behemoth) gives your creatures trample and +1/+1 for each creature you control, and [Finale of Devastation](https://scryfall.com/card/sld/2680/finale-of-devastation) for X of 10 or more gives them +X/+X and haste.
 
 Then there's the loop. With Camellia, [Ninja Pizza](https://scryfall.com/card/tmc/32/ninja-pizza) and Tippy-Toe out, tap and sacrifice a Food for one mana. Camellia makes a Squirrel, and Tippy-Toe adds a Food. Repeat for endless mana and Squirrels: any drain card finishes the table. Ygra and [Phyrexian Altar](https://scryfall.com/card/slc/16/phyrexian-altar) loop the same way with Squirrels.
 
