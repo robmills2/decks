@@ -36,7 +36,3 @@ The quick kill is Damnable Pact aimed at one opponent. They draw X cards and los
 - Artifact and enchantment removal: most of the engines are one or the other.
 - Your own life total. Cards like [Greed](https://scryfall.com/card/mh2/274/greed) charge you life, and without Sheoldred's lifegain, that adds up.
 - Cards that stop players drawing more than one card a turn shut off most of the plan.
-
-## Sideboard
-
-For a Bracket 3 table, take out Price of Knowledge and put in [Peer into the Abyss](https://scryfall.com/card/m21/117/peer-into-the-abyss). It makes a player draw half their library and lose half their life. Aimed at an opponent while Sheoldred is out, that's a kill: they draw a pile of cards at 2 life each. Even without Sheoldred, Bloodletter of Aclazotz makes it a kill, and Underworld Dreams or Ob Nixilis usually do. That's a two-card kill with your commander, which is why it waits for Bracket 3.
