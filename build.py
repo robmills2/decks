@@ -892,8 +892,9 @@ MANA_CSS = "\n".join(glyphs("mana/mana.css", "ms", "wubrg").values()) + "\n"
 # gray of the cards' own generic symbol. The constructed decks page only, so the precon page stays as it is.
 TEXT_MANA_CSS = "\n".join(glyphs("mana/mana.css", "ms", [str(n) for n in range(21)] + ["x", "c"]).values()) + """
 .ms-cost.ms-c, .ms-cost.ms-x""" + "".join(f", .ms-cost.ms-{n}" for n in range(21)) + """ { background: #CAC5C0; color: var(--navy); }
-/* In running text, a symbol is about as tall as a capital letter, and sits on the line with the words. */
-.panel p .ms-cost, .panel li .ms-cost { font-size: .72em; line-height: 1.38em; margin: 0 .06em; vertical-align: .02em; }
+/* In running text, a symbol's circle is about as tall as a capital letter, and sits on the line with the words;
+   the number or letter inside is drawn a little smaller than in the deck rows' symbols. */
+.panel p .ms-cost, .panel li .ms-cost { font-size: .6em; width: 1.56em; height: 1.56em; line-height: 1.63em; margin: 0 .07em; vertical-align: 0; }
 """
 
 
