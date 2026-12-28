@@ -2251,6 +2251,10 @@
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/c/e/ce3bd0d8-7e44-4cf2-9012-8ff0bc39417f.jpg?1783940373"
   },
+  "rtr/243": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/1/c/1c7d50d6-b63a-4d8c-88fa-1d78ae693a45.jpg?1783940320"
+  },
   "rtr/35": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/2/0/205c4689-8b02-4d40-9274-3c1fcafa8b82.jpg?1783940370"
@@ -2555,6 +2559,10 @@
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/7/6/76b6c35a-bb92-4ad3-8f85-88b9bafc6266.jpg?1783903867"
   },
+  "soc/419": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/0/4/0466cf57-bb3e-4359-8fe8-d6cc1288fdc6.jpg?1783903715"
+  },
   "soc/5": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/9/1/916d3e31-3243-47b3-b7d2-ce9a6dd47aba.jpg?1783903867"
@@ -2582,6 +2590,10 @@
   "som/48": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/c/b/cb52e7ba-5340-44e1-9b63-775e1f387925.jpg?1783941735"
+  },
+  "sos/149": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/a/b/abe8332f-c76e-44e2-9427-d1228453abec.jpg?1783903658"
   },
   "sos/176": {
     "back": null,
@@ -2734,6 +2746,10 @@
   "tdm/202": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/d/3/d3736f17-f80b-4b2c-b919-2c963bc14682.jpg?1783907308"
+  },
+  "tdm/258": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/e/a/ea13440b-3f7b-4182-9541-27c1fa3121e5.jpg?1783907280"
   },
   "tdm/398": {
     "back": null,
@@ -3147,8 +3163,16 @@
     "back": "https://cards.scryfall.io/normal/back/6/0/609d3ecf-f88d-4268-a8d3-4bf2bcf5df60.jpg?1783929378",
     "front": "https://cards.scryfall.io/normal/front/6/0/609d3ecf-f88d-4268-a8d3-4bf2bcf5df60.jpg?1783929378"
   },
+  "znr/187": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/2/1/214ef641-b08c-42d0-94a5-3054fa7fcebc.jpg?1783929341"
+  },
   "znr/306": {
     "back": null,
     "front": "https://cards.scryfall.io/normal/front/7/9/796b5899-97e5-4682-aac8-51378f0c904e.jpg?1783929286"
+  },
+  "znr/308": {
+    "back": null,
+    "front": "https://cards.scryfall.io/normal/front/3/0/309b2cb5-b9a8-417d-b5ae-0a7d03ff93f0.jpg?1783929285"
   }
 }
