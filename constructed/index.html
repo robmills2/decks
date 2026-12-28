@@ -334,7 +334,8 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
 .ms-x::before { content: "\e615"; }
 .ms-c::before { content: "\e904"; }
 .ms-cost.ms-c, .ms-cost.ms-x, .ms-cost.ms-0, .ms-cost.ms-1, .ms-cost.ms-2, .ms-cost.ms-3, .ms-cost.ms-4, .ms-cost.ms-5, .ms-cost.ms-6, .ms-cost.ms-7, .ms-cost.ms-8, .ms-cost.ms-9, .ms-cost.ms-10, .ms-cost.ms-11, .ms-cost.ms-12, .ms-cost.ms-13, .ms-cost.ms-14, .ms-cost.ms-15, .ms-cost.ms-16, .ms-cost.ms-17, .ms-cost.ms-18, .ms-cost.ms-19, .ms-cost.ms-20 { background: #CAC5C0; color: var(--navy); }
-.panel p .ms-cost, .panel li .ms-cost { margin: 0 .08em; position: relative; top: -.08em; }
+/* In running text, a symbol is about as tall as a capital letter, and sits on the line with the words. */
+.panel p .ms-cost, .panel li .ms-cost { font-size: .72em; line-height: 1.38em; margin: 0 .06em; vertical-align: .02em; }
 
 .tags { flex-direction: column; }
 .links { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 26px; }
