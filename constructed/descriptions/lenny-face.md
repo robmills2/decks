@@ -28,7 +28,7 @@ Alexander's hits, multiplied. [Gisela, Blade of Goldnight](https://scryfall.com/
 
 The big cards finish the job when they're cast. [Galactus, Devourer of Worlds](https://scryfall.com/card/msc/8/galactus-devourer-of-worlds) is a 12/12 that exiles a permanent, and [Ulamog, the Defiler](https://scryfall.com/card/mh3/15/ulamog-the-defiler) makes an opponent exile half their library when it's cast, then makes the player it attacks sacrifice permanents.
 
-## What beats it
+## Weaknesses
 
 - Removing Alexander. [Giver of Runes](https://scryfall.com/card/mh1/13/giver-of-runes), [Champion's Helm](https://scryfall.com/card/fic/337/champions-helm) and [Teferi's Protection](https://scryfall.com/card/sta/11/teferis-protection) help, but at five mana and up, each recast hurts.
 - Bad luck with the target. Damage lands on a random opponent, so it spreads out unless the hits are big.

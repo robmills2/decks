@@ -31,7 +31,7 @@ For the big turn, flood the board, then cash in. [Collective Inferno](https://sc
 
 Phyresis on Wick makes the blast give poison counters instead of costing life, and ten poison kills a player.
 
-## What beats it
+## Weaknesses
 
 - Removal on the Snail. With the three mana open, sacrifice it in response and still get the blast.
 - Removal on Wick strands the Snail. [Deflecting Swat](https://scryfall.com/card/tle/311/deflecting-swat) is free while Wick is out, and [Swarmyard](https://scryfall.com/card/eos/42/swarmyard) can regenerate any Rat, Wick included.

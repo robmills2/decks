@@ -29,7 +29,7 @@ One player at a time: 21 combat damage from TMDG knocks a player out. It gains a
 
 When counters pile up, the whole team joins in, and [Swinging Ship](https://scryfall.com/card/unf/231a/swinging-ship), an Attraction, adds a second combat. Or skip the math: once [Vraska, Golgari Queen](https://scryfall.com/card/grn/213/vraska-golgari-queen) has enough loyalty for its last ability, any creature you control that deals combat damage to a player knocks that player out.
 
-## What beats it
+## Weaknesses
 
 - A kill spell on TMDG before it grows. [Swiftfoot Boots](https://scryfall.com/card/fdn/355/swiftfoot-boots) and [Snakeskin Veil](https://scryfall.com/card/fdn/233/snakeskin-veil) give it hexproof, and if it dies, [Host of the Hereafter](https://scryfall.com/card/tdm/193/host-of-the-hereafter) or [The Ozolith](https://scryfall.com/card/iko/362/the-ozolith) passes its counters to another creature.
 - Board wipes take every counter with them. Save [Heroic Intervention](https://scryfall.com/card/mar/34/heroic-intervention) or [Inspiring Call](https://scryfall.com/card/fdn/226/inspiring-call) for them.

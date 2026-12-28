@@ -31,7 +31,7 @@ The fast way: with Vito and Exquisite Blood or Bloodthirsty Conqueror out, any l
 
 [Blood Tribute](https://scryfall.com/card/zen/81/blood-tribute) kills one player: tap Vito to kick it, and they lose half their life, you gain it, and Vito takes care of the rest.
 
-## What beats it
+## Weaknesses
 
 - Anything that stops you gaining life shuts the deck down.
 - Instant-speed removal can break the loop while it runs. [Imp's Mischief](https://scryfall.com/card/cmm/167/imps-mischief) can redirect one removal spell.

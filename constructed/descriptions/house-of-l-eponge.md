@@ -28,7 +28,7 @@ By sheer size. With five legends out, each gets +5/+5. [Nylea, God of the Hunt](
 
 [Betor, Kin to All](https://scryfall.com/card/tdm/172/betor-kin-to-all) doesn't need to attack. At your end step, if your creatures' toughness adds up to 40 or more, each opponent loses half their life. Jodah's bonus counts: Jodah, Betor, [Charix, the Raging Isle](https://scryfall.com/card/sld/1927/charix-the-raging-isle) and Bugenhagen alone make 48.
 
-## What beats it
+## Weaknesses
 
 - Anything that clears the board: the legends die together, bonuses and all. [Boros Charm](https://scryfall.com/card/gtc/148/boros-charm) and [Spectacular Spider-Man](https://scryfall.com/card/spm/14/spectacular-spider-man) can make your creatures indestructible for a turn.
 - Jodah is the whole engine. Without it, legends are just legends. [Swiftfoot Boots](https://scryfall.com/card/trc/501/swiftfoot-boots) and [Snakeskin Veil](https://scryfall.com/card/tdm/159/snakeskin-veil) give it hexproof.

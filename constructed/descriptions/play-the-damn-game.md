@@ -26,7 +26,7 @@ Nobody gets to sit back and wait. Almost half the deck is cards with two or more
 
 Slowly, and mostly by letting the table do the work. Each opponent's Birds attack another opponent every turn, and every Bird that dies drains them a little. Your own Birds fly over, and [Ohran Frostfang](https://scryfall.com/card/soc/279/ohran-frostfang) gives your attackers deathtouch and a card each time one hits a player. The big turns are Massacre Wurm and [Ezuri's Predation](https://scryfall.com/card/c21/188/ezuris-predation), which makes a 4/4 to fight each creature your opponents control. Against Birds, the 4/4s survive.
 
-## What beats it
+## Weaknesses
 
 - Killing Rendmaw, twice. Without it, the deck is a pile of mana creatures and small drain cards.
 - The last opponent. Once only one is left, their Birds have nobody to attack but you.

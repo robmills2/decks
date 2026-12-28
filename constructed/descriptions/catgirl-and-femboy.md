@@ -29,7 +29,7 @@ Slowly. Each spell takes 2 from everyone, and the deck has more than forty that 
 
 The combo: [Bloodchief Ascension](https://scryfall.com/card/zen/82/bloodchief-ascension) gets a counter at each end step where an opponent lost 2 life, so Y'shtola fills it in three turns. With it full and [Mindcrank](https://scryfall.com/card/nph/144/mindcrank) or [The Master of Lake-town](https://scryfall.com/card/hob/77/the-master-of-lake-town) out, any life loss makes that player mill as many cards, and each milled card drains them for 2 more. One Y'shtola trigger then kills the whole table. It rarely comes together: nothing in the deck searches for the pieces.
 
-## What beats it
+## Weaknesses
 
 - Creatures. The deck has few blockers, and a wide board can win before the drain adds up. The wipes buy time, not wins.
 - Removal on Y'shtola. It's cheap to recast, but without it the spells are only spells.

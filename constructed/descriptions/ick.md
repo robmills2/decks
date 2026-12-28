@@ -28,7 +28,7 @@ Mostly by walking over the table. [Duskshell Crawler](https://scryfall.com/card/
 
 The drain is the backup. [Enduring Tenacity](https://scryfall.com/card/dsk/95/enduring-tenacity) and [Sanguine Bond](https://scryfall.com/card/ltc/208/sanguine-bond) make an opponent lose as much life as you gain, and [Starscape Cleric](https://scryfall.com/card/blb/116/starscape-cleric) and [South Wind Avatar](https://scryfall.com/card/tmt/78/south-wind-avatar) make each opponent lose 1 per gain. [Blood Artist](https://scryfall.com/card/soc/209/blood-artist) and [Cauldron of Essence](https://scryfall.com/card/sos/179/cauldron-of-essence) drain as creatures die, and the life they gain feeds Blech too.
 
-## What beats it
+## Weaknesses
 
 - A single wipe flushes the swarm, counters and all. [Heroic Intervention](https://scryfall.com/card/mar/34/heroic-intervention) and [Inspiring Call](https://scryfall.com/card/fdn/226/inspiring-call) keep it standing for a turn, and [The Ozolith](https://scryfall.com/card/iko/362/the-ozolith) hangs on to the counters and hands them to one creature at your next combat.
 - Cards that stop lifegain leave Blech with nothing to do but loaf.

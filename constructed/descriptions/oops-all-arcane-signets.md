@@ -28,7 +28,7 @@ Big things, attacking. [Drakuseth, Maw of Flames](https://scryfall.com/card/fdn/
 
 [Angrath's Marauders](https://scryfall.com/card/lcc/215/angraths-marauders) doubles every bit of damage you deal. Drakuseth's attack becomes 20, and every artifact that enters stings twice as hard. With Marauders and Artillerist out, [Brass's Bounty](https://scryfall.com/card/fdn/190/brasss-bounty) on eight lands deals 16 to each opponent before anyone attacks.
 
-## What beats it
+## Weaknesses
 
 - Artifact wipes. One spell takes out the Heartwoods, the copies and half your mana.
 - Board wipes. The big creatures cost a lot, so losing them all hurts. [Blasphemous Act](https://scryfall.com/card/sld/1756/blasphemous-act) is your own, for when the other side of the table is worse off.

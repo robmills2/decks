@@ -40,6 +40,9 @@ three headings, each with its text under it:
 
     Links are written [the words to show](https://the.address).
     **Two asterisks** make bold, and *one asterisk* makes italics.
+    A line that ends in a backslash \\ breaks the line there,
+    without starting a new paragraph.
+    A mana symbol is written in braces, as on the cards: {4}, {X}, {C}, {W}.
 
 A precon that lets you choose among several commanders, or that has two
 partner commanders, may also have "## Choosing a commander", which shows
@@ -193,7 +196,7 @@ CARD_CSS = """
 #
 #     ## What it wants to do
 #     ...
-#     ## What beats it
+#     ## Weaknesses
 #     ...
 #
 # A deck with a sideboard in the Cards app (the sideboard column of
@@ -207,7 +210,7 @@ CARD_CSS = """
 # opens that deck. A name with no letters or numbers gets its link name from
 # SLUG_NAMES, below.
 DECK_SECTIONS = ("What it wants to do", "The commander", "Opening hand", "Key cards", "How it wins",
-                 "What beats it")
+                 "Weaknesses")
 DECK_FIELDS = ("Themes", "Difficulty")
 SIDEBOARD = "Sideboard"
 BRACKET_NAME = {"1": "Exhibition", "2": "Battlecruiser", "3": "Clash", "4": "High-Power", "5": "Unlimited"}
@@ -325,7 +328,28 @@ def inline(text, where):
         label, url = links[int(m.group(1))]
         return f'<a href="{e(url)}"{card_link_attrs(url)}>{emphasis(e(label), where)}</a>'
 
-    return re.sub(r"\x00(\d+)\x00", put_back, emphasis(e(rest), where))
+    body = mana_symbols(emphasis(e(rest), where), where)
+    return re.sub(r"\x00(\d+)\x00", put_back, body).replace(BREAK + " ", "<br>").replace(BREAK, "<br>")
+
+
+BREAK = "\x01"  # stands for a line that ended in a backslash, until the line is put on the page
+MANA_SYMBOL = re.compile(r"\{([^{}]*)\}")
+MANA_NAMES = {"w": "white", "u": "blue", "b": "black", "r": "red", "g": "green", "c": "colorless", "x": "X"}
+
+
+def mana_symbols(s, where):
+    """Turn {4}, {X}, {C} and {W} (any of WUBRG) into the Mana font's symbols, with names for screen readers."""
+    def symbol(m):
+        name = m.group(1).strip().lower()
+        if name.isdigit() and int(name) <= 20:
+            label = f"{name} generic mana"
+        elif name in MANA_NAMES:
+            label = f"{MANA_NAMES[name]} mana"
+        else:
+            raise DescriptionError(f"{where}: {{{m.group(1)}}} isn't a mana symbol this page knows:"
+                                   " write a number up to 20, X, C, W, U, B, R or G in braces")
+        return f'<i class="ms ms-cost ms-{name}" role="img" aria-label="{label}"></i>'
+    return MANA_SYMBOL.sub(symbol, s)
 
 
 def blocks_html(lines, where):
@@ -345,6 +369,8 @@ def blocks_html(lines, where):
             items.clear()
 
     for line in lines:
+        if line.endswith("\\"):
+            line = line[:-1].rstrip() + BREAK
         if not line:
             end_para()
             after_blank = True
@@ -862,6 +888,12 @@ def glyphs(css_file, prefix, names):
 
 
 MANA_CSS = "\n".join(glyphs("mana/mana.css", "ms", "wubrg").values()) + "\n"
+# The mana symbols written in braces in the deck explanations (see mana_symbols): numbers, X and C, in the
+# gray of the cards' own generic symbol. The constructed decks page only, so the precon page stays as it is.
+TEXT_MANA_CSS = "\n".join(glyphs("mana/mana.css", "ms", [str(n) for n in range(21)] + ["x", "c"]).values()) + """
+.ms-cost.ms-c, .ms-cost.ms-x""" + "".join(f", .ms-cost.ms-{n}" for n in range(21)) + """ { background: #CAC5C0; color: var(--navy); }
+.panel p .ms-cost, .panel li .ms-cost { margin: 0 .08em; position: relative; top: -.08em; }
+"""
 
 
 def shelf_html(anchor, label, items, symbol=""):
@@ -1056,8 +1088,8 @@ def deck_placeholders(cmdrs):
                                       "Another card worth knowing, and when to play it.",
                                       "Four to six cards in all, each linked to its card."),
         "How it wins": '<p class="ph">The usual ways this deck ends a game, and about how long that takes.</p>',
-        "What beats it": placeholder_list("A card or situation that gives this deck trouble.",
-                                          "How to play around it."),
+        "Weaknesses": placeholder_list("A card or situation that gives this deck trouble.",
+                                       "How to play around it."),
     }
 
 
@@ -1140,7 +1172,7 @@ def own_decks_page(src, out, decks):
         parts.append(shelf_html(f"bracket-{bracket or 'none'}", label, items))
     header = ('\n      <p class="lede">Commander decks I&#8217;ve designed and built myself, grouped by bracket from'
               " most casual to most powerful. Tap a deck to see more about it.</p>")
-    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + DECKS_CSS, DECK_SCRIPT,
+    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + TEXT_MANA_CSS + DECKS_CSS, DECK_SCRIPT,
                      (CONSTRUCTED_DESCRIPTION, SITE_URL + "constructed/"))
     Path(out).write_text(page, encoding="utf-8")
     print(f"{len(decks)} decks in {len(order)} brackets, {len(descriptions)} with a real explanation"

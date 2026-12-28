@@ -28,7 +28,7 @@ Usually by attrition. Terra connects, a creature comes back, and its arrival hit
 
 The combo: [Reveillark](https://scryfall.com/card/mor/22/reveillark) on the battlefield, [Karmic Guide](https://scryfall.com/card/soc/151/karmic-guide) in the graveyard, and [Goblin Bombardment](https://scryfall.com/card/sld/825/goblin-bombardment). Sacrifice Reveillark for 1 damage. It returns Karmic Guide, which returns Reveillark. Sacrifice both, and repeat. Buried Alive, then Reanimate on Reveillark, sets it up. With [Viscera Seer](https://scryfall.com/card/soc/229/viscera-seer) in place of Bombardment, Purphoros or Elas does the damage instead.
 
-## What beats it
+## Weaknesses
 
 - Graveyard exile. One spell can empty the yard that Terra, Reanimate and the combo all draw from.
 - Fliers that can block. Terra is only a 3/3, and every turn it doesn't connect is a turn with no free creature.

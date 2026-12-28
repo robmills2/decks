@@ -28,7 +28,7 @@ The everyday win is a slow-motion heist: the Reaper takes a creature a turn, tok
 
 The fast kill is a chain reaction. Get [Blowfly Infestation](https://scryfall.com/card/ecc/46/blowfly-infestation) out alongside one of the token makers above, then put a counter on a 1/1 token. It dies, so Blowfly puts a counter on another 1/1, and that counter makes a fresh token to go next. Add Sephiroth, Obelisk Spider or [All Will Be One](https://scryfall.com/card/pza/8/all-will-be-one), and the laps drain everyone else to zero. To stop, put the counter on something bigger. It usually comes late, and tutors like [Demonic Tutor](https://scryfall.com/card/dvd/49/demonic-tutor) help find the pieces.
 
-## What beats it
+## Weaknesses
 
 - Graveyard hate that exiles dying creatures: nothing dies, so nothing comes back.
 - Blowfly Infestation, Nest of Scarabs and Flourishing Defenses fall to anything that hits enchantments.

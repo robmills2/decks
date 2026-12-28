@@ -29,7 +29,7 @@ Mostly in combat. The team grows, Herald or Duskshell Crawler's trample gets it 
 
 The combo: [Lyla, Holographic Assistant](https://scryfall.com/card/spe/7/lyla-holographic-assistant) puts a counter on a creature whenever you draw. Aim it at [Pensive Professor](https://scryfall.com/card/sos/63/pensive-professor) or Fathom Mage, which draw whenever they get a counter, and the two feed each other until you aim Lyla elsewhere. Tidus's draw starts it. Every counter also feeds Simic Ascendancy, and twenty cards in hand arms the Toad. Both pieces show up together about one game in twenty.
 
-## What beats it
+## Weaknesses
 
 - Exile and bounce. A creature that leaves loses its counters, and only [The Ozolith](https://scryfall.com/card/iko/362/the-ozolith) and [Resourceful Defense](https://scryfall.com/card/fic/251/resourceful-defense) keep them. [Mutational Advantage](https://scryfall.com/card/sld/2454/mutational-advantage) and [Inspiring Call](https://scryfall.com/card/fic/310/inspiring-call) save the team from a wipe that destroys, not one that exiles.
 - An early race. Before the counters stack, the team is a pile of small creatures. [Obscuring Haze](https://scryfall.com/card/c20/61/obscuring-haze), free with Tidus out, buys one turn.

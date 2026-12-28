@@ -29,7 +29,7 @@ Put Super State on a creature already wearing Auras. Kor Spiritdancer gets +2/+2
 
 [Eldrazi Conscription](https://scryfall.com/card/sld/1218/eldrazi-conscription) is the backup: +10/+10, trample and annihilator 2, one opponent at a time.
 
-## What beats it
+## Weaknesses
 
 - Enchantment wipes, which take the goad Auras, the finisher's stack and Eriette's count at once. [Replenish](https://scryfall.com/card/uds/15/replenish) brings them back.
 - Bouncing the creature wearing the stack: every Aura on it goes to the graveyard.

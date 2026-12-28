@@ -29,7 +29,7 @@ Most games end in an alpha strike: a few Krenko taps, a lord or two, and [Goblin
 
 There's also a loop. With Krenko, [Skirk Prospector](https://scryfall.com/card/ons/230/skirk-prospector) and any haste source out, tap Krenko, sacrifice it to Prospector for mana, and send it to the command zone. Sacrifice Goblins until you can recast it, then tap it again. The tax goes up by two each time, but the horde doubles, so you can keep going as long as you want. Each loop leaves you more hasty Goblins than the last.
 
-## What beats it
+## Weaknesses
 
 - Board wipes. One sweeper resets a horde that took three turns to build, though Krenko can rebuild fast.
 - Fliers. Only one Goblin flies, so an army in the air races you.

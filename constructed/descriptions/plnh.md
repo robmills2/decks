@@ -29,7 +29,7 @@ Most games, the table bleeds out a little at a time until [Exsanguinate](https:/
 
 The quick kill is Damnable Pact aimed at one opponent. They draw X cards and lose X life, and Sheoldred takes 2 more for each card: 3X in all. With Bloodletter out it's 6X, so seven mana takes 30 life.
 
-## What beats it
+## Weaknesses
 
 - Killing Sheoldred again and again. It comes back from the command zone, but costs 2 more each time, and the smaller Sheoldreds only do half its job.
 - Opponents who put your gifts to work, and win with them before the life loss catches up.

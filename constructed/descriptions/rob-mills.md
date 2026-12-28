@@ -31,7 +31,7 @@ With [Thassa's Oracle](https://scryfall.com/card/thb/73/thassas-oracle) in hand,
 
 Without the loop, Neerdiv mills with each attack, and High Tide plus Freed takes a big bite out of a library.
 
-## What beats it
+## Weaknesses
 
 - Removal on Neerdiv, worst of all while it wears an aura: the aura goes too. [Swiftfoot Boots](https://scryfall.com/card/fdn/258/swiftfoot-boots) and Pemmin's Aura stop removal that targets it, and [March of Swirling Mist](https://scryfall.com/card/neo/61/march-of-swirling-mist) can hide it until your next turn.
 - Artifact and enchantment removal: the loop needs an aura and an artifact.

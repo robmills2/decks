@@ -27,7 +27,7 @@ Now you see it, now you don't. This is a blink deck and a Shrine deck in one. Bl
 
 Slowly, then all at once. On each of your turns, [Honden of Infinite Rage](https://scryfall.com/card/ema/134/honden-of-infinite-rage) deals damage equal to the number of Shrines you control, [Sanctum of Stone Fangs](https://scryfall.com/card/m21/120/sanctum-of-stone-fangs) drains each opponent for the same, and [Honden of Life's Web](https://scryfall.com/card/ema/172/honden-of-lifes-web) makes that many Spirits. [Impact Tremors](https://scryfall.com/card/wot/44/impact-tremors) and [Purphoros, God of the Forge](https://scryfall.com/card/fca/14/purphoros-god-of-the-forge) hit every opponent whenever one of your creatures enters, tokens and blinks included. Hei Bai's Spirits finish the job.
 
-## What beats it
+## Weaknesses
 
 - Mass enchantment removal: one spell takes every Shrine, and the cards that tax attackers too.
 - Anything that stops abilities from triggering when a creature enters turns Hei Bai into a plain 4/4.

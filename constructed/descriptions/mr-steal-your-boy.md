@@ -28,7 +28,7 @@ So, you read Mrs. Steal Your Girl and decided guys are more your speed. Good cho
 
 There's no combo. Kotis wins the long way: 21 combat damage from one creature knocks a player out, and a boosted Kotis needs only a few hits. Every hit also pays in free spells off the top of their library, so the best of the stolen cards often ends it first. [Hunter's Insight](https://scryfall.com/card/c20/178/hunters-insight) turns the damage into cards to keep your hand full.
 
-## What beats it
+## Weaknesses
 
 - Removal that ignores indestructible: exile, -X/-X, sacrifice and bounce. The deck has ten protection cards, like [Snakeskin Veil](https://scryfall.com/card/tdm/159/snakeskin-veil), [Gaea's Gift](https://scryfall.com/card/bro/182/gaeas-gift) and [Slip Out the Back](https://scryfall.com/card/snc/62/slip-out-the-back), but several removal spells will get through.
 - Everything rides on one creature. When Kotis leaves, equipment drops off and most Auras are lost.

@@ -26,7 +26,7 @@ Nobody at the table gets to keep their cards, not even you. Everyone discards, t
 
 Most games, the table bleeds 2 life at a time while Tinybones helps itself to their discards. When hands run dry, [Tinybones, Trinket Thief](https://scryfall.com/card/sld/2458/tinybones-trinket-thief) closes it out: for six mana, each opponent with no cards in hand loses 10, as often as you can pay. [Cabal Coffers](https://scryfall.com/card/ltc/360/cabal-coffers) and [Crypt Ghast](https://scryfall.com/card/dsc/368/crypt-ghast) make that mana, or pay for a big [Exsanguinate](https://scryfall.com/card/fic/276/exsanguinate) or [Torment of Hailfire](https://scryfall.com/card/hou/77/torment-of-hailfire). Torment is cruel here: a player with no cards can't discard to it, so each time they lose 3 life or sacrifice something that isn't a land.
 
-## What beats it
+## Weaknesses
 
 - Enchantment removal: most of the discard engines and punishers are enchantments.
 - Graveyard removal leaves Tinybones nothing to steal.

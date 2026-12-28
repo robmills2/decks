@@ -34,7 +34,7 @@ For one huge turn, [Underworld Breach](https://scryfall.com/card/thb/161/underwo
 
 Now and then there's a shortcut. With [Storm-Kiln Artist](https://scryfall.com/card/tdc/235/storm-kiln-artist) out and three spells cast this turn, [Haze of Rage](https://scryfall.com/card/tsr/169/haze-of-rage) with buyback pays for itself in Treasures and gains a copy each time, feeding Vivi, Guttersnipe and the army as long as you like. Mind your library: [Archmage Emeritus](https://scryfall.com/card/tdc/145/archmage-emeritus) and [Whirlwind of Thought](https://scryfall.com/card/tdc/311/whirlwind-of-thought) make you draw every loop.
 
-## What beats it
+## Weaknesses
 
 - Removal on Elsha in response to your pump spells wastes the whole turn. [Fierce Guardianship](https://scryfall.com/card/c20/35/fierce-guardianship) and [Force of Will](https://scryfall.com/card/all/28/force-of-will) can counter it without spending mana.
 - Board wipes sweep away the Monks. [Clever Concealment](https://scryfall.com/card/msc/125/clever-concealment) hides your board until your next turn, and Boros Charm or Akroma's Will can make your creatures indestructible.

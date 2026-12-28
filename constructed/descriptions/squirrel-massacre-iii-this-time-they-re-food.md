@@ -30,7 +30,7 @@ Or the horde runs everyone over. [Craterhoof Behemoth](https://scryfall.com/card
 
 Then there's the loop. With Camellia, [Ninja Pizza](https://scryfall.com/card/tmc/32/ninja-pizza) and Tippy-Toe out, tap and sacrifice a Food for one mana. Camellia makes a Squirrel, and Tippy-Toe adds a Food. Repeat for endless mana and Squirrels: any drain card finishes the table. Ygra and [Phyrexian Altar](https://scryfall.com/card/slc/16/phyrexian-altar) loop the same way with Squirrels.
 
-## What beats it
+## Weaknesses
 
 - A wipe takes the whole horde at once, though each death still drains with Marionette Apprentice or Nadier's Nightblade out. [Heroic Intervention](https://scryfall.com/card/mar/34/heroic-intervention) and [For the Common Good](https://scryfall.com/card/blb/321/for-the-common-good) can save it.
 - Mass artifact removal clears out every Food and Treasure.

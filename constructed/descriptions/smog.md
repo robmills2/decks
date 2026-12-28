@@ -34,7 +34,7 @@ Otherwise, use spells that hit only the Impenetrable, so your engines survive. C
 
 Slower routes: [Hellkite Tyrant](https://scryfall.com/card/gtc/94/hellkite-tyrant) wins at twenty artifacts, and [Disciple of the Vault](https://scryfall.com/card/2xm/86/disciple-of-the-vault) drains 1 for every Treasure you crack.
 
-## What beats it
+## Weaknesses
 
 - Exile, bounce and putting it back in the library. [Kaya's Ghostform](https://scryfall.com/card/war/94/kayas-ghostform), [Swiftfoot Boots](https://scryfall.com/card/brr/121/swiftfoot-boots), [Deflecting Swat](https://scryfall.com/card/tle/311/deflecting-swat) and [Tibalt's Trickery](https://scryfall.com/card/khm/153/tibalts-trickery) help, but a seven-drop is slow to recast.
 - Artifact removal. One wipe takes the whole hoard, and Dawnsire with it.

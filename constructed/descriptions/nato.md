@@ -30,7 +30,7 @@ Slowly, on the board. Play Allies until the team is too big to block, then attac
 
 There's also a loop. With the Incubator set to Ally and [Aang, Airbending Master](https://scryfall.com/card/tle/74/aang-airbending-master) or [Aang, Swift Savior](https://scryfall.com/card/tla/204/aang-swift-savior-aang-and-la-oceans-fury) out, cast Appa, Steadfast Guardian. Appa exiles Aang, Aang comes back for free and exiles Appa, and Appa comes back for free, making a 1/1 each time. With Excavator or Warcaller out, that ends the game. It needs three particular cards, so it's rare, and two of them sit on the board first.
 
-## What beats it
+## Weaknesses
 
 - Board wipes, when Appa, Steadfast Guardian and Hero of Goma Fada aren't ready. Nothing here gets creatures back.
 - Removal on the protectors. Kill Hero of Goma Fada and Kabira Evangel first.

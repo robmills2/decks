@@ -27,7 +27,7 @@ The cards in this deck are small. The cards in your opponents' decks are not, an
 
 There's no combo. Maralen takes the best cards off the top of opponents' decks while the board grows, and the board does the rest. [Ezuri, Renegade Leader](https://scryfall.com/card/som/119/ezuri-renegade-leader) gives every Elf +3/+3 and trample for five mana, a lethal swing from a pile of small creatures. [Lathril, Blade of the Elves](https://scryfall.com/card/sld/2681/lathril-blade-of-the-elves) can tap ten other Elves to make each opponent lose 10 life while you gain 10. [Obyra, Dreaming Duelist](https://scryfall.com/card/woe/210/obyra-dreaming-duelist) drains each opponent whenever another Faerie arrives.
 
-## What beats it
+## Weaknesses
 
 - Creature wipes. Most of the deck is 1/1s and 2/2s. Heroic Intervention saves the board from destroy effects, and [Raise the Palisade](https://scryfall.com/card/ltc/106/raise-the-palisade) can send everything but your own Elves back to hand.
 - Killing Maralen before the board is wide. Without her, it's a pile of small creatures.

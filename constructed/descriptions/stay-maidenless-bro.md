@@ -29,7 +29,7 @@ Korvold is not a picky eater. Each time you sacrifice something, from a Treasure
 
 Once in a blue moon, it loops: with Manufactor, Plunderer, the Familiar and a free outlet like [Viscera Seer](https://scryfall.com/card/tdc/199/viscera-seer) out, sacrifice the Familiar. Its Treasure comes with a Food, which brings the Familiar back, and each opponent loses 1. Repeat. Korvold makes each lap draw two, like it or not: stop before the library runs out.
 
-## What beats it
+## Weaknesses
 
 - A table that kills Korvold on sight: each return costs two more. [Swiftfoot Boots](https://scryfall.com/card/fdc/291/swiftfoot-boots) and [Heroic Intervention](https://scryfall.com/card/trc/465/heroic-intervention) buy time.
 - Creatures exiled instead of dying: Plunderer, Blood Artist and Zulaport go quiet, and the Familiar stays gone. Korvold still draws.

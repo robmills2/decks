@@ -29,7 +29,7 @@ Commander damage, mostly. Cloud with Colossus Hammer is a 14/14, and Genji Glove
 
 There's also a combo. [The Reaver Cleaver](https://scryfall.com/card/dmc/8/the-reaver-cleaver) makes a Treasure for each point of damage its wearer deals to a player. On Cloud, which it makes a 5/5, one unblocked hit pays the five mana [Aggravated Assault](https://scryfall.com/card/ons/185/aggravated-assault) needs to untap everything for another combat, and each hit pays for the next until the table is dead. Both pieces turn up together only now and then, but the tutors help.
 
-## What beats it
+## Weaknesses
 
 - Exile and bounce. [Lightning Greaves](https://scryfall.com/card/2xm/360/lightning-greaves), [Champion's Helm](https://scryfall.com/card/fic/337/champions-helm) and [Teferi's Protection](https://scryfall.com/card/sta/11/teferis-protection) guard Cloud, and [Grand Abolisher](https://scryfall.com/card/m12/19/grand-abolisher) stops answers on your turn, but a five-drop gets expensive to recast.
 - Artifact wipes, which take the whole armory at once.

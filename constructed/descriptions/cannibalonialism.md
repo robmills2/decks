@@ -30,7 +30,7 @@ A wipe can finish the job. With Blood Artist out, [Wrath of God](https://scryfal
 
 Bartolomé can also win alone: 21 combat damage from one commander knocks a player out. [Angelic Gift](https://scryfall.com/card/bfz/19/angelic-gift) and [Feather of Flight](https://scryfall.com/card/blb/13/feather-of-flight) give it flying, and [Rogue's Passage](https://scryfall.com/card/fdn/264/rogues-passage) makes it unblockable for a turn.
 
-## What beats it
+## Weaknesses
 
 - Exile instead of death. Cards that exile whatever would go to a graveyard stop every drain, since nothing dies, and leave the recursion nothing to return.
 - Losing Bartolomé. [Zahur, Glory's Past](https://scryfall.com/card/dft/229/zahur-glorys-past) and [Dockside Chef](https://scryfall.com/card/neo/93/dockside-chef) can sacrifice in its place, but only once a turn or for mana.

@@ -28,7 +28,7 @@ The big turn: Hearthhull at eight counters, then Zuran Orb or [Greater Gargadon]
 
 Without them, the drain adds up a land at a time while the token makers attack. [Moraug, Fury of Akoum](https://scryfall.com/card/eoc/89/moraug-fury-of-akoum) gives an extra combat for each land you play in your main phase.
 
-## What beats it
+## Weaknesses
 
 - Graveyard exile. The lands you sacrifice have to come back, and losing them all at once stalls the deck.
 - Artifact removal. Hearthhull is an artifact, and when it comes back it starts again at zero counters.
