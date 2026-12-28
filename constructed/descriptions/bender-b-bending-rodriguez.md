@@ -3,35 +3,33 @@ Difficulty: Medium
 
 ## What it wants to do
 
-The house always wins, and this deck has rigged the dice. More than half the spells roll dice, and every high roll builds Mr. House another Robot. Once the Robots outnumber everyone's blockers, they get flying, extra attackers or a toll for blocking, and the army walks in. Each roll and each new artifact also chips at the table on the way.
+Many Magic: The Gathering players ask the question:<sup>TM</sup> Which is the quicker path to financial ruin: a gambling addiction or an MTG obsession? Well, with this deck you don't have to choose! You'll annoy the table with constant dice rolling, token making, trigger tracking, and maybe [some petty theft](https://scryfall.com/card/clb/204/wand-of-wonder). They say the house always wins, but with this deck you probably won't. 
 
 ## The commander
 
-[Mr. House, President and CEO](https://scryfall.com/card/pip/7/mr-house-president-and-ceo) is a 0/4 that never fights; it runs the casino. Whenever you roll a 4 or higher, it makes a 3/3 Robot, and a 6 adds a Treasure. For four mana it rolls a die itself, plus one more die for each mana paid with Treasure. Pay all four from Treasure and it rolls five.
+[Mr. House, President and CEO](https://scryfall.com/card/pip/7/mr-house-president-and-ceo) is a 0/4 robot factory. Whenever you roll a 4 or higher, it makes a 3/3 Robot, and a 6+ makes a Treasure too. You can also tap it and four colorless to roll a dice. Note: it triggers _any time_ you roll _any type_ of dice. 
 
 ## Opening hand
 
-- Mr. House needs all three colors to come down on turn three. [Sol Ring](https://scryfall.com/card/drc/57/sol-ring) or [Arcane Signet](https://scryfall.com/card/drc/52/arcane-signet) gets it there and helps pay for its roll.
-- [Barbarian Class](https://scryfall.com/card/afr/131/barbarian-class) and [Wyll, Blade of Frontiers](https://scryfall.com/card/clb/512/wyll-blade-of-frontiers) roll one extra die each time and throw out the lowest, so more rolls come up 4 or higher.
-- Red is the deck's hungriest color. A hand with no red source is a slow hand.
+- You want Mr. House out early, so look for lands that can make or fetch all three mardu colors by turn three. Red is the most prevalent color, if you have to prioritize.
+- [Barbarian Class](https://scryfall.com/card/afr/131/barbarian-class) and [Wyll, Blade of Frontiers](https://scryfall.com/card/clb/512/wyll-blade-of-frontiers) smooth out variance a bit (and before you ask, they don't count as two dice rolls).
+- Keep at least one card that lets you roll on ETB, attack, or tap. 
 
 ## Key cards
 
-- [Elspeth, Storm Slayer](https://scryfall.com/card/tdm/398/elspeth-storm-slayer) doubles every token you make: two Robots per high roll, and twice the Treasure.
-- [Xorn](https://scryfall.com/card/afr/322/xorn) and [Academy Manufactor](https://scryfall.com/card/blc/264/academy-manufactor) add to every Treasure you make, which means more dice next time Mr. House rolls.
-- [Night Shift of the Living Dead](https://scryfall.com/card/unf/81/night-shift-of-the-living-dead) nudges one roll a turn up or down by 1 for 1 life. A 3 becomes a Robot.
-- [Steel Overseer](https://scryfall.com/card/pip/241/steel-overseer) grows every Robot each turn, and [Losheel, Clockwork Scholar](https://scryfall.com/card/cmm/38/losheel-clockwork-scholar) draws a card the first time each turn they arrive, and keeps them from taking combat damage when they attack.
-- [Organic Extinction](https://scryfall.com/card/eoc/66/organic-extinction) destroys every creature that isn't an artifact. The Robots stay, and tapping them helps cast it.
+- [Elspeth, Storm Slayer](https://scryfall.com/card/tdm/398/elspeth-storm-slayer), [Xorn](https://scryfall.com/card/afr/322/xorn) and [Academy Manufactor](https://scryfall.com/card/blc/264/academy-manufactor) add more tokens when you create one.
+- Cards like [Comet, Stellar Pup](https://scryfall.com/card/mb2/79/comet-stellar-pup) and [Luck Bobblehead](https://scryfall.com/card/pip/135/luck-bobblehead) let you gamble every turn. 
+- [Steel Overseer](https://scryfall.com/card/pip/241/steel-overseer) and [Losheel, Clockwork Scholar](https://scryfall.com/card/cmm/38/losheel-clockwork-scholar) help your robots survive attacking. 
+- [Organic Extinction](https://scryfall.com/card/eoc/66/organic-extinction) is often an asymmetrical board wipe. 
 
 ## How it wins
 
-The Robots, all at once. [Cybermen Squadron](https://scryfall.com/card/who/176/cybermen-squadron) has each attacking Robot send a copy at every other opponent too. [Krang, Utrom Warlord](https://scryfall.com/card/tmt/175/krang-utrom-warlord) gives them flying, trample, haste and indestructible. With [Cyberman Patrol](https://scryfall.com/card/who/174/cyberman-patrol) out, blocking a Robot costs the blocker's controller 3 life.
+**Go wide:** [Cybermen Squadron](https://scryfall.com/card/who/176/cybermen-squadron), [Krang, Utrom Warlord](https://scryfall.com/card/tmt/175/krang-utrom-warlord), and [Cyberman Patrol](https://scryfall.com/card/who/174/cyberman-patrol) all buff attacking robots, and having any two out often threatens lethal. Tutor for them using [Vexing Puzzlebox](https://scryfall.com/card/clb/343/vexing-puzzlebox).
 
-Damage starts before combat. [Brazen Dwarf](https://scryfall.com/card/afr/134/brazen-dwarf) hits each opponent whenever you roll, [Reckless Fireweaver](https://scryfall.com/card/drc/106/reckless-fireweaver) whenever an artifact of yours enters, Robots and Treasures included, and [Mirkwood Bats](https://scryfall.com/card/ltr/421/mirkwood-bats) whenever you make or sacrifice a token.
+**Pings:** [Brazen Dwarf](https://scryfall.com/card/afr/134/brazen-dwarf) deals noncombat damage when you roll, [Reckless Fireweaver](https://scryfall.com/card/drc/106/reckless-fireweaver) whenever an artifact enters, and [Mirkwood Bats](https://scryfall.com/card/ltr/421/mirkwood-bats) whenever you make or sacrifice a token.
 
-## What beats it
+## Weaknesses
 
-- Artifact wipes. The Robots, the Treasures and most of the mana are artifacts, so one spell resets the deck.
-- Bad luck. Low rolls make nothing, and some games the dice just say no.
-- Removing Mr. House early. Without it, rolls stop making Robots, and only [Lightning Greaves](https://scryfall.com/card/m3c/298/lightning-greaves) and [Wyll's Reversal](https://scryfall.com/card/clb/209/wylls-reversal) protect it.
-- Fast decks. Building the army takes a few turns of rolling.
+- Board wipes. Both creature and artifact sweepers can clear out your robits.
+- Bad luck. Sucks to suck.
+- Targeted removal on Mr. House. It's not a huge priority most of the time, but look for [Lightning Greaves](https://scryfall.com/card/m3c/298/lightning-greaves) and [Wyll's Reversal](https://scryfall.com/card/clb/209/wylls-reversal) to protect it.
