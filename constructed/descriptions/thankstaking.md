@@ -18,7 +18,7 @@ Everyone at this table shares. Zada casts one cheap spell at itself, and every G
 ## Key cards
 
 - [Hordeling Outburst](https://scryfall.com/card/ddt/51/hordeling-outburst), [Siege-Gang Commander](https://scryfall.com/card/dom/143/siege-gang-commander), [Krenko, Mob Boss](https://scryfall.com/card/ddt/52/krenko-mob-boss), and [Young Pyromancer](https://scryfall.com/card/tdc/95/young-pyromancer) build the crowd. [Empty the Warrens](https://scryfall.com/card/dds/15/empty-the-warrens) at the end of a chain of spells builds it all at once.
-- Expedite, [Crimson Wisps](https://scryfall.com/card/shm/88/crimson-wisps), [Impolite Entrance](https://scryfall.com/card/ecl/146/impolite-entrance), and eight more cantrips draw a card per creature when aimed at Zada. Most hand out haste or trample too, so the crowd attacks the turn it's drawn into.
+- Expedite, [Crimson Wisps](https://scryfall.com/card/shm/88/crimson-wisps), [Impolite Entrance](https://scryfall.com/card/ecl/146/impolite-entrance), and eight more cantrips get you a card per creature when aimed at Zada. Five of them hand out haste too, so the crowd can attack the turn it shows up.
 - [Battle Hymn](https://scryfall.com/card/avr/128/battle-hymn) and [Brightstone Ritual](https://scryfall.com/card/ons/191/brightstone-ritual) pay by the body, [Birgi, God of Storytelling](https://scryfall.com/card/khm/311/birgi-god-of-storytelling-harnfel-horn-of-bounty) refunds a mana per spell, and Storm-Kiln Artist makes a Treasure for every copy.
 - [Return the Favor](https://scryfall.com/card/otj/142/return-the-favor) and [Dualcaster Mage](https://scryfall.com/card/ema/127/dualcaster-mage) copy a Zada spell; [Twinferno](https://scryfall.com/card/dmu/149/twinferno) copies the next one.
 
