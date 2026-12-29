@@ -30,6 +30,6 @@ Everyone at this table shares. Zada casts one cheap spell at itself, and every G
 
 ## Weaknesses
 
-- Zada. Everything runs through a 3/3 with no protection of its own, and removal in response to the first cantrip fizzles the whole chain. [Swiftfoot Boots](https://scryfall.com/card/m12/219/swiftfoot-boots), [Bolt Bend](https://scryfall.com/card/fdn/619/bolt-bend), Return the Favor, and [Untimely Malfunction](https://scryfall.com/card/dsk/161/untimely-malfunction) are the answers, and [Command Beacon](https://scryfall.com/card/tdc/352/command-beacon) brings Zada back past the tax.
+- Zada. Everything runs through a 3/3 with no protection of its own. [Swiftfoot Boots](https://scryfall.com/card/m12/219/swiftfoot-boots), [Bolt Bend](https://scryfall.com/card/fdn/619/bolt-bend), Return the Favor, and [Untimely Malfunction](https://scryfall.com/card/dsk/161/untimely-malfunction) are the answers, and [Command Beacon](https://scryfall.com/card/tdc/352/command-beacon) brings Zada back past the tax.
 - Wipes, even small ones. The copies count bodies, so a cleared board turns the cantrips back into one card each. Krenko's Command, Hordeling Outburst, and [Legion Warboss](https://scryfall.com/card/grn/109/legion-warboss) rebuild fastest.
 - Enchantments. [Chaos Warp](https://scryfall.com/card/ncc/266/chaos-warp) is the only answer.
