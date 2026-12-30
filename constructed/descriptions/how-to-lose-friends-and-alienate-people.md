@@ -3,7 +3,7 @@ Difficulty: Medium
 
 ## What it wants to do
 
-Kotis is the CEO of Diamond Crystal. Your cardiologist's worst nightmare. A Voltron commander can turn the table into a salt mine on its own, but when it steals opponents' cards and casts them for free? 🤌 Get outta here 🤌. At least you'll have fun.
+Kotis is the CEO of Diamond Crystal. Your cardiologist's worst nightmare. A Voltron commander can turn the table into a salt mine on its own, but when it steals opponents' cards and casts them for free? 🤌 Get outta here 🤌 At least you'll have fun.
 
 *Here's a tip: Pay attention to how you order the spells you cast with Kotis's ability.*
 
