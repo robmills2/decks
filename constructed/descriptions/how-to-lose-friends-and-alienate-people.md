@@ -20,7 +20,7 @@ Kotis is the CEO of Diamond Crystal. Your cardiologist's worst nightmare. A Volt
 
 - Lots of cards in the deck buff Kotis's damage, but [Raised by Giants](https://scryfall.com/card/clb/520/raised-by-giants) makes Kotis a 10/10, and that's before other enchantment or equipment effects!
 - Protecting Kotis is important, and cards like [Dragonfire Blade](https://scryfall.com/card/tdm/240/dragonfire-blade) and [My Precious](https://scryfall.com/card/hob/176/my-precious-allure-of-power) do double duty.
-- Two creatures give Kotis's ability late-game OTK potential. [Felix Five-Boots](https://scryfall.com/card/otc/6/felix-five-boots) makes it trigger twice, and [Ancient Cellarspawn](https://scryfall.com/card/dsc/16/ancient-cellarspawn) takes life from one opponent for each spell cast with Kotis's ability.
+- Two creatures give Kotis's ability late-game OTK potential. [Felix Five-Boots](https://scryfall.com/card/otc/6/felix-five-boots) makes it trigger twice, and [Ancient Cellarspawn](https://scryfall.com/card/dsc/16/ancient-cellarspawn) makes an opponent lose life equal to the cost of each spell cast with Kotis's ability.
 - [Trinket Mage](https://scryfall.com/card/som/48/trinket-mage), [Tribute Mage](https://scryfall.com/card/mh1/73/tribute-mage), and [Trophy Mage](https://scryfall.com/card/aer/48/trophy-mage) can tutor for one, two, and three-cost artifacts, respectively.
 
 ## How it wins
