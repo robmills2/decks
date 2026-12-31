@@ -204,6 +204,16 @@ CARD_CSS = """
 # to swap in and why; a deck without one has no such section. The build
 # checks both ways.
 #
+# Two more sections are optional, for any deck. "## Ew, math" shows after the
+# others: paragraphs and formula lines only, no bullets. "## Footnote" shows at
+# the very bottom of the entry with no heading, whatever sections come before it.
+#
+# A formula line starts with $$, such as "$$ T × n^2 × (A + (T × (n + 1))/2)",
+# and is drawn as a formula: single letters are variables, longer words plain
+# text, ^ makes a superscript, / a stacked fraction (brackets around each side
+# say how much goes above and below the line, and don't show), * shows as ×
+# and - as a minus sign.
+#
 # A deck with no file shows placeholder text. The build stops without writing
 # anything, and names the file, on the same mistakes as on the precon page.
 # A link to the page that ends in a deck's name, such as #splinter-group,
@@ -213,6 +223,8 @@ DECK_SECTIONS = ("What it wants to do", "The commander", "Opening hand", "Key ca
                  "Weaknesses")
 DECK_FIELDS = ("Themes", "Difficulty")
 SIDEBOARD = "Sideboard"
+MATH = "Ew, math"  # optional: worked numbers for the deck, paragraphs and $$ formula lines, no bullets
+FOOTNOTE = "Footnote"  # optional: shown at the very bottom of the entry, with no heading
 BRACKET_NAME = {"1": "Exhibition", "2": "Battlecruiser", "3": "Clash", "4": "High-Power", "5": "Unlimited"}
 NO_BRACKET = "No bracket set yet"
 ARCHIDEKT = "https://archidekt.com/decks/"
@@ -352,6 +364,69 @@ def mana_symbols(s, where):
     return MANA_SYMBOL.sub(symbol, s)
 
 
+FORMULA_TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?)|([A-Za-z]{2,}(?:\s+[A-Za-z]{2,})*|[A-Za-z])|(.))")
+FORMULA_OPS = {"*": "\u00d7", "-": "\u2212"}
+
+
+def formula_html(text, where):
+    """Turn a $$ line into MathML: words, letters, numbers, + - * = ( ), a^b and (a)/(b)."""
+    toks = []
+    for num, word, ch in FORMULA_TOKEN.findall(text):
+        if num or word or ch.strip():
+            toks.append(("num", num) if num else ("word", word) if word else ("op", ch))
+    pos = 0
+
+    def atom():
+        nonlocal pos
+        if pos >= len(toks):
+            raise DescriptionError(f"{where}: a formula ends where it needs one more part")
+        kind, val = toks[pos]
+        pos += 1
+        if kind == "num":
+            node = f"<mn>{e(val)}</mn>"
+        elif kind == "word":
+            node = f"<mi>{e(val)}</mi>" if len(val) == 1 else f"<mtext>{e(val)}</mtext>"
+        elif val == "(":
+            inner = row(")")
+            if pos >= len(toks) or toks[pos] != ("op", ")"):
+                raise DescriptionError(f"{where}: a formula has a ( with no )")
+            pos += 1
+            node = ("group", inner)
+        else:
+            raise DescriptionError(f"{where}: a formula has {val} where a number, letter or ( should be")
+        if pos < len(toks) and toks[pos] == ("op", "^"):
+            pos += 1
+            sup = atom()
+            node = f"<msup>{show(node, True)}{show(sup)}</msup>"
+        return node
+
+    def show(node, keep=False):
+        if isinstance(node, tuple):
+            return f"<mrow><mo>(</mo>{node[1]}<mo>)</mo></mrow>" if keep else f"<mrow>{node[1]}</mrow>"
+        return node
+
+    def row(stop=None):
+        nonlocal pos
+        parts = []
+        while pos < len(toks) and toks[pos] != ("op", stop):
+            kind, val = toks[pos]
+            if kind == "op" and val in "+-*=\u00d7\u00f7\u2212":
+                pos += 1
+                parts.append(f"<mo>{e(FORMULA_OPS.get(val, val))}</mo>")
+                continue
+            node = atom()
+            if pos < len(toks) and toks[pos] == ("op", "/"):
+                pos += 1
+                node = f"<mfrac>{show(node)}{show(atom())}</mfrac>"
+            parts.append(show(node, True))
+        return "".join(parts)
+
+    body = row()
+    if pos != len(toks):
+        raise DescriptionError(f"{where}: a formula has a ) with no (")
+    return f'<math display="block" style="font-size:1.15em;margin:0.6em 0;text-align:center;max-width:100%;overflow-x:auto">{body}</math>'
+
+
 def blocks_html(lines, where):
     """Turn one section's lines into paragraphs and bulleted lists."""
     out, para, items = [], [], []
@@ -374,6 +449,12 @@ def blocks_html(lines, where):
         if not line:
             end_para()
             after_blank = True
+            continue
+        if line.startswith("$$"):
+            end_para()
+            end_list()
+            out.append(formula_html(line[2:], where))
+            after_blank = False
             continue
         bullet = re.match(r"[-*]\s+(.*)", line)
         if bullet:
@@ -1110,8 +1191,10 @@ def own_deck_html(d, desc=None):
         sections = dict(sections)
         sections.setdefault(SIDEBOARD, '<p class="ph">Which sideboard cards to swap in, and what changes'
                                        ' when you do.</p>')
-    body = "".join(f"\n          <h4>{s}</h4>\n          {sections[s]}"
-                   for s in DECK_SECTIONS + (SIDEBOARD,) if s in sections)
+    body = "".join(f"\n          <h4>{e(s)}</h4>\n          {sections[s]}"
+                   for s in DECK_SECTIONS + (SIDEBOARD, MATH) if s in sections)
+    if FOOTNOTE in sections:
+        body += f'\n          <div class="footnote" style="margin-top:1.75em;font-size:0.78em">{sections[FOOTNOTE]}</div>'
     arrow = '<svg class="go" aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     return f"""
       <details class="deck" name="deck" id="{slug(name)}">
@@ -1138,7 +1221,7 @@ def own_deck_html(d, desc=None):
 def own_decks_page(src, out, decks):
     try:
         descriptions = load_descriptions(Path(src).parent / "descriptions", decks, DECK_SECTIONS, DECK_FIELDS,
-                                         tsv=src, example="splinter-group.md", optional=(SIDEBOARD,))
+                                         tsv=src, example="splinter-group.md", optional=(SIDEBOARD, MATH, FOOTNOTE))
     except DescriptionError as err:
         sys.exit(f"Nothing written. {err}")
     for d in decks:
@@ -1147,6 +1230,8 @@ def own_decks_page(src, out, decks):
             continue
         where = Path(src).parent / "descriptions" / f"{slug(d['name'])}.md"
         cards = d.get("sideboard", "").strip()
+        if "<ul>" in desc["sections"].get(MATH, ""):
+            sys.exit(f'Nothing written. {where}: "## {MATH}" takes paragraphs and $$ formula lines, not bullets.')
         if SIDEBOARD in desc["sections"] and not cards:
             sys.exit(f'Nothing written. {where} has a "## Sideboard" section, but {src} lists no sideboard'
                      f" for {d['name']}. Only a deck with a sideboard has that section.")
