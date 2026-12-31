@@ -3,10 +3,10 @@ Difficulty: Easy
 
 ## What it wants to do
 
-*The Elves were the first to recognize, then optimize, and finally aestheticize the synergy between xenophobia and incest.* 
---xXGoonLordXx, High Degenerate of the Dominarian Church of Weebus.
+*The Elves were the first to recognize, then optimize, and finally aestheticize xenophobia.* 
+--xXElfSimp2681Xx, High Deplorable of the Dominarian Church of MAGA†
 
-Elves love each other *very* much and hate everyone else just the same. This deck, like every other Elf deck ever in all of MTG history, lets you weaponize their perversion by playing lots of Elves that buff each other and/or make more Elves, and then you roll them into an Elf ball which you slam into your opponents like bowling pins. 
+Elves love each other *very* much and hate everyone else just the same. This deck, like every other Elf deck ever in all of MTG history, lets you weaponize their nativism by playing lots of Elves that buff each other and/or make more Elves, and then you roll them into an Elfball which you slam into your opponents like bowling pins. 
 
 ## The commander
 
@@ -42,3 +42,5 @@ In all seriousness, this deck wants to win quickly. It gets strong fast but it's
 
 - Systemic genetic weakness from inbreeding aside, Elfball dies to basically every board wipe. [Wrap in Vigor](https://scryfall.com/card/fut/141/wrap-in-vigor) and [Golgari Charm](https://scryfall.com/card/rtr/164/golgari-charm) can protect everything. Consider saving [Champions of the Perfect] to help you rebuild after Armageddon (the event, not [the card](https://scryfall.com/card/soa/3/armageddon), because the card destroys lands and isn't allowed outside of Bracket 5). 
 - This deck can't really deal with things that fly. 
+
+†This joke is very clever, so clever that I have to explain it. Llanowar is the forest where Elves are from on Dominaria, the OG plane in MTG lore. Llanowar is on the continent Aerona, hence: Make Aerona Great Again. And remember when Hillary Clinton called the alt-right a "basket of deplorables" before 2016?! I should quit my day job and write obscure jokes for a living. 
