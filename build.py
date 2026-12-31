@@ -155,6 +155,16 @@ CARD_IMAGES_FILE = Path(__file__).resolve().parent / "card-images.json"
 card_images = None  # card-images.json's entries, or None if there is no such file
 picture_stats = {"with": 0, "without": []}  # the card links built with and without a picture, this run
 
+# Explanations of rules and terms, written by hand in explanations.md, at the top of the repository. On the
+# Custom Decks page, a link written [words](#name), such as [legend rule](#legend-rule), opens the one with
+# that heading (in lower case, with hyphens between the words) over the page, the way a card's name opens its
+# picture. Its "More:" address is the link's real href, so a Ctrl or middle click still goes somewhere useful, and
+# so does an ordinary one with no script. An explanation can link to cards, but not to another explanation.
+EXPLANATIONS_FILE = Path(__file__).resolve().parent / "explanations.md"
+explanations = None  # explanations.md's entries by name while the Custom Decks page is built; None on the others
+explained = []  # the names linked so far, in the order they come up; only these go on the page
+MORE_SITES = {"mtg.wiki": "MTG Wiki"}  # what the button to a "More:" address calls the site; others show their address
+
 COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 GROUP_NAME = {
     "WU": "Azorius", "WB": "Orzhov", "UB": "Dimir", "UR": "Izzet", "BR": "Rakdos",
@@ -208,6 +218,9 @@ CARD_CSS = """
 #
 # Lines starting with ">" make an epigraph, set as in a book: the quote, then a
 # line like "> —Someone" for the attribution, shown smaller and to the right.
+#
+# A link written [words](#name) opens an explanation of a rule or a term from
+# explanations.md over the page; see EXPLANATIONS_FILE, above.
 #
 # Two more sections are optional, for any deck. "## Ew, math" shows after the
 # others: paragraphs and formula lines only, no bullets. "## Footnote" shows at
@@ -339,7 +352,11 @@ def inline(text, where):
 
     def set_aside(m):
         label, url = m.group(1).strip(), m.group(2)
-        if not url.startswith("https://"):
+        if url.startswith("#") and explanations is not None:
+            if url[1:] not in explanations:
+                raise DescriptionError(f"{where}: {EXPLANATIONS_FILE.name} has no explanation called {url}. It has "
+                                       + (", ".join(f"#{n}" for n in explanations) or "none"))
+        elif not url.startswith("https://"):
             raise DescriptionError(f"{where}: a link must start with https://, and {url} doesn't")
         links.append((label, url))
         return f"\x00{len(links) - 1}\x00"
@@ -350,6 +367,12 @@ def inline(text, where):
 
     def put_back(m):
         label, url = links[int(m.group(1))]
+        if url.startswith("#"):
+            name = url[1:]
+            if name not in explained:
+                explained.append(name)
+            return (f'<a href="{e(explanations[name]["more"] or "#explain-" + name)}" data-explain="{e(name)}">'
+                    f'{emphasis(e(label), where)}</a>')
         return f'<a href="{e(url)}"{card_link_attrs(url)}>{emphasis(e(label), where)}</a>'
 
     body = mana_symbols(emphasis(e(rest), where), where)
@@ -563,6 +586,36 @@ def load_descriptions(folder, decks, sections=SECTIONS, fields=("Themes",),
                 f"{path}: matches no deck in {tsv}. The file's name must be the deck's name"
                 f" in lower case with hyphens between the words, such as {example}")
         found[by_slug[path.stem]] = read_description(path, sections, fields, optional)
+    return found
+
+
+def load_explanations():
+    """Read explanations.md: for each "## Name" heading, its text as HTML and its "More:" address, if it has one."""
+    found, parts, title = {}, {}, None
+    text = EXPLANATIONS_FILE.read_text(encoding="utf-8-sig") if EXPLANATIONS_FILE.exists() else ""
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if line.startswith("## "):
+            title = line[3:].strip()
+            if not slug(title) or slug(title) in (slug(t) for t in parts):
+                raise DescriptionError(f'{EXPLANATIONS_FILE.name}, line {n}: "{line}" has no letters or numbers to'
+                                       " link to, or its name is in the file twice")
+            parts[title] = []
+        elif title:
+            parts[title].append(line)
+    for title, lines in parts.items():
+        where, more = f'{EXPLANATIONS_FILE.name}, "## {title}"', ""
+        while lines and not lines[-1]:
+            lines.pop()
+        if lines and lines[-1].startswith("More:"):
+            more = lines.pop()[len("More:"):].strip()
+            if not re.fullmatch(r"https://\S+", more):
+                raise DescriptionError(f"{where}: the More: line needs an address that starts with https://")
+        if any(line.startswith("More:") for line in lines):
+            raise DescriptionError(f"{where}: the More: line goes last")
+        if not any(lines):
+            raise DescriptionError(f"{where}: there is no text under the heading")
+        found[slug(title)] = {"title": title, "html": keep_together(blocks_html(lines, where)), "more": more}
     return found
 
 
@@ -1203,6 +1256,80 @@ PICTURE_SCRIPT = """
   </script>"""
 
 
+# An explanation's overlay (see EXPLANATIONS_FILE), only on the Custom Decks page, and only when an entry
+# links to one. It has the card overlay's navy and its buttons, with the text on a sheet of its own, edged in
+# coral, in the middle of the screen. When a long one doesn't fit, its text scrolls and the buttons stay in view. The link's dotted line tells it apart from a card's.
+EXPLAIN_CSS = """
+a[data-explain] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+.explain .zoom-box { display: flex; flex-direction: column; align-items: center; width: min(100%, 36rem); max-height: 100%; margin: auto; padding: 1rem; }
+.explain .zoom-box > * { flex: none; }
+.explain .explain-sheet { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.explain-sheet { width: 100%; margin-bottom: .25rem; padding: 1.25rem 1.5rem 1.5rem; border: 4px solid var(--coral); border-radius: 20px; background: var(--sheet); color: var(--ink); }
+.explain-sheet h2 { margin: 0 0 .375rem; font: 800 1.625rem/1.2 var(--display); letter-spacing: -0.005em; }
+.explain-sheet p, .explain-sheet ul { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+.explain-sheet p + p, .explain-sheet p + ul, .explain-sheet ul + p { margin-top: .75rem; }
+.explain-sheet ul { display: grid; gap: .5rem; padding-left: 1.125rem; }
+.explain-sheet .ms-cost { font-size: .6em; width: 1.56em; height: 1.56em; line-height: 1.63em; margin: 0 .07em; vertical-align: 0; }
+"""
+EXPLAIN_SCRIPT = """
+  <dialog class="zoom explain" id="explain" aria-labelledby="explain-title">
+    <div class="zoom-box">
+      <div class="explain-sheet"><h2 id="explain-title"></h2><div class="explain-text"></div></div>
+      <a class="zoom-scry" target="_blank" rel="noopener" hidden></a>
+      <button type="button" class="zoom-close" autofocus>Close</button>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var explain = document.getElementById("explain");
+      var more = explain.querySelector(".zoom-scry");
+      var opener = null;
+      // An ordinary left click on an explanation's link shows it. Any other click goes to its "More:" page.
+      document.addEventListener("click", function (ev) {
+        var link = ev.target.closest && ev.target.closest("a[data-explain]");
+        if (!link || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        var text = document.getElementById("explain-" + link.getAttribute("data-explain"));
+        explain.querySelector("h2").textContent = text.getAttribute("data-title");
+        explain.querySelector(".explain-text").replaceChildren(text.content.cloneNode(true));
+        more.hidden = !text.hasAttribute("data-site");
+        more.textContent = "More on " + text.getAttribute("data-site");
+        more.setAttribute("href", link.getAttribute("href"));
+        opener = link;
+        document.documentElement.classList.add("zooming");
+        explain.showModal();
+        explain.querySelector(".explain-sheet").scrollTop = 0;  // the last one may have been left scrolled down
+      });
+      // Close, or anywhere that is not the text or the other button, closes it. So does Escape.
+      explain.addEventListener("click", function (ev) {
+        if (!ev.target.closest(".explain-sheet, .zoom-scry")) explain.close();
+      });
+      explain.addEventListener("close", function () {
+        document.documentElement.classList.remove("zooming");
+        if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+      });
+      // A card opened from an explanation shows over it, and closing the card goes back to the explanation, so
+      // the page behind still must not scroll.
+      document.getElementById("zoom").addEventListener("close", function () {
+        if (explain.open) document.documentElement.classList.add("zooming");
+      });
+    })();
+  </script>"""
+
+
+def explain_html():
+    """The explanations the page links to, each in a template of its own, then their overlay; nothing if it links none."""
+    if not explained:
+        return ""
+    out = []
+    for name in explained:
+        x = explanations[name]
+        host = re.sub(r"^https://(?:www\.)?([^/]+).*$", r"\1", x["more"])
+        site = f' data-site="{e(MORE_SITES.get(host, host))}"' if host else ""
+        out.append(f'\n  <template id="explain-{name}" data-title="{e(x["title"])}"{site}>{x["html"]}</template>')
+    return "".join(out) + EXPLAIN_SCRIPT
+
+
 def placeholder_list(*items):
     lis = "".join(f"\n            <li>{item}</li>" for item in items)
     return f'<ul class="ph">{lis}\n          </ul>'
@@ -1269,7 +1396,9 @@ def own_deck_html(d, desc=None):
 
 
 def own_decks_page(src, out, decks):
+    global explanations
     try:
+        explanations = load_explanations()
         descriptions = load_descriptions(Path(src).parent / "descriptions", decks, DECK_SECTIONS, DECK_FIELDS,
                                          tsv=src, example="splinter-group.md", optional=(SIDEBOARD, MATH, FOOTNOTE))
     except DescriptionError as err:
@@ -1309,11 +1438,15 @@ def own_decks_page(src, out, decks):
         parts.append(shelf_html(f"bracket-{bracket or 'none'}", label, items))
     header = ('\n      <p class="lede">Commander decks I&#8217;ve designed and built myself, grouped by bracket from'
               " most casual to most powerful. Tap a deck to see more about it.</p>")
-    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + TEXT_MANA_CSS + DECKS_CSS, DECK_SCRIPT + PICTURE_SCRIPT,
+    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + TEXT_MANA_CSS + DECKS_CSS
+                     + (EXPLAIN_CSS if explained else ""), DECK_SCRIPT + PICTURE_SCRIPT + explain_html(),
                      (CONSTRUCTED_DESCRIPTION, SITE_URL + "constructed/"))
     Path(out).write_text(page, encoding="utf-8")
     print(f"{len(decks)} decks in {len(order)} brackets, {len(descriptions)} with a real explanation"
           f" -> {out} ({len(page):,} characters)")
+    unused = [n for n in explanations if n not in explained]
+    print(f"Rules and terms explained on the page: {len(explained)}"
+          + (f"; in {EXPLANATIONS_FILE.name} but not linked: {', '.join(unused)}" if unused else ""))
     report_pictures()
 
 

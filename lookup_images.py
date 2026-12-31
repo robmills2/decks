@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Look up the picture of every card linked in the descriptions, and save them in card-images.json.
 
-Every link in precons/descriptions/ and constructed/descriptions/ that looks like
+Every link in precons/descriptions/, constructed/descriptions/ and explanations.md that looks like
 https://scryfall.com/card/<set>/<number>/<slug> is matched, with the set and the collector number in
 lower case, to the English printing in scryfall.printings in the cards database (~/cards). A printing
 with an image_uri has that one picture, its front. One without takes its pictures from
@@ -31,6 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DESCRIPTIONS = ("precons/descriptions", "constructed/descriptions")
+EXPLANATIONS = ROOT / "explanations.md"  # the Custom Decks page's explanations, which can link to cards too
 OUT = ROOT / "card-images.json"
 CONTAINER = "cards-db"
 PSQL = ["docker", "exec", "-i", CONTAINER, "psql", "-X", "-q", "-U", "cards_ro", "-d", "cards", "-At"]
@@ -41,12 +42,14 @@ SAFE = re.compile(r"[a-z0-9-]+")  # all a set or a collector number may hold (pl
 
 
 def find_links():
-    """Every card link in the description files, as 'set/number', one entry for each time it appears."""
+    """Every card link in the description files and explanations.md, as 'set/number', one entry for each time it appears."""
+    paths = [path for folder in DESCRIPTIONS for path in sorted((ROOT / folder).glob("*.md"))]
+    if EXPLANATIONS.exists():
+        paths.append(EXPLANATIONS)
     keys = []
-    for folder in DESCRIPTIONS:
-        for path in sorted((ROOT / folder).glob("*.md")):
-            for m in CARD_LINK.finditer(path.read_text(encoding="utf-8-sig")):
-                keys.append(f"{m.group(1)}/{m.group(2)}".lower())
+    for path in paths:
+        for m in CARD_LINK.finditer(path.read_text(encoding="utf-8-sig")):
+            keys.append(f"{m.group(1)}/{m.group(2)}".lower())
     return keys
 
 

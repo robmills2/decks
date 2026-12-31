@@ -13,7 +13,7 @@ Many Magic: The Gathering players ask the question™... Which is the quicker pa
 
 - You want Mr. House out early, so look for lands that can make or fetch all three Mardu colors by turn three. Red is the most prevalent color, if you have to prioritize.
 - [Barbarian Class](https://scryfall.com/card/afr/131/barbarian-class) and [Wyll, Blade of Frontiers](https://scryfall.com/card/clb/512/wyll-blade-of-frontiers) smooth out variance a bit (and before you ask, they don't count as two dice rolls).
-- Keep at least one card that lets you roll on [ETB](https://mtg.fandom.com/wiki/Enters_the_battlefield), attack, or tap.
+- Keep at least one card that lets you roll on [ETB](#etb), attack, or tap.
 
 ## Key cards
 

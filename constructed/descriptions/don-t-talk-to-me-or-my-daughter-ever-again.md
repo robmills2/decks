@@ -10,7 +10,7 @@ Elves love each other *very* much and hate everyone else just as much. This deck
 
 ## The commander
 
-[Lathril, Blade of the Elves](https://scryfall.com/card/sld/2681/lathril-blade-of-the-elves) is a 2/3 with menace for four. Whenever it deals combat damage to a player, it makes that many 1/1 Elf Warrior tokens. You can also tap it and ten other Elves to make each opponent lose 10 life, while you gain 10. Importantly, Lathril is the thing tapping the other ten Elves; they aren't tapping themselves. Summoning sickness only stops a creature from attacking or using its *own* tap ability, so it doesn't matter if those ten came into play that turn. Lathril is using its own, so it has to wait a turn.
+[Lathril, Blade of the Elves](https://scryfall.com/card/sld/2681/lathril-blade-of-the-elves) is a 2/3 with menace for four. Whenever it deals combat damage to a player, it makes that many 1/1 Elf Warrior tokens. You can also tap it and ten other Elves to make each opponent lose 10 life, while you gain 10. Importantly, Lathril is the thing tapping the other ten Elves; they aren't tapping themselves, so it doesn't matter if they have [summoning sickness](#summoning-sickness). Lathril still has to wait out its own.
 
 ## Opening hand
 
@@ -40,7 +40,7 @@ In all seriousness, this deck wants to win quickly. It gets strong fast, but it'
 
 ## Weaknesses
 
-- Systemic genetic weakness from inbreeding aside, Elfball dies to basically every board wipe. [Wrap in Vigor](https://scryfall.com/card/fut/141/wrap-in-vigor) and [Golgari Charm](https://scryfall.com/card/rtr/164/golgari-charm) can protect your dudes from damage or destroy effects (but not exile, sacrifice, or -X/-X). Consider saving [Champions of the Perfect](https://scryfall.com/card/ecl/171/champions-of-the-perfect) and another Elf to behold (and send to the shadow realm) to help you rebuild after Armageddon (the event, not [the card](https://scryfall.com/card/soa/3/armageddon), because the card destroys lands and isn't allowed outside of Bracket 5).
+- Systemic genetic weakness from inbreeding aside, Elfball dies to basically every board wipe. [Wrap in Vigor](https://scryfall.com/card/fut/141/wrap-in-vigor) and [Golgari Charm](https://scryfall.com/card/rtr/164/golgari-charm) can [protect](#regeneration) your dudes from damage or destroy effects (but not exile, sacrifice, or -X/-X). Consider saving [Champions of the Perfect](https://scryfall.com/card/ecl/171/champions-of-the-perfect) and another Elf to behold (and send to the shadow realm) to help you rebuild after Armageddon (the event, not [the card](https://scryfall.com/card/soa/3/armageddon), because the card destroys lands and isn't allowed outside of Bracket 5).
 - This deck can't really deal with things that fly.
 
 ## Footnote

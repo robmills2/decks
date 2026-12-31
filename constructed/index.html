@@ -342,6 +342,17 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
 .links { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 26px; }
 .links .arch { margin-top: 0; }
 .nw { white-space: nowrap; }
+
+a[data-explain] { text-decoration-style: dotted; text-decoration-thickness: 2px; }
+.explain .zoom-box { display: flex; flex-direction: column; align-items: center; width: min(100%, 36rem); max-height: 100%; margin: auto; padding: 1rem; }
+.explain .zoom-box > * { flex: none; }
+.explain .explain-sheet { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.explain-sheet { width: 100%; margin-bottom: .25rem; padding: 1.25rem 1.5rem 1.5rem; border: 4px solid var(--coral); border-radius: 20px; background: var(--sheet); color: var(--ink); }
+.explain-sheet h2 { margin: 0 0 .375rem; font: 800 1.625rem/1.2 var(--display); letter-spacing: -0.005em; }
+.explain-sheet p, .explain-sheet ul { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+.explain-sheet p + p, .explain-sheet p + ul, .explain-sheet ul + p { margin-top: .75rem; }
+.explain-sheet ul { display: grid; gap: .5rem; padding-left: 1.125rem; }
+.explain-sheet .ms-cost { font-size: .6em; width: 1.56em; height: 1.56em; line-height: 1.63em; margin: 0 .07em; vertical-align: 0; }
 </style>
 </head>
 <body>
@@ -378,7 +389,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <ul>
             <li>You want Mr. House out early, so look for lands that can make or fetch all three Mardu colors by turn three. Red is the most prevalent color, if you have to prioritize.</li>
             <li><a href="https://scryfall.com/card/afr/131/barbarian-class" data-front="https://cards.scryfall.io/normal/front/6/4/647c2269-bdc7-4455-9158-73abbff6e50e.jpg?1783926485">Barbarian Class</a> and <a href="https://scryfall.com/card/clb/512/wyll-blade-of-frontiers" data-front="https://cards.scryfall.io/normal/front/6/e/6e01be28-d138-4204-b425-a9922448d97c.jpg?1783922590">Wyll, Blade of Frontiers</a> smooth out variance a bit (and before you ask, they don&#x27;t count as two dice rolls).</li>
-            <li>Keep at least one card that lets you roll on <a href="https://mtg.fandom.com/wiki/Enters_the_battlefield">ETB</a>, attack, or tap.</li>
+            <li>Keep at least one card that lets you roll on <a href="https://mtg.wiki/page/Enter" data-explain="etb">ETB</a>, attack, or tap.</li>
           </ul>
           <h4>Key cards</h4>
           <ul>
@@ -420,7 +431,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <figure class="epigraph" style="margin:0.25em 0 1.4em 10%"><blockquote style="margin:0;font-style:italic">The Elves were the first to recognize, then optimize, and finally aestheticize xenophobia.</blockquote><figcaption style="text-align:right;font-size:0.82em;margin-top:0.4em">—xXElfSimp2681Xx, High Deplorable of the Dominarian Church of MAGA<sup>†</sup></figcaption></figure>
           <p>Elves love each other <em>very</em> much and hate everyone else just as much. This deck, like every other Elf deck ever in all of MTG history, lets you weaponize their nativism by playing lots of Elves that buff each other and/or make more Elves, and then you roll them into an Elfball and go <a href="https://robmills2.github.io/decks/images/wrecking-ball-miley-cyrus.gif" data-front="https://robmills2.github.io/decks/images/wrecking-ball-miley-cyrus.gif" data-picture="">full Miley Cyrus</a> on your enemies.</p>
           <h4>The commander</h4>
-          <p><a href="https://scryfall.com/card/sld/2681/lathril-blade-of-the-elves" data-front="https://cards.scryfall.io/normal/front/f/7/f7f00791-de5e-4f10-9931-8694afcd580c.jpg?1784715333">Lathril, Blade of the Elves</a> is a 2/3 with menace for four. Whenever it deals combat damage to a player, it makes that many 1/1 Elf Warrior tokens. You can also tap it and ten other Elves to make each opponent lose 10 life, while you gain 10. Importantly, Lathril is the thing tapping the other ten Elves; they aren&#x27;t tapping themselves. Summoning sickness only stops a creature from attacking or using its <em>own</em> tap ability, so it doesn&#x27;t matter if those ten came into play that turn. Lathril is using its own, so it has to wait a turn.</p>
+          <p><a href="https://scryfall.com/card/sld/2681/lathril-blade-of-the-elves" data-front="https://cards.scryfall.io/normal/front/f/7/f7f00791-de5e-4f10-9931-8694afcd580c.jpg?1784715333">Lathril, Blade of the Elves</a> is a 2/3 with menace for four. Whenever it deals combat damage to a player, it makes that many 1/1 Elf Warrior tokens. You can also tap it and ten other Elves to make each opponent lose 10 life, while you gain 10. Importantly, Lathril is the thing tapping the other ten Elves; they aren&#x27;t tapping themselves, so it doesn&#x27;t matter if they have <a href="https://mtg.wiki/page/Summoning_sickness" data-explain="summoning-sickness">summoning sickness</a>. Lathril still has to wait out its own.</p>
           <h4>Opening hand</h4>
           <ul>
             <li>The early ramp in this deck favors green mana (<a href="https://scryfall.com/card/rav/161/elves-of-deep-shadow" data-front="https://cards.scryfall.io/normal/front/7/b/7bea6dea-d767-4092-a285-305d9997357a.jpg?1783943640">Elves of Deep Shadow</a> is one notable exception), so keeping a land or two that makes black in your opening hand is basically required.</li>
@@ -448,7 +459,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <p>In all seriousness, this deck wants to win quickly. It gets strong fast, but it&#x27;s also fragile. The more cards your opps draw, the more likely they are to get a <a href="https://scryfall.com/card/inr/49/vanquish-the-horde" data-front="https://cards.scryfall.io/normal/front/6/8/68dea60e-1bd9-4fb5-bb0c-668dfa9b1eee.jpg?1783908169">Vanquish the Horde</a> or <a href="https://scryfall.com/card/ecc/89/blasphemous-act" data-front="https://cards.scryfall.io/normal/front/f/3/f349a283-a3ee-468b-92c5-d74f53f4d621.jpg?1783904552">Blasphemous Act</a> or <a href="https://scryfall.com/card/fdn/382/blasphemous-edict" data-front="https://cards.scryfall.io/normal/front/0/1/01e35e15-9456-46eb-b6be-5faab05185b2.jpg?1783909005">Blasphemous Edict</a> or something else that uses your board state against you.</p>
           <h4>Weaknesses</h4>
           <ul>
-            <li>Systemic genetic weakness from inbreeding aside, Elfball dies to basically every board wipe. <a href="https://scryfall.com/card/fut/141/wrap-in-vigor" data-front="https://cards.scryfall.io/normal/front/0/7/070d438a-ce68-480b-bdfc-1fc3e151e5f8.jpg?1783943096">Wrap in Vigor</a> and <a href="https://scryfall.com/card/rtr/164/golgari-charm" data-front="https://cards.scryfall.io/normal/front/4/8/48fce388-eefc-4234-8dd9-1260c1ba97eb.jpg?1783940339">Golgari Charm</a> can protect your dudes from damage or destroy effects (but not exile, sacrifice, or -X/-X). Consider saving <a href="https://scryfall.com/card/ecl/171/champions-of-the-perfect" data-front="https://cards.scryfall.io/normal/front/4/f/4f359211-8be5-4818-b73c-14f24b7ddb21.jpg?1783904433">Champions of the Perfect</a> and another Elf to behold (and send to the shadow realm) to help you rebuild after Armageddon (the event, not <a href="https://scryfall.com/card/soa/3/armageddon" data-front="https://cards.scryfall.io/normal/front/4/1/41954132-2c71-4b3a-8893-20e0df68a848.jpg?1783903933">the card</a>, because the card destroys lands and isn&#x27;t allowed outside of Bracket 5).</li>
+            <li>Systemic genetic weakness from inbreeding aside, Elfball dies to basically every board wipe. <a href="https://scryfall.com/card/fut/141/wrap-in-vigor" data-front="https://cards.scryfall.io/normal/front/0/7/070d438a-ce68-480b-bdfc-1fc3e151e5f8.jpg?1783943096">Wrap in Vigor</a> and <a href="https://scryfall.com/card/rtr/164/golgari-charm" data-front="https://cards.scryfall.io/normal/front/4/8/48fce388-eefc-4234-8dd9-1260c1ba97eb.jpg?1783940339">Golgari Charm</a> can <a href="https://mtg.wiki/page/Regenerate" data-explain="regeneration">protect</a> your dudes from damage or destroy effects (but not exile, sacrifice, or -X/-X). Consider saving <a href="https://scryfall.com/card/ecl/171/champions-of-the-perfect" data-front="https://cards.scryfall.io/normal/front/4/f/4f359211-8be5-4818-b73c-14f24b7ddb21.jpg?1783904433">Champions of the Perfect</a> and another Elf to behold (and send to the shadow realm) to help you rebuild after Armageddon (the event, not <a href="https://scryfall.com/card/soa/3/armageddon" data-front="https://cards.scryfall.io/normal/front/4/1/41954132-2c71-4b3a-8893-20e0df68a848.jpg?1783903933">the card</a>, because the card destroys lands and isn&#x27;t allowed outside of Bracket 5).</li>
             <li>This deck can&#x27;t really deal with things that fly.</li>
           </ul>
           <div class="footnote" style="margin-top:1.75em;font-size:0.78em"><p><sup>†</sup>This joke is very clever, so clever that I have to explain it. Llanowar is the OG Elf forest on Dominaria, the OG plane in MTG lore. Llanowar is on the continent Aerona, hence: Make Aerona Great Again. And remember when Hillary Clinton called half of Trump&#x27;s supporters a &quot;basket of deplorables&quot; before the 2016 election?! I should quit my day job and write obscure jokes for a living.</p></div>
@@ -570,13 +581,13 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           <ul>
             <li>Katara needs all three colors by turn three, and the deck doesn&#x27;t have much ramp. Keep <a href="https://scryfall.com/card/tla/181/great-divide-guide" data-front="https://cards.scryfall.io/normal/front/c/c/cc3063ec-5ea6-46c1-8331-c740cbaf6c76.jpg?1783904942">Great Divide Guide</a> or <a href="https://scryfall.com/card/tla/226/hermitic-herbalist" data-front="https://cards.scryfall.io/normal/front/5/d/5d0ee441-a057-41b5-abb8-dc86864ac248.jpg?1783904925">Hermitic Herbalist</a> if you see them.</li>
             <li>Cheap Allies, especially those that pay off the longer they&#x27;re on the board like <a href="https://scryfall.com/card/tla/217/earth-kings-lieutenant" data-front="https://cards.scryfall.io/normal/front/4/5/4533d155-5c56-41a5-9d76-2d1414ac47c9.jpg?1783904929">Earth King&#x27;s Lieutenant</a>, are good to keep.</li>
-            <li><a href="https://scryfall.com/card/c15/273/urzas-incubator" data-front="https://cards.scryfall.io/normal/front/f/a/fa0469f1-c347-445e-a684-b77f500c3893.jpg?1783938044">Urza&#x27;s Incubator</a> doesn&#x27;t help get Katara out the first time, but it does with almost everything else (including <a href="https://mtg.wiki/page/Airbend">airbended</a> Allies).</li>
+            <li><a href="https://scryfall.com/card/c15/273/urzas-incubator" data-front="https://cards.scryfall.io/normal/front/f/a/fa0469f1-c347-445e-a684-b77f500c3893.jpg?1783938044">Urza&#x27;s Incubator</a> doesn&#x27;t help get Katara out the first time, but it does with almost everything else (including <a href="https://mtg.wiki/page/Airbend" data-explain="airbend">airbended</a> Allies).</li>
           </ul>
           <h4>Key cards</h4>
           <ul>
             <li>Changelings count as Allies, and unless you have a very compelling reason not to, any card that asks you to pick a creature type—like <a href="https://scryfall.com/card/blb/247/patchwork-banner" data-front="https://cards.scryfall.io/normal/front/a/8/a8a982c8-bc08-44ba-b3ed-9e4b124615d6.jpg?1783910786">Patchwork Banner</a>—should always be set to Ally.</li>
             <li>The deck has 38 creatures, which is well above average for a Commander deck. Most of the jobs other card types typically do—<a href="https://scryfall.com/card/zen/63/sea-gate-loremaster" data-front="https://cards.scryfall.io/normal/front/5/c/5cd723c8-4b3d-4fbb-a825-79934279382d.jpg?1783942160">draw</a>, <a href="https://scryfall.com/card/ecl/172/chomping-changeling" data-front="https://cards.scryfall.io/normal/front/e/1/e187dcc6-19ad-4cf6-94b4-daf07f5144e5.jpg?1783904431">removal</a>, <a href="https://scryfall.com/card/bfz/170/beastcaller-savant" data-front="https://cards.scryfall.io/normal/front/c/c/cca9f5da-986c-43ab-a2ec-efb8b098c17c.jpg?1783938191">ramp</a>, <a href="https://scryfall.com/card/bfz/195/tajuru-warcaller" data-front="https://cards.scryfall.io/normal/front/7/6/762501fe-5102-4c21-8ad5-430590a59830.jpg?1783938183">buffing</a>, <a href="https://scryfall.com/card/zen/15/kabira-evangel" data-front="https://cards.scryfall.io/normal/front/5/7/57f05d96-42d5-4e1d-a9c6-229a3f42dda9.jpg?1783942172">protection</a>, etc.—are on creature cards instead. When in doubt, remember the golden rule: reading the card explains the card.</li>
-            <li>The deck can duplicate Katara&#x27;s effect in two ways: <a href="https://scryfall.com/card/lci/258/roaming-throne" data-front="https://cards.scryfall.io/normal/front/3/2/32fd8b7c-baf3-4d3d-be6f-044a917b11a0.jpg?1783913723">Roaming Throne</a> can do the same thing for other Allies, and <a href="https://scryfall.com/card/sok/53/sakashima-the-impostor" data-front="https://cards.scryfall.io/normal/front/6/1/61dc2f54-3637-4caa-9741-36ff14dc5527.jpg?1783944160">Sakashima</a>, <a href="https://scryfall.com/card/spm/27/chameleon-master-of-disguise" data-front="https://cards.scryfall.io/normal/front/4/3/43892ce7-f63a-4294-922b-8f879f684033.jpg?1783905356">Chameleon</a>, and <a href="https://scryfall.com/card/wwk/32/jwari-shapeshifter" data-front="https://cards.scryfall.io/normal/front/5/8/587f91f6-b46e-4dd5-a86d-1048054dd3c0.jpg?1783942061">Jwari</a> can copy any Ally, including Katara and Roaming Throne, and the first two avoid the <a href="https://mtg.wiki/page/Legendary#Legend_rule">legend rule</a>.</li>
+            <li>The deck can duplicate Katara&#x27;s effect in two ways: <a href="https://scryfall.com/card/lci/258/roaming-throne" data-front="https://cards.scryfall.io/normal/front/3/2/32fd8b7c-baf3-4d3d-be6f-044a917b11a0.jpg?1783913723">Roaming Throne</a> can do the same thing for other Allies, and <a href="https://scryfall.com/card/sok/53/sakashima-the-impostor" data-front="https://cards.scryfall.io/normal/front/6/1/61dc2f54-3637-4caa-9741-36ff14dc5527.jpg?1783944160">Sakashima</a>, <a href="https://scryfall.com/card/spm/27/chameleon-master-of-disguise" data-front="https://cards.scryfall.io/normal/front/4/3/43892ce7-f63a-4294-922b-8f879f684033.jpg?1783905356">Chameleon</a>, and <a href="https://scryfall.com/card/wwk/32/jwari-shapeshifter" data-front="https://cards.scryfall.io/normal/front/5/8/587f91f6-b46e-4dd5-a86d-1048054dd3c0.jpg?1783942061">Jwari</a> can copy any Ally, including Katara and Roaming Throne, and the first two avoid the <a href="https://mtg.wiki/page/Legendary#Legend_rule" data-explain="legend-rule">legend rule</a>.</li>
             <li><a href="https://scryfall.com/card/tle/90/the-blue-spirit" data-front="https://cards.scryfall.io/normal/front/d/0/d0d1f5b0-f842-40d5-ae51-015eefe68fa1.jpg?1783904832">The Blue Spirit</a> lets you play one creature on an opponent&#x27;s turn at instant speed, triggering protection from <a href="https://scryfall.com/card/bfz/31/hero-of-goma-fada" data-front="https://cards.scryfall.io/normal/front/4/c/4ca3400c-0687-4a92-9236-f5a0d7eae337.jpg?1783938218">Hero of Goma Fada</a>. But <a href="https://scryfall.com/card/tla/10/appa-steadfast-guardian" data-front="https://cards.scryfall.io/normal/front/8/2/829d91e9-4878-4e55-a262-ac0d55b65d4e.jpg?1783905005">Appa, Steadfast Guardian</a> is your best bet against a board wipe.</li>
             <li><a href="https://scryfall.com/card/tle/143/tale-of-katara-and-toph" data-front="https://cards.scryfall.io/normal/front/8/f/8fe2bd89-a7cc-4e8e-98b4-69f196bd1024.jpg?1783904811">Tale of Katara and Toph</a> gives your creatures an ability, which gets doubled by Katara. Same goes for <a href="https://scryfall.com/card/mh1/216/unsettled-mariner" data-front="https://cards.scryfall.io/normal/front/e/a/eaea2e54-ee50-47b9-a2a5-e3353831248c.jpg?1783933078">Unsettled Mariner&#x27;s</a> tax and Roaming Throne&#x27;s ward.</li>
           </ul>
@@ -1934,6 +1945,60 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
       zoom.querySelector(".zoom-scry").hidden = true;
       zoom.style.setProperty("--tools", 1);
     });
+  </script>
+  <template id="explain-etb" data-title="ETB" data-site="MTG Wiki"><p>Short for &quot;enters the battlefield,&quot; which newer cards shorten to &quot;enters.&quot; An ETB ability, such as &quot;When this creature enters, draw a card,&quot; triggers when something comes into play.</p>
+          <p>It doesn&#x27;t matter how it got there: casting it, bringing it back from the graveyard, and making a token copy of it all count.</p></template>
+  <template id="explain-summoning-sickness" data-title="Summoning sickness" data-site="MTG Wiki"><p>A creature that just came under your control can&#x27;t attack or use its own tap abilities (the ones with the tap symbol in their cost) until your next turn. Haste gets around this.</p>
+          <p>It can still block, and the abilities of other cards that tap it—such as stationing a Spacecraft—still work.</p></template>
+  <template id="explain-regeneration" data-title="Regeneration" data-site="MTG Wiki"><p>Regenerating a creature gives it a shield for the rest of the turn. The next time it would be destroyed, it isn&#x27;t. Instead, it gets tapped, all the damage on it goes away, and it leaves combat.</p>
+          <p>Despite the name, you have to do this <em>before</em> anything happens to the creature. When someone casts a board wipe, regenerate in response. Doing it after the spell resolves (or after you move on from the &quot;declare blockers&quot; step) is too late.</p>
+          <p>It works against damage and anything that says &quot;destroy.&quot; It doesn&#x27;t work against exile, sacrifice, -X/-X that drops its toughness to 0, or anything that says &quot;can&#x27;t be regenerated.&quot;</p></template>
+  <template id="explain-airbend" data-title="Airbend" data-site="MTG Wiki"><p>To airbend something, you exile it. For as long as it stays exiled, its owner can cast it for <i class="ms ms-cost ms-2" role="img" aria-label="2 generic mana"></i> instead of its usual mana cost.</p>
+          <p>Airbending your own creature saves it from whatever was about to happen, and if it does something when it enters, you get that again when you recast it. Airbending an opponent&#x27;s creature makes them spend mana to get it back, and a token is gone for good.</p></template>
+  <template id="explain-legend-rule" data-title="Legend rule" data-site="MTG Wiki"><p>You can&#x27;t keep two legendary permanents with the same name. If you end up with two, you choose one to keep, and the other goes to its owner&#x27;s graveyard. It isn&#x27;t destroyed, so indestructible won&#x27;t save it.</p>
+          <p>The rule applies to each player separately, so you and an opponent can both have the same legend. Some copies get around it by having a different name or by not being legendary.</p></template>
+  <dialog class="zoom explain" id="explain" aria-labelledby="explain-title">
+    <div class="zoom-box">
+      <div class="explain-sheet"><h2 id="explain-title"></h2><div class="explain-text"></div></div>
+      <a class="zoom-scry" target="_blank" rel="noopener" hidden></a>
+      <button type="button" class="zoom-close" autofocus>Close</button>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var explain = document.getElementById("explain");
+      var more = explain.querySelector(".zoom-scry");
+      var opener = null;
+      // An ordinary left click on an explanation's link shows it. Any other click goes to its "More:" page.
+      document.addEventListener("click", function (ev) {
+        var link = ev.target.closest && ev.target.closest("a[data-explain]");
+        if (!link || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        var text = document.getElementById("explain-" + link.getAttribute("data-explain"));
+        explain.querySelector("h2").textContent = text.getAttribute("data-title");
+        explain.querySelector(".explain-text").replaceChildren(text.content.cloneNode(true));
+        more.hidden = !text.hasAttribute("data-site");
+        more.textContent = "More on " + text.getAttribute("data-site");
+        more.setAttribute("href", link.getAttribute("href"));
+        opener = link;
+        document.documentElement.classList.add("zooming");
+        explain.showModal();
+        explain.querySelector(".explain-sheet").scrollTop = 0;  // the last one may have been left scrolled down
+      });
+      // Close, or anywhere that is not the text or the other button, closes it. So does Escape.
+      explain.addEventListener("click", function (ev) {
+        if (!ev.target.closest(".explain-sheet, .zoom-scry")) explain.close();
+      });
+      explain.addEventListener("close", function () {
+        document.documentElement.classList.remove("zooming");
+        if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+      });
+      // A card opened from an explanation shows over it, and closing the card goes back to the explanation, so
+      // the page behind still must not scroll.
+      document.getElementById("zoom").addEventListener("close", function () {
+        if (explain.open) document.documentElement.classList.add("zooming");
+      });
+    })();
   </script>
 </body>
 </html>
