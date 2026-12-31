@@ -206,6 +206,9 @@ CARD_CSS = """
 #
 # A dagger († or ‡) anywhere in an entry is raised, to mark a footnote.
 #
+# Lines starting with ">" make an epigraph, set as in a book: the quote, then a
+# line like "> —Someone" for the attribution, shown smaller and to the right.
+#
 # Two more sections are optional, for any deck. "## Ew, math" shows after the
 # others: paragraphs and formula lines only, no bullets. "## Footnote" shows at
 # the very bottom of the entry with no heading, whatever sections come before it.
@@ -432,8 +435,22 @@ def formula_html(text, where):
 
 def blocks_html(lines, where):
     """Turn one section's lines into paragraphs and bulleted lists."""
-    out, para, items = [], [], []
+    out, para, items, epi = [], [], [], []
     after_blank = False
+
+    def end_epigraph():
+        # Lines starting with ">" make an epigraph, set like one in a book: the quote in italics, indented,
+        # and a line starting with a dash ("—Someone") under it as the attribution, smaller and to the right.
+        if epi:
+            quote = [l for l in epi if not l.startswith(("\u2014", "--"))]
+            said = [l.lstrip("\u2014-").strip() for l in epi if l.startswith(("\u2014", "--"))]
+            html_ = (f'<figure class="epigraph" style="margin:0.25em 0 1.4em 10%">'
+                     f'<blockquote style="margin:0;font-style:italic">{inline(" ".join(quote), where)}</blockquote>')
+            if said:
+                html_ += (f'<figcaption style="text-align:right;font-size:0.82em;margin-top:0.4em">'
+                          f'\u2014{inline(" ".join(said), where)}</figcaption>')
+            out.append(html_ + "</figure>")
+            epi.clear()
 
     def end_para():
         if para:
@@ -447,6 +464,13 @@ def blocks_html(lines, where):
             items.clear()
 
     for line in lines:
+        if line.startswith(">"):
+            end_para()
+            end_list()
+            epi.append(line[1:].strip())
+            after_blank = False
+            continue
+        end_epigraph()
         if line.endswith("\\"):
             line = line[:-1].rstrip() + BREAK
         if not line:
@@ -469,6 +493,7 @@ def blocks_html(lines, where):
             end_list()
             para.append(line)
         after_blank = False
+    end_epigraph()
     end_para()
     end_list()
     return "\n          ".join(out)
