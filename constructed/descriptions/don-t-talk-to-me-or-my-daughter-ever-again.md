@@ -6,7 +6,7 @@ Difficulty: Easy
 > The Elves were the first to recognize, then optimize, and finally aestheticize xenophobia.
 > —xXElfSimp2681Xx, High Deplorable of the Dominarian Church of MAGA†
 
-Elves love each other *very* much and hate everyone else just as much. This deck, like every other Elf deck ever in all of MTG history, lets you weaponize their nativism by playing lots of Elves that buff each other and/or make more Elves, and then you roll them into an Elfball and go [full Miley Cyrus](https://robmills2.github.io/decks/images/wrecking-ball-miley-cyrus.gif) on your enemies.
+Elves love each other *very* much and hate everyone else even more. This deck, like every other Elf deck ever in all of MTG history, lets you weaponize their nativism by playing lots of Elves that buff each other and/or make more Elves, and then you roll them into an Elfball and go [full Miley Cyrus](https://robmills2.github.io/decks/images/wrecking-ball-miley-cyrus.gif) on your enemies.
 
 ## The commander
 
