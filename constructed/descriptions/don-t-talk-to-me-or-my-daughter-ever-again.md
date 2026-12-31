@@ -16,7 +16,7 @@ Elves love each other *very* much and hate everyone else even more. This deck, l
 
 - The early ramp in this deck favors green mana ([Elves of Deep Shadow](https://scryfall.com/card/rav/161/elves-of-deep-shadow) is one notable exception), so keeping a land or two that makes black in your opening hand is basically required.
 - If you can, keep [Pia, Aether Ascetic](https://scryfall.com/card/fra/264/pia-aether-ascetic), or [Formidable Speaker](https://scryfall.com/card/ecl/176/formidable-speaker) to go find it. If you get both, you'll probably win.
-- I promise the bit ends here, but...[Llanowar Elves](https://scryfall.com/card/sld/7167/llanowar-elves)...doesn't that art confirm basically everything I been sayin'?
+- I promise the bit ends here, but...[Llanowar Elves](https://scryfall.com/card/sld/7167/llanowar-elves)! Doesn't that art confirm basically everything I been sayin'?
 
 ## Key cards
 
