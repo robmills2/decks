@@ -76,4 +76,8 @@ Keep these commander printings when you refresh. The page shows them in place of
 
 - PLNH: `dmu 107`, the English Sheoldred, the Apocalypse. The Cards app has the Phyrexian-language printing, `dmu 369`.
 
+Keep this card link too, though the Cards app has a different printing:
+
+- don't talk to me or my daughter ever again: Roaming Throne links to `lci 258`, the original Ixalan art, because the entry jokes about how it looks. The Cards app has the pink Secret Lair one, `sld 2415`.
+
 Only the decks with a file in `constructed/descriptions/` have real explanations so far; the others show placeholder text.
