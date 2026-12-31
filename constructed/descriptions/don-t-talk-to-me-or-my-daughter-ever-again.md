@@ -40,7 +40,8 @@ In all seriousness, this deck wants to win quickly. It gets strong fast, but it'
 
 ## Weaknesses
 
-- Systemic genetic weakness from inbreeding aside, Elfball dies to basically every board wipe. [Wrap in Vigor](https://scryfall.com/card/fut/141/wrap-in-vigor) and [Golgari Charm](https://scryfall.com/card/rtr/164/golgari-charm) can [protect](#regeneration) your dudes from damage or destroy effects (but not exile, sacrifice, or -X/-X). Consider saving [Champions of the Perfect](https://scryfall.com/card/ecl/171/champions-of-the-perfect) and another Elf to behold (and send to the shadow realm) to help you rebuild after Armageddon (the event, not [the card](https://scryfall.com/card/soa/3/armageddon), because the card destroys lands and isn't allowed outside of Bracket 5).
+- Maybe due to systemic genetic weakness from all that inbreeding, Elfball dies to basically every board wipe. [Wrap in Vigor](https://scryfall.com/card/fut/141/wrap-in-vigor) and [Golgari Charm](https://scryfall.com/card/rtr/164/golgari-charm) can [regenerate](#regeneration) your dudes. Consider saving [Champions of the Perfect](https://scryfall.com/card/ecl/171/champions-of-the-perfect) and another Elf to behold (and send to the shadow realm) to help you rebuild after Armageddon (the event, not [the card](https://scryfall.com/card/soa/3/armageddon), because the card destroys lands and isn't allowed outside of Bracket 5).
+- This deck protects your life total with creatures, and tapping them to attack or to drain the table with Lathril might leave you open. But losing too many Elves to blocking makes both harder. It's a balance you should think about as the game goes on.
 - This deck can't really deal with things that fly.
 
 ## Footnote
