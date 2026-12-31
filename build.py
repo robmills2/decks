@@ -292,8 +292,15 @@ def emphasis(s, where):
     return s
 
 
+# A link to a picture kept in this repository's images/ folder, such as NATO's GIF, opens in the same overlay
+# as a card, on the Constructed Decks page, without the "View on Scryfall" button (PICTURE_SCRIPT, below).
+SITE_PICTURE = re.compile(r"https://robmills2\.github\.io/decks/images/[\w.-]+\.(?:gif|png|jpe?g|webp)", re.I)
+
+
 def card_link_attrs(url):
     """The extra attributes for a link to a Scryfall card page: its pictures, or none if it has none."""
+    if SITE_PICTURE.fullmatch(url):
+        return f' data-front="{e(url)}" data-picture=""'
     m = CARD_LINK.match(url)
     if not m or card_images is None:
         return ""
@@ -1181,6 +1188,21 @@ DECK_SCRIPT = """
   </script>"""
 
 
+# Only the Constructed Decks page has this, so the precon page is unchanged. DECK_SCRIPT's click handler opens
+# the overlay first; this one runs after it, and for a link to one of the site's own pictures hides the
+# "View on Scryfall" button and leaves room for Close alone.
+PICTURE_SCRIPT = """
+  <script>
+    document.addEventListener("click", function (ev) {
+      var link = ev.target.closest && ev.target.closest("a[data-picture]");
+      if (!link || !ev.defaultPrevented) return;
+      var zoom = document.getElementById("zoom");
+      zoom.querySelector(".zoom-scry").hidden = true;
+      zoom.style.setProperty("--tools", 1);
+    });
+  </script>"""
+
+
 def placeholder_list(*items):
     lis = "".join(f"\n            <li>{item}</li>" for item in items)
     return f'<ul class="ph">{lis}\n          </ul>'
@@ -1287,7 +1309,7 @@ def own_decks_page(src, out, decks):
         parts.append(shelf_html(f"bracket-{bracket or 'none'}", label, items))
     header = ('\n      <p class="lede">Commander decks I&#8217;ve designed and built myself, grouped by bracket from'
               " most casual to most powerful. Tap a deck to see more about it.</p>")
-    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + TEXT_MANA_CSS + DECKS_CSS, DECK_SCRIPT,
+    page = page_html(CONSTRUCTED_TITLE, header, parts, CSS + CARD_CSS + MANA_CSS + TEXT_MANA_CSS + DECKS_CSS, DECK_SCRIPT + PICTURE_SCRIPT,
                      (CONSTRUCTED_DESCRIPTION, SITE_URL + "constructed/"))
     Path(out).write_text(page, encoding="utf-8")
     print(f"{len(decks)} decks in {len(order)} brackets, {len(descriptions)} with a real explanation"

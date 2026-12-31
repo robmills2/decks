@@ -555,7 +555,7 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
           </dl>
           <h4>What it wants to do</h4>
           <figure class="epigraph" style="margin:0.25em 0 1.4em 10%"><blockquote style="margin:0;font-style:italic">In many cases, our allies are worse than our so-called enemies.</blockquote><figcaption style="text-align:right;font-size:0.82em;margin-top:0.4em">—Donald J. Trump, The Undisputed Greatest President in American History</figcaption></figure>
-          <p>This is Allies dot deck. Playing an Ally typically makes other Allies do stuff, and because of Katara they&#x27;ll probably do stuff more than once. Although the game plan is straightforward, turns can require some planning and <a href="https://robmills2.github.io/decks/images/triggered.gif">trigger</a> tracking. If you do it right, maybe you&#x27;ll be able to rope the pod into a bunch of morally ambiguous armed conflicts that advance your ideological interests at everyone else&#x27;s expense!<sup>†</sup></p>
+          <p>This is Allies dot deck. Playing an Ally typically makes other Allies do stuff, and because of Katara they&#x27;ll probably do stuff more than once. Although the game plan is straightforward, turns can require some planning and <a href="https://robmills2.github.io/decks/images/triggered.gif" data-front="https://robmills2.github.io/decks/images/triggered.gif" data-picture="">trigger</a> tracking. If you do it right, maybe you&#x27;ll be able to rope the pod into a bunch of morally ambiguous armed conflicts that advance your ideological interests at everyone else&#x27;s expense!<sup>†</sup></p>
           <h4>The commander</h4>
           <p><a href="https://scryfall.com/card/tla/230/katara-the-fearless" data-front="https://cards.scryfall.io/normal/front/b/0/b0a18f8b-7364-4375-b2e1-e2f15978517f.jpg?1783904926">Katara, the Fearless</a> is a 3/3 for a white, a blue, and a green, which doubles the triggered abilities of other Allies you control. The deck has a few ways to replicate this effect, but you should expect Katara to get targeted once folks realize what the card does. This effect only works on <em>triggered</em> abilities, not activated ones.</p>
           <h4>Opening hand</h4>
@@ -1917,6 +1917,15 @@ html.zooming { overflow: hidden; scrollbar-gutter: stable; }
 
       openFromAddress();
     })();
+  </script>
+  <script>
+    document.addEventListener("click", function (ev) {
+      var link = ev.target.closest && ev.target.closest("a[data-picture]");
+      if (!link || !ev.defaultPrevented) return;
+      var zoom = document.getElementById("zoom");
+      zoom.querySelector(".zoom-scry").hidden = true;
+      zoom.style.setProperty("--tools", 1);
+    });
   </script>
 </body>
 </html>
