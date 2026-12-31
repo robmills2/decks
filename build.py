@@ -204,6 +204,8 @@ CARD_CSS = """
 # to swap in and why; a deck without one has no such section. The build
 # checks both ways.
 #
+# A dagger († or ‡) anywhere in an entry is raised, to mark a footnote.
+#
 # Two more sections are optional, for any deck. "## Ew, math" shows after the
 # others: paragraphs and formula lines only, no bullets. "## Footnote" shows at
 # the very bottom of the entry with no heading, whatever sections come before it.
@@ -341,7 +343,8 @@ def inline(text, where):
         return f'<a href="{e(url)}"{card_link_attrs(url)}>{emphasis(e(label), where)}</a>'
 
     body = mana_symbols(emphasis(e(rest), where), where)
-    return re.sub(r"\x00(\d+)\x00", put_back, body).replace(BREAK + " ", "<br>").replace(BREAK, "<br>")
+    body = re.sub(r"\x00(\d+)\x00", put_back, body).replace(BREAK + " ", "<br>").replace(BREAK, "<br>")
+    return re.sub("([\u2020\u2021])", r"<sup>\1</sup>", body)  # footnote daggers, † and ‡, sit raised
 
 
 BREAK = "\x01"  # stands for a line that ended in a backslash, until the line is put on the page

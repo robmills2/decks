@@ -6,7 +6,7 @@ Difficulty: Medium
 *In many cases, our allies are worse than our so-called enemies.*
 —Donald J. Trump, The Undisputed Greatest President in American History
 
-This is Allies dot deck. Playing an Ally typically makes other Allies do stuff, and because of Katara they'll probably do stuff more than once. Although the game plan is straightforward, turns can require some planning and trigger tracking. If you do it right, maybe you'll be able to rope the pod into a bunch of morally ambiguous armed conflicts that advance your ideological interests at everyone else's expense!†
+This is Allies dot deck. Playing an Ally typically makes other Allies do stuff, and because of Katara they'll probably do stuff more than once. Although the game plan is straightforward, turns can require some planning and [trigger](https://robmills2.github.io/decks/images/triggered.gif) tracking. If you do it right, maybe you'll be able to rope the pod into a bunch of morally ambiguous armed conflicts that advance your ideological interests at everyone else's expense!†
 
 ## The commander
 
