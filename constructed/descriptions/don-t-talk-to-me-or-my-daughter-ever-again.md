@@ -46,4 +46,4 @@ In all seriousness, this deck wants to win quickly. It gets strong fast, but it'
 
 ## Footnote
 
-†This joke is very clever, so clever that I have to explain it. Llanowar is the OG Elf forest on Dominaria, the OG plane in MTG lore. Llanowar is on the continent Aerona, hence: Make Aerona Great Again. And remember when Hillary Clinton called half of Trump's supporters a "basket of deplorables" before the 2016 election?! I should quit my day job and write obscure jokes for a living.
+†*This joke is very clever, so clever that I have to explain it. Llanowar is the OG Elf forest on Dominaria, the OG plane in MTG lore. Llanowar is on the continent Aerona, hence: Make Aerona Great Again. And remember when Hillary Clinton called half of Trump's supporters a "basket of deplorables" before the 2016 election?! I should quit my day job and write obscure jokes for a living.*
