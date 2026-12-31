@@ -1113,6 +1113,10 @@ DECKS_CSS = """
 .links { display: flex; flex-wrap: wrap; gap: .625rem; margin-top: 26px; }
 .links .arch { margin-top: 0; }
 .nw { white-space: nowrap; }
+/* A footnote is about three-quarters the size of the text above it. The size is set on its paragraphs, because .panel p
+   sets theirs. */
+.footnote { margin-top: 22px; }
+.panel .footnote p { font-size: .83rem; }
 """
 
 # Browsers will break a line after the hyphen in -1/-1, leaving "-1/-" at the end of a line, so the
@@ -1371,7 +1375,7 @@ def own_deck_html(d, desc=None):
     body = "".join(f"\n          <h4>{e(s)}</h4>\n          {sections[s]}"
                    for s in DECK_SECTIONS + (SIDEBOARD, MATH) if s in sections)
     if FOOTNOTE in sections:
-        body += f'\n          <div class="footnote" style="margin-top:1.75em;font-size:0.78em">{sections[FOOTNOTE]}</div>'
+        body += f'\n          <div class="footnote">{sections[FOOTNOTE]}</div>'
     arrow = '<svg class="go" aria-hidden="true" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     return f"""
       <details class="deck" name="deck" id="{slug(name)}">
