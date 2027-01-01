@@ -32,7 +32,7 @@ There are three primary lines, all of which are magnified if Sanctum of All and 
 
 ## Weaknesses
 
-- The deck doesn't have a ton of interaction, but it does have robust defenses to bolster the protection from instant-speed flicker effects. [Teferi's Protection](https://scryfall.com/card/sld/1691/teferis-protection) is the marquee card to save your board from enchantment sweepers, for example. 
+- The deck doesn't have a ton of interaction, but it does have robust defenses to bolster the protection from instant-speed flicker effects. [Teferi's Protection](https://scryfall.com/card/sld/1691/teferis-protection) is the marquee card to save your board from enchantment sweepers, for example.
 - Anything that stops abilities from triggering needs to be removed ASAP. (Although one day I'll get [Elesh Norn, Mother of Machines](https://scryfall.com/card/one/298/elesh-norn-mother-of-machines) in the deck for myself!)
 - Decking yourself is also a real threat, especially if both [The Spirit Oasis](https://scryfall.com/card/tla/72/the-spirit-oasis) and [Honden of Seeing Winds](https://scryfall.com/card/chk/69/honden-of-seeing-winds) get pulled by Hei Bai.
 - Honestly, though, dizziness is the biggest weakness. Triggers can be hard to keep track of, especially if they're doubled or tripled when Life's Origin is also in play. See Ew, math for an example.
