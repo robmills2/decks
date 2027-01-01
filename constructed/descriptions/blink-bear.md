@@ -39,7 +39,7 @@ There are three primary lines, all of which are magnified if Sanctum of All and 
 
 ## Ew, math
 
-Let's say you have Sanctum of All, Life's Origin, Crescent Island Temple, The Spirit Oasis, 2 Shrine tokens, and Purphoros out at the start of your turn. That's 6 Shrines on the board. Sanctum tutors for Northern Air Temple (NAT). That makes each opponent lose 22 life to Northern Air Temple. How? Get out some scratch paper and follow along.
+Let's say you have [Sanctum of All](https://scryfall.com/card/m21/225/sanctum-of-all), [Life's Origin](https://scryfall.com/card/nec/37/go-shintai-of-lifes-origin), [Crescent Island Temple](https://scryfall.com/card/tla/129/crescent-island-temple), [The Spirit Oasis](https://scryfall.com/card/tla/72/the-spirit-oasis), 2 Shrine tokens, and [Purphoros](https://scryfall.com/card/fca/14/purphoros-god-of-the-forge) out at the start of your turn. That's 6 Shrines on the board. Sanctum tutors for [Northern Air Temple](https://scryfall.com/card/tla/111/northern-air-temple) (NAT). That makes each opponent lose 22 life to Northern Air Temple. How? Get out some scratch paper and follow along.
 
 Northern Air Temple does two things: (1) when it enters, each opponent loses 1 life for each Shrine you have in play; (2) every time it sees a Shrine enter, each opponent loses 1 life.
 
