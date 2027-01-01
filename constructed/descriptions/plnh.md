@@ -3,36 +3,39 @@ Difficulty: Medium
 
 ## What it wants to do
 
-No deck at the table is more generous, and every gift has a price. Everyone gets extra cards, your opponents pay for every one, and your own draws keep you healthy. Point a big Damnable Pact at one player and they're out of the game.
+You gotta be kind to be cruel, in the right measure; 
+Kind to be cruel, group hugs become brutal;
+Kind to be cruel, means that I love you, baby; 
+(You gotta be kind) You gotta be kind to be cruel. 
 
 ## The commander
 
-[Sheoldred, the Apocalypse](https://scryfall.com/card/dmu/107/sheoldred-the-apocalypse) is a 4/5 with deathtouch that nobody wants to fight, but its real damage is quieter. Whenever you draw a card, you gain 2 life, and whenever an opponent draws one, they lose 2. Sheoldred is the engine, so it draws removal like a magnet. [Swiftfoot Boots](https://scryfall.com/card/fdn/258/swiftfoot-boots) gives it hexproof, and [Malakir Rebirth](https://scryfall.com/card/znr/111/malakir-rebirth-malakir-mire) can save it from a kill spell.
+[Sheoldred, the Apocalypse](https://scryfall.com/card/dmu/107/sheoldred-the-apocalypse) is a 4/5 with deathtouch for four. Whenever you draw a card, you gain 2 life, and whenever an opponent draws one, they lose 2. [The version in the deck](https://scryfall.com/card/dmu/369/sheoldred-the-apocalypse) is written in the constructed [Phyrexian language](https://www.youtube.com/watch?v=rRl0Z-HYe2g), but there are two English proxies in the box for you and your opponents to reference. 
 
 ## Opening hand
 
-- Sheoldred costs four. Three lands and a two-mana rock like [Arcane Signet](https://scryfall.com/card/drc/52/arcane-signet) get it out on turn three.
-- Card draw that's just for you, like [Phyrexian Arena](https://scryfall.com/card/fdn/180/phyrexian-arena), is great early. Save the cards that make everyone draw until Sheoldred is out, or you're feeding three opponents for free.
-- Mulligan hands that can't reach four mana by turn four.
+- You'll be in mono black, so you don't have to worry about mana fixing, but quite a few lands don't make black mana, or can't make it initially (I'm looking at you, [Cabal Coffers] and [Cabal Stronghold]). [Urborg, Tomb of Yawgmoth] makes all lands (including itself) tap for black. 
+- [Bloodchief Ascension] is basically an auto-keep, unless the rest of the hand is unplayable. 
 
 ## Key cards
 
-- [Underworld Dreams](https://scryfall.com/card/thb/121/underworld-dreams), [Fate Unraveler](https://scryfall.com/card/bng/68/fate-unraveler), [Scrawling Crawler](https://scryfall.com/card/fdn/132/scrawling-crawler) and [Ob Nixilis, the Hate-Twisted](https://scryfall.com/card/war/100/ob-nixilis-the-hate-twisted) are smaller Sheoldreds: each card an opponent draws costs them 1 more. They keep the pressure on when Sheoldred is gone.
-- [Howling Mine](https://scryfall.com/card/7ed/300/howling-mine), [Font of Mythos](https://scryfall.com/card/con/136/font-of-mythos) and [Seizan, Perverter of Truth](https://scryfall.com/card/mul/15/seizan-perverter-of-truth) give everyone extra cards every turn, and Sheoldred bills each one.
-- Spells that say "target player draws", like [Damnable Pact](https://scryfall.com/card/c21/139/damnable-pact), can refill your hand, but they're best aimed at an opponent. After the first cast, [Decorum Dissertation](https://scryfall.com/card/sos/78/decorum-dissertation) gives you a free copy on each of your turns.
-- [Bloodletter of Aclazotz](https://scryfall.com/card/lci/92/bloodletter-of-aclazotz) doubles all the life your opponents lose on your turn.
-- [Vito, Thorn of the Dusk Rose](https://scryfall.com/card/m21/362/vito-thorn-of-the-dusk-rose) and [Sanguine Bond](https://scryfall.com/card/wot/35/sanguine-bond) turn the life you gain into life an opponent loses.
+- The deck is basically packed with cads that make you or your opponents draw. Most draw spells can target any player, although a few, like [Greed], only affect you. [Teferi's Puzzle Box] is pure chaos, so play it every chance you get! 
+- There are lots of ways to turn card draw into damage. [Underworld Dreams](https://scryfall.com/card/thb/121/underworld-dreams), [Fate Unraveler](https://scryfall.com/card/bng/68/fate-unraveler), [Scrawling Crawler](https://scryfall.com/card/fdn/132/scrawling-crawler) and [Ob Nixilis, the Hate-Twisted](https://scryfall.com/card/war/100/ob-nixilis-the-hate-twisted) each have a weaker version of Sheoldred's life-loss ability. In contrast, [Iron Maiden] and [Price of Knowledge] punish opponents for having lots of cards in hand. 
+- [Bloodletter of Aclazotz](https://scryfall.com/card/lci/92/bloodletter-of-aclazotz) doubles all the life your opponents lose on your turn only, but it's kill-on-sight for many players. Consider saving it to play with a finisher. 
+- [Orcish Bowmasters] is great in this deck. Your opponents might feel like they can start drawing on their own turns if Sheoldred is dead, and then BAM--you hit 'em with Bowmasters and a [Blood Pact].
+- The four phyrexians are in the deck partly for flavor, but they each provide control too. Both [Sheoldred // The True Scriptures] and [Sheoldred, Whispering One] edict opponents and return creatures from your graveyard. [Phyrexian Obliterator] is a good deterrent against attackers, and [Skithiryx] is sticky and blocks fliers (plus it can kill one opponent in 3 turns if it connects).  
 
 ## How it wins
 
-Most games, the table bleeds out a little at a time until [Exsanguinate](https://scryfall.com/card/fdn/173/exsanguinate), [Torment of Hailfire](https://scryfall.com/card/hou/77/torment-of-hailfire) or [Gray Merchant of Asphodel](https://scryfall.com/card/ths/89/gray-merchant-of-asphodel) can finish it. [Cabal Coffers](https://scryfall.com/card/mb2/106/cabal-coffers) and [Crypt Ghast](https://scryfall.com/card/gtc/61/crypt-ghast) make the mana for a big X.
+**Politics**: Group slug is a political strategy. You can make deals with other players, giving them card draw in exchange for not attacking you *or* attacking someone else. Every turn you're hopefully whittling away at life totals, healing yourself and making deals to stay alive, and in the end it will be you versus your bestie you can hit 'em with an [Exsanguinate]. 
 
-The quick kill is Damnable Pact aimed at one opponent. They draw X cards and lose X life, and Sheoldred takes 2 more for each card: 3X in all. With Bloodletter out it's 6X, so seven mana takes 30 life.
+**One Shot, One Kill**: Aimed at an opponent, [Peer Into the Abyss] and [Damnable Pact] can both fairly reliably kill one player if Sheoldred, The Apocalypse or a similar card is on the board. 
+
+**Rube Goldberg Nuke**: The same two cards, when aimed at yourself, can kill the rest of the table in one turn. [Vito, Thorn of the Dusk Rose], [Enduring Tenacity] and [Sanguine Bond] all turn your life-gain into drain. With Sheoldred and one of those cards (or more than one! they stack), Peer and Damnable Pact, it's lights out. With a similar set up, [Dark Deal] can hit all opponents at once and then convert your healing into more life lost. Amplify that with Bloodletter of Aclazotz and you're pushing Bracket 4 (not really, but be prepared for some cranky opponents). 
 
 ## Weaknesses
 
-- Killing Sheoldred again and again. It comes back from the command zone, but costs 2 more each time, and the smaller Sheoldreds only do half its job.
-- Opponents who put your gifts to work, and win with them before the life loss catches up.
-- Artifact and enchantment removal: most of the engines are one or the other.
-- Your own life total. Cards like [Greed](https://scryfall.com/card/mh2/274/greed) charge you life, and without Sheoldred's lifegain, that adds up.
-- Cards that stop players drawing more than one card a turn shut off most of the plan.
+- Your commander is going to die *a lot.* There are backup cards to replace some of its abilities, but not all of them. Harnessing [The Soul Stone] will let you return Sheoldred to the battlefield at the beginning of your upkeep, which is just before your draw step. Sheoldred, Whispering One can do the same thing.
+- Making your opponents draw is a double-edged sword: they'll get more pieces of their own combos and more answers to yours. This is why politics is important. 
+- Although rare, some decks might play cards that limit card draw to once per turn.
+- Keep in mind: people can get cranky when you punish them for taking mandatory game actions (like drawing for turn). It's polite to be open about the deck in the pregame conversation so the gang knows what you're about to do. It's kind to be kind. 
