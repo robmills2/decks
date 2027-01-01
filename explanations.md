@@ -2,7 +2,7 @@
 
 Short explanations of rules and terms for the Custom Decks page. In an entry, a link written `[words](#name)`, such as `[legend rule](#legend-rule)`, opens one over the page. The name is a heading below, in lower case with hyphens between the words. The text is written the same way as an entry's, and can link to cards. A last line starting with `More:` adds a button to a page that says more, and it's also where the link goes if someone opens it in a new tab.
 
-These five were checked against the Comprehensive Rules of November 6, 2026.
+These six were checked against the Comprehensive Rules of November 6, 2026.
 
 ## Airbend
 
@@ -37,6 +37,14 @@ Despite the name, you have to do this *before* anything happens to the creature.
 It works against damage and anything that says "destroy." It doesn't work against exile, sacrifice, -X/-X that drops its toughness to 0, or anything that says "can't be regenerated."
 
 More: https://mtg.wiki/page/Regenerate
+
+## Stack
+
+Spells and most abilities don't happen right away. They wait on the stack, and the newest one happens first. Before each one resolves, every player gets a chance to respond, and a response goes on top, so it resolves first.
+
+When several of your abilities trigger at once, you choose the order they go on the stack. An ability that counts something counts when it resolves, not when it triggered. Say a creature enters and two of your abilities trigger: one makes a token, and one draws a card for each creature you control. Put the token maker on top. It resolves first, and the draw counts the new token.
+
+More: https://mtg.wiki/page/Stack
 
 ## Summoning sickness
 
